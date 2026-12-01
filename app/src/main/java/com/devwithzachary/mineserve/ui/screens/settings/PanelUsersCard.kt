@@ -148,7 +148,7 @@ fun PanelUsersCard(
             }
 
             Text(
-                text = "建立分離的 Web 管理員登入，並依角色設定權限（擁有者、管理員、 Moderator、觀眾），以及可選的按伺服器限制。",
+                text = "可建立獨立的網頁管理帳戶，依擁有者、管理員、版主或檢視者角色設定權限，並限制可存取的伺服器。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -162,7 +162,7 @@ fun PanelUsersCard(
                         UserRole.VIEWER -> MaterialTheme.colorScheme.surfaceContainerHighest to MaterialTheme.colorScheme.onSurfaceVariant
                     }
                     val scopeText = if (user.role == UserRole.OWNER || !user.restrictServers) {
-                        "All servers"
+                        "所有伺服器"
                     } else {
                         val names = user.allowedServerIds.mapNotNull { serverNameById[it] }
                         if (names.isEmpty()) "尚未指派伺服器" else "可管理伺服器：${names.joinToString(", ")}"

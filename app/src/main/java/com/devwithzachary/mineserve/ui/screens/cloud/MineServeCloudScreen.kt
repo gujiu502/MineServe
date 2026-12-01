@@ -426,22 +426,22 @@ fun MineServeCloudScreen(
                 )
 
                 CloudSetupGuideCard(
-                    title = "自定義伺服器域名與遠程管理面板",
+                    title = "自訂伺服器網域與網頁遠端管理",
                     steps = listOf(
-                        "1. Open any server and go to the Settings tab -> Public Multiplayer Tunneling.",
-                        "2. Tap the MineServe Cloud provider chip.",
-                        "3. Pick one of your claimed addresses (or enter a subdomain, choose your closest relay region, and tap Reserve Cloud Address).",
-                        "4. Toggle the Public Tunnel switch ON in the server header to go live. If Web Remote Admin is enabled in App Settings, your panel is also live at https://<subdomain>.panel.mineserve.app."
+                        "1. 開啟伺服器，前往「管理 → 設定 → 公開多人遊戲隧道」。",
+                        "2. 選擇 MineServe Cloud。",
+                        "3. 選擇已保留的位址，或輸入子網域並選擇中繼區域，保留新位址。",
+                        "4. 在伺服器頁面啟用公開隧道。開啟網頁遠端管理後，可前往 https://<子網域>.panel.mineserve.app 存取面板。"
                     )
                 )
 
                 CloudSetupGuideCard(
                     title = "加密雲端備份",
                     steps = listOf(
-                        "1. Open any server and go to the Backups tab -> Cloud Backup Sync.",
-                        "2. Turn on Enable Cloud Backup Sync (and optionally Auto-Sync on Backup Creation).",
-                        "3. Tap the MineServe Cloud storage provider chip.",
-                        "4. Tap Cloud on any local backup to upload, or manage and restore snapshots under MineServe Cloud Snapshots."
+                        "1. 開啟伺服器，前往「管理 → 備份 → 雲端備份同步」。",
+                        "2. 啟用雲端備份同步，也可在建立備份時自動同步。",
+                        "3. 選擇 MineServe Cloud 作為儲存服務。",
+                        "4. 使用本機備份旁的雲端按鈕上傳，或前往「MineServe 雲端快照」管理與還原。"
                     )
                 )
             }

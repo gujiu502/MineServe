@@ -172,7 +172,7 @@
     <string name="settings_sim_distance">近距離</string>
     <string name="settings_level_seed_label">等級種子</string>
     <string name="settings_level_seed_placeholder">隨機</string>
-    <string name="settings_tunnel_section_title">公眾多player隧道</string>
+    <string name="settings_tunnel_section_title">公開多人遊戲隧道</string>
     <string name="settings_tunnel_section_desc">配置零端口前導，讓玩家可從外部本地網路連接您的伺服器。</string>
     <string name="settings_tunnel_autostart">伺服器啟動時自動啟用隧道</string>
     <string name="settings_tunnel_provider_label">隧道服務提供商</string>

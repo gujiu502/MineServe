@@ -663,7 +663,7 @@
     document.body.appendChild(ta);
     ta.select();
     try {
-      if (!document.execCommand("copy")) throw new Error("Copy failed");
+      if (!document.execCommand("copy")) throw new Error("複製失敗");
       showToast(`複製 ${label}: ${text}`);
     } catch (_) {
       showToast("無法複製到剪貼簿", "error");
@@ -1350,12 +1350,12 @@
       }
     }
 
-    drawPerfCanvas($("perf-chart-cpu-canvas"), hist, "Start the server to record CPU and TPS.", [
+    drawPerfCanvas($("perf-chart-cpu-canvas"), hist, "啟動伺服器後會開始記錄 CPU 與 TPS。", [
       { values: hist.map((h) => h.cpu), color: primaryColor, fill: primaryFill },
       { values: hist.map((h) => (h.tps / 20) * 100), color: warningColor, fill: null }
     ]);
 
-    drawPerfCanvas($("perf-chart-mem-canvas"), hist, "Start the server to record Memory usage.", [
+    drawPerfCanvas($("perf-chart-mem-canvas"), hist, "啟動伺服器後會開始記錄記憶體用量。", [
       { values: hist.map((h) => h.ramPct), color: tertiaryColor, fill: tertiaryFill }
     ]);
   }
@@ -2757,7 +2757,7 @@
           method: "POST",
           body: JSON.stringify({ threshold, pruneNether, pruneEnd, createBackup })
         });
-        const summary = `Scanned ${res.regionsScanned} regions (${res.scannedChunks || 0} chunks), pruned ${res.chunksPruned} chunks, freed ${formatSize(res.bytesSaved || 0)} (${res.percentFreed || 0}%).`;
+        const summary = `已掃描 ${res.regionsScanned} 個區域（${res.scannedChunks || 0} 個區塊），清理 ${res.chunksPruned} 個區塊，釋出 ${formatSize(res.bytesSaved || 0)}（${res.percentFreed || 0}%）。`;
         $("prune-last-result").textContent = summary;
         showToast(`已清理 ${res.chunksPruned} 塊 (${formatSize(res.bytesSaved || 0)} 已釋放)`);
         loadWorld();
@@ -3386,7 +3386,7 @@
           ta.value = text;
           document.body.appendChild(ta);
           ta.select();
-          if (!document.execCommand("copy")) throw new Error("Copy failed");
+          if (!document.execCommand("copy")) throw new Error("複製失敗");
           ta.remove();
         }
         showToast("控制台輸出已複製至剪貼板!");
@@ -3741,7 +3741,7 @@
       const newVersion = $("upgrade-version-select")?.value;
       runServerUpgradeJob(
         newVersion,
-        `Upgrade this server to ${newVersion}? If running, the server will be stopped during the upgrade.`
+        `要將伺服器升級至 ${newVersion} 嗎？如果伺服器正在運作，升級期間會暫停。`
       );
     });
     $("upgrade-latest-build-btn")?.addEventListener("click", () => {
@@ -3749,7 +3749,7 @@
       if (!srv) return;
       runServerUpgradeJob(
         srv.version,
-        `Update ${srv.type} ${srv.version} to the latest available build? If running, the server will be stopped briefly.`
+        `要將 ${srv.type} ${srv.version} 更新至最新建置嗎？如果伺服器正在運作，更新時會短暫停止。`
       );
     });
 
@@ -4151,7 +4151,7 @@
       if (data.error) {
         statusEl.textContent = `錯誤：${data.error}`;
       } else if (installing) {
-        statusEl.textContent = `Installing Java ${installing}: ${data.statusMessage || "正在運作..."}`;
+        statusEl.textContent = `正在安裝 Java ${installing}：${data.statusMessage || "處理中…"}`;
       } else if (data.statusMessage) {
         statusEl.textContent = data.statusMessage;
       } else {

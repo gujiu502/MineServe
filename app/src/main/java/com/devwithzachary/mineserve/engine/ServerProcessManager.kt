@@ -141,9 +141,9 @@ class ServerProcessManager private constructor(
             },
             onWake = { wokeServer ->
                 Log.i(TAG, "Standby wake detected for server ${wokeServer.name}")
-                val wakeMsg = "\r\n\u001B[32m[MineServe Standby] Player ping detected! Starting server...\u001B[0m\r\n"
+                val wakeMsg = "\r\n\u001B[32m[MineServe 待機] 偵測到玩家連線，正在啟動伺服器…\u001B[0m\r\n"
                 val emu = getEmulator(wokeServer.id)
-                emu.appendBytes(wakeMsg.toByteArray(Charsets.UTF_8), wakeMsg.length)
+                emu.appendText(wakeMsg)
                 triggerRefresh(wokeServer.id)
                 onWake?.invoke(wokeServer) ?: onServerWakeRequested?.invoke(wokeServer)
             }
@@ -230,8 +230,8 @@ class ServerProcessManager private constructor(
                 LegacyServerSanitizer.sanitize(server, serverDir)
 
                 if (!server.type.isBedrockNative && !javaRuntimeManager.isJavaInstalled(server.javaVersion)) {
-                    val initMsg = "\u001B[33m[MineServe] OpenJDK is not yet installed. Auto-installing Java ${server.javaVersion}...\u001B[0m\r\n"
-                    emulator.appendBytes(initMsg.toByteArray(Charsets.UTF_8), initMsg.length)
+                    val initMsg = "\u001B[33m[MineServe] 正在安裝所需的 OpenJDK（Java ${server.javaVersion}）…\u001B[0m\r\n"
+                    emulator.appendText(initMsg)
                     triggerRefresh(server.id)
 
                     var javaInstallFailed = false
@@ -239,18 +239,18 @@ class ServerProcessManager private constructor(
                         when (state) {
                             is JavaInstallState.Progress -> {
                                 val line = "[OpenJDK Setup] ${state.message}\r\n"
-                                emulator.appendBytes(line.toByteArray(Charsets.UTF_8), line.length)
+                                emulator.appendText(line)
                                 triggerRefresh(server.id)
                             }
                             is JavaInstallState.Success -> {
                                 val line = "\u001B[32m[MineServe] OpenJDK ${state.version} installed successfully!\u001B[0m\r\n"
-                                emulator.appendBytes(line.toByteArray(Charsets.UTF_8), line.length)
+                                emulator.appendText(line)
                                 triggerRefresh(server.id)
                             }
                             is JavaInstallState.Error -> {
                                 val line = "\r\n\u001B[31m[MineServe] Error installing OpenJDK ${state.version}: ${state.errorMessage}\u001B[0m\r\n" +
                                     "\u001B[33m[MineServe] Please verify your internet connection or reinstall the runtime in App Settings.\u001B[0m\r\n"
-                                emulator.appendBytes(line.toByteArray(Charsets.UTF_8), line.length)
+                                emulator.appendText(line)
                                 triggerRefresh(server.id)
                                 javaInstallFailed = true
                             }
@@ -269,21 +269,21 @@ class ServerProcessManager private constructor(
                     val amd64Stdcpp = File(pRootEngine.rootfsDir, "usr/lib/x86_64-linux-gnu/libstdc++.so.6")
                     val amd64Curl = File(pRootEngine.rootfsDir, "usr/lib/x86_64-linux-gnu/libcurl.so.4")
                     if (!isX86_64 && (!qemuBin.exists() || !amd64Libc.exists() || !amd64Stdcpp.exists() || !amd64Curl.exists())) {
-                        val initMsg = "\u001B[33m[MineServe] Installing qemu-x86_64 and x86_64 runtime libraries for Bedrock Dedicated Server on ARM64...\u001B[0m\r\n"
-                        emulator.appendBytes(initMsg.toByteArray(Charsets.UTF_8), initMsg.length)
+                        val initMsg = "\u001B[33m[MineServe] 正在為 ARM64 上的基岩版伺服器安裝 qemu-x86_64 和 x86_64 執行函式庫…\u001B[0m\r\n"
+                        emulator.appendText(initMsg)
                         triggerRefresh(server.id)
 
                         val installed = installQemuUserInRootfs(emulator, server.id)
                         if (!installed || !qemuBin.exists() || !amd64Libc.exists()) {
-                            val errMsg = "\r\n\u001B[31m[MineServe] Failed to install qemu-user / x86_64 runtime libraries. Please check your internet connection.\u001B[0m\r\n"
-                            emulator.appendBytes(errMsg.toByteArray(Charsets.UTF_8), errMsg.length)
+                            val errMsg = "\r\n\u001B[31m[MineServe] 無法安裝 qemu-user 或 x86_64 執行函式庫，請檢查網路連線。\u001B[0m\r\n"
+                            emulator.appendText(errMsg)
                             triggerRefresh(server.id)
                             sessions.remove(server.id)
                             updateStatus(server.id, ServerStatus.ERROR, onStatusChanged)
                             return@launch
                         }
-                        val okMsg = "\u001B[32m[MineServe] qemu-x86_64 and x86_64 libraries installed successfully!\u001B[0m\r\n"
-                        emulator.appendBytes(okMsg.toByteArray(Charsets.UTF_8), okMsg.length)
+                        val okMsg = "\u001B[32m[MineServe] 已安裝 qemu-x86_64 和 x86_64 函式庫。\u001B[0m\r\n"
+                        emulator.appendText(okMsg)
                         triggerRefresh(server.id)
                     }
                 }
@@ -299,8 +299,8 @@ class ServerProcessManager private constructor(
 
             } catch (e: Exception) {
                 Log.e(TAG, "Failed launching Minecraft server ${server.id}", e)
-                val errMsg = "\r\n\u001B[31m[MineServe] Error starting server: ${e.localizedMessage ?: e.message}\u001B[0m\r\n"
-                emulator.appendBytes(errMsg.toByteArray(Charsets.UTF_8), errMsg.length)
+                val errMsg = "\r\n\u001B[31m[MineServe] 無法啟動伺服器： ${e.localizedMessage ?: e.message}\u001B[0m\r\n"
+                emulator.appendText(errMsg)
                 triggerRefresh(server.id)
                 sessions.remove(server.id)
                 updateStatus(server.id, ServerStatus.ERROR, onStatusChanged)
@@ -343,8 +343,8 @@ class ServerProcessManager private constructor(
             proc.inputStream.bufferedReader().use { reader ->
                 var line: String?
                 while (reader.readLine().also { line = it } != null) {
-                    val out = "[QEMU Setup] $line\r\n"
-                    emulator.appendBytes(out.toByteArray(Charsets.UTF_8), out.length)
+                    val out = "[QEMU 安裝] $line\r\n"
+                    emulator.appendText(out)
                     triggerRefresh(serverId)
                 }
             }
@@ -378,7 +378,7 @@ class ServerProcessManager private constructor(
             append("export TZ='$deviceTz'; ")
             if (server.type == ServerType.BEDROCK_BDS) {
                 append("if [ ! -f bedrock_server ]; then ")
-                append("  echo -e '\\033[31m[MineServe] bedrock_server binary not found in server directory.\\033[0m'; exit 1; ")
+                append("  echo -e '\\033[31m[MineServe] 伺服器資料夾中找不到 bedrock_server 執行檔。\\033[0m'; exit 1; ")
                 append("fi; ")
                 append("chmod +x bedrock_server; ")
                 append("export LD_LIBRARY_PATH=.; ")
@@ -392,8 +392,8 @@ class ServerProcessManager private constructor(
                 append("export PATH=\"$(dirname $javaBin):\$PATH\"; ")
                 if (server.type == ServerType.NEOFORGE || server.type == ServerType.FORGE || jarName.contains("installer")) {
                     append("if [ ! -f run.sh ] && [ -z \"\$(ls forge-*.jar 2>/dev/null | grep -v installer)\" ]; then ")
-                    append("  echo -e '\\033[33m[MineServe] Running initial ${server.type.displayName} server installation & library download...\\033[0m'; ")
-                    append("  echo -e '\\033[36m[MineServe] Unpacking libraries and applying binary patches. This can take 2 to 4 minutes on Android devices. Please wait...\\033[0m'; ")
+                    append("  echo -e '\\033[33m[MineServe] 正在安裝 ${server.type.displayName} 伺服器並下載函式庫…\\033[0m'; ")
+                    append("  echo -e '\\033[36m[MineServe] 正在解壓縮函式庫並套用修補，Android 裝置可能需要 2 到 4 分鐘。\\033[0m'; ")
                     append("  touch installer.jar.log ${safeJar}.log; ")
                     append("  tail -n 0 -q -F installer.jar.log ${safeJar}.log 2>/dev/null & ")
                     append("  INSTALL_TAIL_PID=\$!; ")
@@ -401,20 +401,20 @@ class ServerProcessManager private constructor(
                     append("  INSTALL_EXIT=\$?; ")
                     append("  kill \$INSTALL_TAIL_PID 2>/dev/null || true; ")
                     append("  if [ \$INSTALL_EXIT -ne 0 ]; then ")
-                    append("    echo -e '\\033[31m[MineServe] ${server.type.displayName} installation failed with exit code '\$INSTALL_EXIT'!\\033[0m'; ")
+                    append("    echo -e '\\033[31m[MineServe] ${server.type.displayName} 安裝失敗，結束代碼 '\$INSTALL_EXIT'!\\033[0m'; ")
                     append("    exit \$INSTALL_EXIT; ")
                     append("  fi; ")
-                    append("  echo -e '\\033[32m[MineServe] ${server.type.displayName} installation completed successfully!\\033[0m'; ")
+                    append("  echo -e '\\033[32m[MineServe] ${server.type.displayName} 安裝完成。\\033[0m'; ")
                     append("fi; ")
                     append("if [ -f run.sh ]; then ")
                     append("  chmod +x run.sh; ")
                     append("  echo '$memArg $flags' > user_jvm_args.txt; ")
-                    append("  echo -e '\\033[32m[MineServe] Starting ${server.type.displayName} Server...\\033[0m'; ")
+                    append("  echo -e '\\033[32m[MineServe] 正在啟動 ${server.type.displayName} 伺服器…\\033[0m'; ")
                     append("  exec bash run.sh nogui; ")
                     append("else ")
                     append("  FORGE_JAR=\$(ls -t forge-*.jar 2>/dev/null | grep -v installer | head -n 1); ")
                     append("  if [ -n \"\$FORGE_JAR\" ] && [ -f \"\$FORGE_JAR\" ]; then ")
-                    append("    echo -e '\\033[32m[MineServe] Starting Forge Server via '\$FORGE_JAR'...\\033[0m'; ")
+                    append("    echo -e '\\033[32m[MineServe] 正在啟動 Forge 伺服器，使用 '\$FORGE_JAR'...\\033[0m'; ")
                     append("    exec $javaBin $memArg $flags -jar \"\$FORGE_JAR\" nogui; ")
                     append("  else ")
                     append("    exec $javaBin $memArg $flags -jar $safeJar nogui; ")
@@ -434,12 +434,12 @@ class ServerProcessManager private constructor(
         val serverPathInContainer = "/servers/${server.id}"
         val cmd = "cd $serverPathInContainer && $launchCommand"
 
-        val runtimeLabel = if (server.type.isBedrockNative) "Native (Bedrock)" else "Java: ${server.javaVersion}"
+        val runtimeLabel = if (server.type.isBedrockNative) "原生執行（基岩版）" else "Java: ${server.javaVersion}"
         val banner = "\u001B[36m=====================================================\u001B[0m\r\n" +
-                "\u001B[32m MineServe - Booting ${server.name} (${server.type.displayName} ${server.version})\u001B[0m\r\n" +
-                "\u001B[36m Memory: ${server.allocatedRamMb} MB | Port: ${server.port} | $runtimeLabel\u001B[0m\r\n" +
+                "\u001B[32m MineServe 正在啟動 ${server.name} (${server.type.displayName} ${server.version})\u001B[0m\r\n" +
+                "\u001B[36m 記憶體：${server.allocatedRamMb} MB | 連接埠：${server.port} | $runtimeLabel\u001B[0m\r\n" +
                 "\u001B[36m=====================================================\u001B[0m\r\n\r\n"
-        session.emulator.appendBytes(banner.toByteArray(Charsets.UTF_8), banner.length)
+        session.emulator.appendText(banner)
         triggerRefresh(server.id)
 
         try {
@@ -517,8 +517,8 @@ class ServerProcessManager private constructor(
                     }
                     sessions.remove(server.id, session)
 
-                    val stopMsg = "\r\n\u001B[33m[MineServe] Server process terminated.\u001B[0m\r\n"
-                    session.emulator.appendBytes(stopMsg.toByteArray(Charsets.UTF_8), stopMsg.length)
+                    val stopMsg = "\r\n\u001B[33m[MineServe] 伺服器程序已結束。\u001B[0m\r\n"
+                    session.emulator.appendText(stopMsg)
                     triggerRefresh(server.id)
 
                     if (!wasAutoSleeping) {
@@ -541,8 +541,8 @@ class ServerProcessManager private constructor(
 
         } catch (e: Exception) {
             Log.e(TAG, "Error starting PTY for server ${server.id}", e)
-            val errMsg = "\r\n\u001B[31m[MineServe] Error starting server process: ${e.localizedMessage ?: e.message}\u001B[0m\r\n"
-            session.emulator.appendBytes(errMsg.toByteArray(Charsets.UTF_8), errMsg.length)
+            val errMsg = "\r\n\u001B[31m[MineServe] 無法啟動伺服器程序： ${e.localizedMessage ?: e.message}\u001B[0m\r\n"
+            session.emulator.appendText(errMsg)
             triggerRefresh(server.id)
             sessions.remove(server.id, session)
             updateStatus(server.id, ServerStatus.ERROR, onStatusChanged)
@@ -728,8 +728,8 @@ class ServerProcessManager private constructor(
             Log.d(TAG, "Restart already in progress for server ${server.id}")
             return
         }
-        val notice = "\r\n\u001B[33m[MineServe] Restarting server...\u001B[0m\r\n"
-        getEmulator(server.id).appendBytes(notice.toByteArray(Charsets.UTF_8), notice.length)
+        val notice = "\r\n\u001B[33m[MineServe] 正在重新啟動伺服器…\u001B[0m\r\n"
+        getEmulator(server.id).appendText(notice)
         triggerRefresh(server.id)
 
         stopServer(server.id)
@@ -823,8 +823,8 @@ class ServerProcessManager private constructor(
                             if (now - idleStart >= timeoutMs && !session.isAutoSleeping) {
                                 session.isAutoSleeping = true
                                 val timeoutMin = session.server.automationConfig.idleSleepTimeoutMinutes
-                                val notice = "\r\n\u001B[33m[MineServe Auto-Sleep] 0 players connected for ${timeoutMin}m. Entering sleep mode to save battery...\u001B[0m\r\n"
-                                session.emulator.appendBytes(notice.toByteArray(Charsets.UTF_8), notice.length)
+                                val notice = "\r\n\u001B[33m[MineServe 自動休眠] 已有 ${timeoutMin} 分鐘無玩家連線，正在進入休眠以節省電力…\u001B[0m\r\n"
+                                session.emulator.appendText(notice)
                                 triggerRefresh(serverId)
                                 stopServer(serverId)
                             }

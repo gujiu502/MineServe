@@ -14,16 +14,16 @@ class ConsolePreferences(context: Context) {
         private const val MAX_HISTORY = 60
 
         val DEFAULT_MACROS = listOf(
-            ConsoleMacro(id = "1", label = "Day", command = "/time set day", autoExecute = true),
-            ConsoleMacro(id = "2", label = "Clear Weather", command = "/weather clear", autoExecute = true),
-            ConsoleMacro(id = "3", label = "Save World", command = "/save-all", autoExecute = true),
-            ConsoleMacro(id = "4", label = "Check TPS", command = "/tps", autoExecute = true),
-            ConsoleMacro(id = "5", label = "Whitelist ON", command = "/whitelist on", autoExecute = true),
-            ConsoleMacro(id = "6", label = "OP Player", command = "/op ", autoExecute = false),
-            ConsoleMacro(id = "7", label = "Creative", command = "/gamemode creative ", autoExecute = false),
-            ConsoleMacro(id = "8", label = "Survival", command = "/gamemode survival ", autoExecute = false),
-            ConsoleMacro(id = "9", label = "Broadcast", command = "/say Hello World!", autoExecute = false),
-            ConsoleMacro(id = "10", label = "Stop Server", command = "/stop", autoExecute = true)
+            ConsoleMacro(id = "1", label = "切換白天", command = "/time set day", autoExecute = true),
+            ConsoleMacro(id = "2", label = "切換晴天", command = "/weather clear", autoExecute = true),
+            ConsoleMacro(id = "3", label = "儲存世界", command = "/save-all", autoExecute = true),
+            ConsoleMacro(id = "4", label = "查看 TPS", command = "/tps", autoExecute = true),
+            ConsoleMacro(id = "5", label = "開啟白名單", command = "/whitelist on", autoExecute = true),
+            ConsoleMacro(id = "6", label = "授予玩家管理員權限", command = "/op ", autoExecute = false),
+            ConsoleMacro(id = "7", label = "創造模式", command = "/gamemode creative ", autoExecute = false),
+            ConsoleMacro(id = "8", label = "生存模式", command = "/gamemode survival ", autoExecute = false),
+            ConsoleMacro(id = "9", label = "廣播訊息", command = "/say Hello World!", autoExecute = false),
+            ConsoleMacro(id = "10", label = "關閉伺服器", command = "/stop", autoExecute = true)
         )
     }
 

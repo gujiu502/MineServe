@@ -12,43 +12,43 @@ import androidx.compose.ui.graphics.Color
  * Raw hex literals are isolated to this file per DESIGN_SYSTEM.md.
  */
 object MineServePalette {
-    // Dark Surface Ladder (zero 1px card borders; separated via tonal stepping)
-    val DarkSurfaceContainerLowest = Color(0xFF070A12) // Console terminal viewport only
-    val DarkSurface = Color(0xFF0B0F19)                // Deep Obsidian main canvas
-    val DarkSurfaceContainerLow = Color(0xFF0F172A)    // Drawers, rails, sidebars, scrolled top bars
-    val DarkSurfaceContainer = Color(0xFF1B2333)       // Primary borderless server cards, metric tiles
-    val DarkSurfaceContainerHigh = Color(0xFF242F44)   // Card hover states, elevated toolbars
-    val DarkSurfaceContainerHighest = Color(0xFF2E3B54) // Dialogs, menus, filled inputs, offline badges
-    val DarkOnSurface = Color(0xFFE2E8F0)
-    val DarkOnSurfaceVariant = Color(0xFF94A3B8)
-    val DarkOutline = Color(0xFF64748B)
-    val DarkOutlineVariant = Color(0xFF334155)         // Outlined inputs, segmented groups, table dividers only
+    // Dark surface colors
+    val DarkSurfaceContainerLowest = Color(0xFF0D110F) // Console terminal viewport only
+    val DarkSurface = Color(0xFF111514)                // Deep Obsidian main canvas
+    val DarkSurfaceContainerLow = Color(0xFF141917)    // Drawers, rails, sidebars, scrolled top bars
+    val DarkSurfaceContainer = Color(0xFF191F1B)       // Server cards and metric tiles
+    val DarkSurfaceContainerHigh = Color(0xFF222B24)   // Card hover states, elevated toolbars
+    val DarkSurfaceContainerHighest = Color(0xFF2A352D) // Dialogs, menus and filled inputs
+    val DarkOnSurface = Color(0xFFF4F2EB)
+    val DarkOnSurfaceVariant = Color(0xFFACB7AD)
+    val DarkOutline = Color(0xFF758377)
+    val DarkOutlineVariant = Color(0xFF353F37)
 
     // Emerald Primary (Dark)
-    val EmeraldSeed = Color(0xFF10B981)
-    val DarkPrimary = Color(0xFF34D399)
-    val DarkOnPrimary = Color(0xFF003824)
-    val DarkPrimaryContainer = Color(0xFF064E3B)
-    val DarkOnPrimaryContainer = Color(0xFFA7F3D0)
+    val EmeraldSeed = Color(0xFF81BB55)
+    val DarkPrimary = Color(0xFFAFE577)
+    val DarkOnPrimary = Color(0xFF172313)
+    val DarkPrimaryContainer = Color(0xFF2C4125)
+    val DarkOnPrimaryContainer = Color(0xFFC6EDAA)
 
     // Slate Secondary (Dark)
-    val DarkSecondary = Color(0xFF94A3B8)
-    val DarkOnSecondary = Color(0xFF0F172A)
-    val DarkSecondaryContainer = Color(0xFF1E293B)
-    val DarkOnSecondaryContainer = Color(0xFFE2E8F0)
+    val DarkSecondary = Color(0xFFACB7AD)
+    val DarkOnSecondary = Color(0xFF141917)
+    val DarkSecondaryContainer = Color(0xFF29352B)
+    val DarkOnSecondaryContainer = Color(0xFFF4F2EB)
 
     // Diamond Tertiary (Dark)
-    val DarkTertiary = Color(0xFF22D3EE)
-    val DarkOnTertiary = Color(0xFF003640)
-    val DarkTertiaryContainer = Color(0xFF0E4F5C)
-    val DarkOnTertiaryContainer = Color(0xFFCFFAFE)
+    val DarkTertiary = Color(0xFF88D4D0)
+    val DarkOnTertiary = Color(0xFF113737)
+    val DarkTertiaryContainer = Color(0xFF255453)
+    val DarkOnTertiaryContainer = Color(0xFFBAEBE8)
 
     // Gold Warning Extended (Dark)
     val GoldSeed = Color(0xFFF59E0B)
-    val DarkWarning = Color(0xFFFBBF24)
-    val DarkOnWarning = Color(0xFF3D2600)
-    val DarkWarningContainer = Color(0xFF452706)
-    val DarkOnWarningContainer = Color(0xFFFDE68A)
+    val DarkWarning = Color(0xFFF8BD67)
+    val DarkOnWarning = Color(0xFF3A240B)
+    val DarkWarningContainer = Color(0xFF49331A)
+    val DarkOnWarningContainer = Color(0xFFFFD8A0)
 
     // Redstone Error (Dark)
     val DarkError = Color(0xFFF87171)
@@ -98,7 +98,7 @@ object MineServePalette {
     val LightErrorContainer = Color(0xFFFEE2E2)
     val LightOnErrorContainer = Color(0xFF5C1111)
 
-    // Minecraft Console 16-Color ANSI / Section Code Palette (rendered on #070A12 terminalSurface)
+    // Minecraft Console 16-Color ANSI / Section Code Palette (rendered on #0D110F terminalSurface)
     val McBlack = Color(0xFF000000)
     val McDarkBlue = Color(0xFF0000AA)
     val McDarkGreen = Color(0xFF00AA00)

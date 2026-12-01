@@ -46,6 +46,7 @@ fun ServerStatusBadge(
             colorScheme.onPrimaryContainer,
             extended.onlineEmerald
         )
+        ServerBadgeState.Offline,
         ServerBadgeState.Starting,
         ServerBadgeState.Stopping -> Triple(
             extended.warningContainer,
@@ -57,11 +58,6 @@ fun ServerStatusBadge(
             colorScheme.errorContainer,
             colorScheme.onErrorContainer,
             colorScheme.error
-        )
-        ServerBadgeState.Offline -> Triple(
-            colorScheme.surfaceContainerHighest,
-            colorScheme.onSurfaceVariant,
-            colorScheme.outline
         )
     }
 

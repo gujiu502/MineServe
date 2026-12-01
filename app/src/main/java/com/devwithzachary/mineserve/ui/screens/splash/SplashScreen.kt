@@ -3,7 +3,6 @@ package com.devwithzachary.mineserve.ui.screens.splash
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,11 +43,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.devwithzachary.mineserve.R
-import com.devwithzachary.mineserve.designsystem.assets.MineServeBrandAssets
 import com.devwithzachary.mineserve.designsystem.components.MineServeCard
 import com.devwithzachary.mineserve.designsystem.theme.LocalMineServeColors
 import com.devwithzachary.mineserve.designsystem.theme.LocalMineServeMonoFontFamily
 import com.devwithzachary.mineserve.engine.RootfsSetupState
+import com.devwithzachary.mineserve.ui.components.MineServeMark
 import com.devwithzachary.mineserve.ui.components.NotificationPermissionCard
 import com.devwithzachary.mineserve.ui.theme.LayoutManager
 
@@ -98,13 +97,7 @@ fun SplashScreen(
                     .fillMaxWidth()
                     .verticalScroll(scrollState)
             ) {
-                Image(
-                    painter = MineServeBrandAssets.brandIconPainter(),
-                    contentDescription = stringResource(R.string.app_name),
-                    modifier = Modifier
-                        .size(96.dp)
-                        .clip(ShapeDefaults.ExtraLarge)
-                )
+                MineServeMark(Modifier.size(96.dp))
 
                 Spacer(modifier = Modifier.height(18.dp))
 

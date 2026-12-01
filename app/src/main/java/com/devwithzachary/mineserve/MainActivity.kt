@@ -35,6 +35,7 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import com.devwithzachary.mineserve.core.CoreLog
 import com.devwithzachary.mineserve.core.Logger
+import com.devwithzachary.mineserve.model.MineServeAboutData
 import com.devwithzachary.mineserve.model.MinecraftServer
 import com.devwithzachary.mineserve.model.ServerProperties
 import com.devwithzachary.mineserve.model.ServerStatus
@@ -310,6 +311,7 @@ fun MineServeApp(viewModel: MainViewModel) {
                         plugins = plugins,
                         storageBytes = storageBytes,
                         tunnelState = tunnelState,
+                        webAdminPort = webAdminState.port.takeIf { webAdminState.isRunning },
                         onBack = { navigateBack() },
                         onStartServer = {
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -443,7 +445,7 @@ fun MineServeApp(viewModel: MainViewModel) {
                     onOpenGitHubReleases = {
                         if (!BuildConfig.IS_PLAY_STORE) {
                             try {
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/devwithzachary/MineServe/releases"))
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(MineServeAboutData.GITHUB_RELEASES_URL))
                                 context.startActivity(intent)
                             } catch (_: Exception) {}
                         }

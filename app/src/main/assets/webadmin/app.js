@@ -102,7 +102,10 @@
       state.subTabs[tab] = subTab;
     }
     document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.tab === tab);
+      const active = btn.dataset.tab === tab;
+      btn.classList.toggle("active", active);
+      if (active) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
     });
     document.querySelectorAll(".tab-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `tab-${tab}`);
@@ -237,15 +240,24 @@
   }
 
   async function apiFetch(url, options = {}) {
-    const res = await fetch(url, {
-      credentials: "same-origin",
-      headers: {
-        "Content-Type": "application/json",
-        ...(options.headers || {})
-      },
-      ...options
-    });
-    const text = await res.text();
+    let res;
+    let text;
+    try {
+      res = await fetch(url, {
+        credentials: "same-origin",
+        headers: {
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        },
+        ...options
+      });
+      text = await res.text();
+      $("connection-lost").classList.add("hidden");
+    } catch (error) {
+      if (error.name === "AbortError") throw error;
+      $("connection-lost").classList.remove("hidden");
+      throw new Error("無法連線至管理面板。請確認手機與區域網路連線。", { cause: error });
+    }
     let data = {};
     try { data = text ? JSON.parse(text) : {}; } catch (_) {}
     if (res.status === 401 && url !== "/api/login") {
@@ -318,6 +330,7 @@
       state.eventSource = es;
       es.addEventListener("open", () => {
         state.sseConnected = true;
+        $("connection-lost").classList.add("hidden");
       });
       es.addEventListener("console", (evt) => {
         if (state.selectedServerId !== serverId) return;
@@ -593,13 +606,14 @@
       return;
     }
     container.innerHTML = state.servers.map((s) => `
-      <div class="server-item ${s.id === state.selectedServerId ? "active" : ""}" data-id="${escapeHtml(s.id)}">
-        <span class="dot ${escapeHtml(s.status)}"></span>
-        <div class="server-item-text">
-          <div class="server-item-name">${escapeHtml(s.name)}</div>
-          <div class="server-item-sub">${escapeHtml(s.typeLabel || s.type)} ${escapeHtml(s.version)} :${s.port}</div>
-        </div>
-      </div>
+      <button type="button" class="server-item ${s.id === state.selectedServerId ? "active" : ""}"
+              data-id="${escapeHtml(s.id)}" aria-current="${s.id === state.selectedServerId ? "true" : "false"}">
+        <span class="dot ${escapeHtml(s.status)}" aria-hidden="true"></span>
+        <span class="server-item-text">
+          <span class="server-item-name">${escapeHtml(s.name)}</span>
+          <span class="server-item-sub">${escapeHtml(s.typeLabel || s.type)} ${escapeHtml(s.version)} :${s.port}</span>
+        </span>
+      </button>
     `).join("");
 
     container.querySelectorAll(".server-item").forEach((el) => {
@@ -649,10 +663,10 @@
     document.body.appendChild(ta);
     ta.select();
     try {
-      document.execCommand("copy");
+      if (!document.execCommand("copy")) throw new Error("Copy failed");
       showToast(`複製 ${label}: ${text}`);
     } catch (_) {
-      showToast("無法複製至剪貼板", "error");
+      showToast("無法複製到剪貼簿", "error");
     }
     document.body.removeChild(ta);
   }
@@ -689,7 +703,7 @@
       }
     } else if (tunnelStatus === "connecting") {
       pubBtn.className = "m3-chip m3-chip--warning net-chip-btn";
-      badge.textContent = `${net.tunnelProviderLabel || "通道"}: Connecting`;
+      badge.textContent = `${net.tunnelProviderLabel || "通道"}・連線中`;
       note.textContent = net.tunnelMessage || "建立公開隧道...";
     } else if (pfStatus === "discovering") {
       pubBtn.className = "m3-chip m3-chip--warning net-chip-btn";
@@ -697,7 +711,7 @@
       note.textContent = net.portForwardMessage || "映射路由器端口...";
     } else if (tunnelStatus === "error") {
       pubBtn.className = "m3-chip m3-chip--error net-chip-btn";
-      badge.textContent = `${net.tunnelProviderLabel || "通道"}: Error`;
+      badge.textContent = `${net.tunnelProviderLabel || "通道"}・連線失敗`;
       note.textContent = net.tunnelMessage || "隧道連接失敗";
     } else if (pfStatus === "failed") {
       pubBtn.className = "m3-chip m3-chip--error net-chip-btn";
@@ -737,6 +751,7 @@
       $("active-server-meta").textContent = "";
       $("active-server-badge")?.classList.add("hidden");
       $("connection-strip")?.classList.add("hidden");
+      $("btn-copy-local-addr").classList.add("hidden");
       $("server-controls").classList.add("hidden");
       $("server-workspace").classList.add("hidden");
       $("empty-state").classList.remove("hidden");
@@ -804,7 +819,7 @@
     if (!out) return;
     const countEl = $("console-line-count");
     if (countEl) {
-      countEl.textContent = `Live Server 控制台 (${lines.length} 行)`;
+      countEl.textContent = `即時控制台 (${lines.length} 行)`;
     }
     let nextText = lines.join("\n");
     if (!nextText.trim()) {
@@ -2210,6 +2225,18 @@
 
   // Event Listeners
   function bindEvents() {
+    const panelAddress = window.location.origin;
+    $("net-panel-addr").textContent = panelAddress;
+    $("btn-copy-panel-addr").addEventListener("click", () => {
+      copyTextToClipboard(panelAddress, "網頁管理網址");
+    });
+    $("btn-reconnect").addEventListener("click", async () => {
+      await loadServers();
+      if (state.selectedServerId && !state.sseConnected) {
+        connectServerStream(state.selectedServerId);
+      }
+      await pollActiveData();
+    });
     $("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       $("login-error").classList.add("hidden");
@@ -2349,14 +2376,14 @@
     $("btn-copy-public-addr")?.addEventListener("click", () => {
       const addr = $("btn-copy-public-addr")?.dataset?.addr || "";
       if (addr) {
-        copyTextToClipboard(addr, "public address");
+        copyTextToClipboard(addr, "公開位址");
       } else {
         setActiveTab("management", "settings");
       }
     });
     $("btn-copy-local-addr")?.addEventListener("click", () => {
       const addr = $("btn-copy-local-addr")?.dataset?.addr || "";
-      copyTextToClipboard(addr, "LAN address");
+      copyTextToClipboard(addr, "遊戲位址");
     });
     $("btn-open-network-tab")?.addEventListener("click", () => {
       setActiveTab("management", "settings");
@@ -3288,7 +3315,6 @@
         b.classList.toggle("active", b.dataset.aboutTab === tabName);
       });
       $("about-changelog-section")?.classList.toggle("hidden", tabName !== "changelog");
-      $("about-supporters-section")?.classList.toggle("hidden", tabName !== "supporters");
       $("about-credits-section")?.classList.toggle("hidden", tabName !== "credits");
     };
 
@@ -3296,7 +3322,8 @@
       try {
         const data = await apiFetch("/api/about");
         cachedAboutData = data;
-        if ($("about-version-badge")) $("about-version-badge").textContent = `v${data.version || "1.8.1"}`;
+        const version = data.version || state.systemInfo?.version;
+        if ($("about-version-badge")) $("about-version-badge").textContent = version ? "v" + version : "—";
         if ($("about-platform-badge")) $("about-platform-badge").textContent = String(data.platform || "linux").toUpperCase();
 
         const links = data.links || {};
@@ -3304,37 +3331,6 @@
         if (links.githubRepo && $("about-link-github")) $("about-link-github").href = links.githubRepo;
         if (links.githubIssues && $("about-link-issues")) $("about-link-issues").href = links.githubIssues;
         if (links.discord && $("about-link-discord")) $("about-link-discord").href = links.discord;
-
-        const isPlay = !!data.isPlayStore;
-        $("about-tab-supporters-btn")?.classList.toggle("hidden", isPlay);
-
-        const supporters = data.supporters || [];
-        if ($("about-tab-supporters-btn")) {
-          $("about-tab-supporters-btn").textContent = `支持者 (${supporters.length})`;
-        }
-        if ($("about-tab-credits-btn")) {
-          $("about-tab-credits-btn").textContent = `開源致謝 (${(data.credits || []).length})`;
-        }
-        if ($("about-supporters-list")) {
-          if (supporters.length === 0) {
-            $("about-supporters-list").innerHTML = `<div class="player-sub" style="padding:14px;">支援者清單將在此顯示。</div>`;
-          } else {
-            $("about-supporters-list").innerHTML = supporters.map((s) => `
-              <div class="m3-table-row">
-                <div style="display:flex;align-items:center;gap:12px;min-width:0;flex:1;">
-                  <span class="supporter-heart-badge">
-                    <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="m12 21l-1.45-1.3q-2.525-2.275-4.175-3.925T3.75 12.812T2.388 10.4T2 8.15Q2 5.8 3.575 4.225T7.5 2.65q1.3 0 2.475.55T12 4.75q.85-1 2.025-1.55t2.475-.55q2.35 0 3.925 1.575T22 8.15q0 1.15-.387 2.25t-1.363 2.412t-2.625 2.963T13.45 19.7z"/></svg>
-                  </span>
-                  <div style="min-width:0;">
-                    <div><strong>${escapeHtml(s.name)}</strong></div>
-                    <div style="font-size:11px;font-weight:600;color:var(--md-sys-color-primary);">${escapeHtml(s.tier || "")}</div>
-                  </div>
-                </div>
-                <span class="m3-chip m3-chip--error">支援者</span>
-              </div>
-            `).join("");
-          }
-        }
 
         const changelog = data.changelog || [];
         if ($("about-changelog-list")) {
@@ -3390,7 +3386,7 @@
           ta.value = text;
           document.body.appendChild(ta);
           ta.select();
-          document.execCommand("copy");
+          if (!document.execCommand("copy")) throw new Error("Copy failed");
           ta.remove();
         }
         showToast("控制台輸出已複製至剪貼板!");

@@ -94,7 +94,7 @@ internal class AptInstallProgressTracker(
                 expectedPackages = total
             }
             phase = Phase.DOWNLOADING
-            advanceTo(38, "Preparing to download $expectedPackages packages...")
+            advanceTo(38, "準備下載 $expectedPackages 個套件…")
             return AptProgressSnapshot(currentPercent, currentStatus)
         }
 
@@ -105,9 +105,9 @@ internal class AptInstallProgressTracker(
                 val triggerName = TRIGGERS_REGEX.find(line)?.groupValues?.getOrNull(1)
                 val next = (95 + triggerCount).coerceAtMost(98)
                 val msg = if (triggerName != null) {
-                    "Processing triggers: $triggerName..."
+                    "正在處理套件觸發程序：$triggerName"
                 } else {
-                    "Processing package triggers..."
+                    "正在處理套件觸發程序…"
                 }
                 advanceTo(next, msg)
             }
@@ -123,9 +123,9 @@ internal class AptInstallProgressTracker(
                 val ratio = (configuredPackages.toFloat() / expectedPackages.coerceAtLeast(1)).coerceIn(0f, 1f)
                 val next = 72 + (ratio * 23f).toInt()
                 val msg = if (pkg != null) {
-                    "Configuring $pkg ($configuredPackages/$expectedPackages)..."
+                    "正在設定 $pkg（$configuredPackages/$expectedPackages）…"
                 } else {
-                    "Configuring OpenJDK packages ($configuredPackages/$expectedPackages)..."
+                    "正在設定 OpenJDK 套件（$configuredPackages/$expectedPackages）…"
                 }
                 advanceTo(next, msg)
             }
@@ -136,9 +136,9 @@ internal class AptInstallProgressTracker(
                 val ratio = (unpackedPackages.toFloat() / expectedPackages.coerceAtLeast(1)).coerceIn(0f, 1f)
                 val next = 52 + (ratio * 20f).toInt()
                 val msg = if (pkg != null) {
-                    "Unpacking $pkg ($unpackedPackages/$expectedPackages)..."
+                    "正在解開 $pkg（$unpackedPackages/$expectedPackages）…"
                 } else {
-                    "Unpacking OpenJDK packages ($unpackedPackages/$expectedPackages)..."
+                    "正在解開 OpenJDK 套件（$unpackedPackages/$expectedPackages）…"
                 }
                 advanceTo(next, msg)
             }
@@ -153,12 +153,12 @@ internal class AptInstallProgressTracker(
                     phase = Phase.UNPACKING
                     advanceTo(52, "Download complete. Unpacking packages...")
                 } else if (phase == Phase.UPDATE) {
-                    advanceTo(34, "Package index updated...")
+                    advanceTo(34, "套件索引已更新")
                 }
             }
             line.startsWith("Need to get ") -> {
                 phase = Phase.DOWNLOADING
-                advanceTo(38, "Downloading OpenJDK packages...")
+                advanceTo(38, "正在下載 OpenJDK 套件…")
             }
             line.startsWith("Reading state information") -> {
                 if (phase.ordinal <= Phase.RESOLVING.ordinal) {
@@ -183,7 +183,7 @@ internal class AptInstallProgressTracker(
                     downloadedPackages++
                     val ratio = (downloadedPackages.toFloat() / expectedPackages.coerceAtLeast(1)).coerceIn(0f, 1f)
                     val next = 38 + (ratio * 14f).toInt()
-                    advanceTo(next, "Downloading packages ($downloadedPackages/$expectedPackages)...")
+                    advanceTo(next, "正在下載套件（$downloadedPackages/$expectedPackages）…")
                 } else if (phase == Phase.UPDATE) {
                     updateLines++
                     val next = 25 + ((updateLines * 8) / 12).coerceAtMost(8)
@@ -258,21 +258,21 @@ class RootfsManager(private val context: Context, private val pRootEngine: PRoot
         onSuccess: suspend () -> Unit = {}
     ) {
         MineServeForegroundService.isRootfsSetupActive = true
-        MineServeForegroundService.rootfsSetupStatusText = "Preparing Ubuntu runtime..."
+        MineServeForegroundService.rootfsSetupStatusText = "正在準備 Ubuntu 執行環境…"
         MineServeForegroundService.start(context)
         try {
             if (!forceReinstall && isBaseRootfsExtracted()) {
                 val setupLogs = mutableListOf(
-                    "Ubuntu rootfs is already extracted.",
-                    "Configuring DNS resolvers and APT environment..."
+                    "Ubuntu 根目錄已解壓縮。",
+                    "正在設定 DNS 解析及 APT 環境…"
                 )
                 _setupState.value = RootfsSetupState.Extracting(
-                    message = "Preparing OpenJDK 21 installation...",
+                    message = "正在準備安裝 OpenJDK 21…",
                     progressPercent = 25,
                     logs = setupLogs.toList(),
-                    stageTitle = "Installing OpenJDK 21"
+                    stageTitle = "正在安裝 OpenJDK 21"
                 )
-                MineServeForegroundService.rootfsSetupStatusText = "Installing OpenJDK 21 (25%)..."
+                MineServeForegroundService.rootfsSetupStatusText = "正在安裝 OpenJDK 21 (25%)..."
                 withContext(Dispatchers.IO) {
                     configureSystemFiles(isInitialSetup = false)
                 }
@@ -284,11 +284,11 @@ class RootfsManager(private val context: Context, private val pRootEngine: PRoot
             setupRootfs().collect { state ->
                 when (state) {
                     is RootfsSetupState.Downloading -> {
-                        MineServeForegroundService.rootfsSetupStatusText = "Downloading Ubuntu runtime (${state.progressPercent}%)"
+                        MineServeForegroundService.rootfsSetupStatusText = "正在下載 Ubuntu 執行環境 (${state.progressPercent}%)"
                         _setupState.value = state
                     }
                     is RootfsSetupState.Extracting -> {
-                        val prefix = state.stageTitle ?: "Setting up runtime"
+                        val prefix = state.stageTitle ?: "正在設定執行環境"
                         MineServeForegroundService.rootfsSetupStatusText = "$prefix (${state.progressPercent}%)"
                         _setupState.value = state
                     }
@@ -368,7 +368,7 @@ class RootfsManager(private val context: Context, private val pRootEngine: PRoot
                     )
                 }
                 archiveFile.delete()
-                logList.add("Configuring DNS resolvers and APT environment...")
+                logList.add("正在設定 DNS 解析及 APT 環境…")
                 _setupState.value = RootfsSetupState.Extracting(
                     message = "Configuring system files and permissions...",
                     progressPercent = 24,
@@ -403,14 +403,14 @@ class RootfsManager(private val context: Context, private val pRootEngine: PRoot
 
         val progressTracker = AptInstallProgressTracker(startPercent = 25, maxPercent = 99)
 
-        appendSetupLog("Installing OpenJDK 21 runtime environment...")
+        appendSetupLog("正在安裝 OpenJDK 21 執行環境…")
         _setupState.value = RootfsSetupState.Extracting(
             message = "Updating Ubuntu package index...",
             progressPercent = 25,
             logs = setupLogs.toList(),
-            stageTitle = "Installing OpenJDK 21"
+            stageTitle = "正在安裝 OpenJDK 21"
         )
-        MineServeForegroundService.rootfsSetupStatusText = "Installing OpenJDK 21 (25%)"
+        MineServeForegroundService.rootfsSetupStatusText = "正在安裝 OpenJDK 21 (25%)"
 
         var javaSucceeded = false
         var javaErrorMsg: String? = null
@@ -421,12 +421,12 @@ class RootfsManager(private val context: Context, private val pRootEngine: PRoot
                     appendSetupLog(javaState.message)
                     val snapshot = progressTracker.onLine(javaState.message)
                     MineServeForegroundService.rootfsSetupStatusText =
-                        "Installing OpenJDK 21 (${snapshot.percent}%): ${snapshot.statusMessage}"
+                        "正在安裝 OpenJDK 21 (${snapshot.percent}%): ${snapshot.statusMessage}"
                     _setupState.value = RootfsSetupState.Extracting(
                         message = snapshot.statusMessage,
                         progressPercent = snapshot.percent,
                         logs = setupLogs.toList(),
-                        stageTitle = "Installing OpenJDK 21"
+                        stageTitle = "正在安裝 OpenJDK 21"
                     )
                 }
                 is JavaInstallState.Success -> {
@@ -451,7 +451,7 @@ class RootfsManager(private val context: Context, private val pRootEngine: PRoot
             onSuccess()
         } else {
             _isInstalled.value = isInstalled()
-            val errMsg = javaErrorMsg ?: "Failed to install OpenJDK 21 inside the container."
+            val errMsg = javaErrorMsg ?: "無法在容器中安裝 OpenJDK 21。"
             _setupState.value = RootfsSetupState.Error(
                 message = "OpenJDK 21 installation failed: $errMsg",
                 logs = setupLogs.toList()

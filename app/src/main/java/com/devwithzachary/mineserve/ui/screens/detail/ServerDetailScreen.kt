@@ -25,7 +25,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.DeleteForever
-import androidx.compose.material.icons.rounded.Lan
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Public
@@ -63,6 +62,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -95,11 +95,12 @@ import com.devwithzachary.mineserve.model.ServerType
 import com.devwithzachary.mineserve.tunnel.TunnelState
 import com.devwithzachary.mineserve.ui.components.ServerShareDialog
 import com.devwithzachary.mineserve.ui.components.TunnelSecurityWarningCard
+import com.devwithzachary.mineserve.ui.screens.dashboard.LanAddressRow
+import com.devwithzachary.mineserve.ui.screens.dashboard.rememberLanIp
 import kotlinx.coroutines.launch
-import java.net.NetworkInterface
 
 private enum class DetailTab {
-    CONSOLE, PERFORMANCE, PLAYERS, SETTINGS
+    CONSOLE, PERFORMANCE, PLAYERS, CONTENT, WORLD_MAP, MANAGEMENT
 }
 
 private enum class SettingsSubSection {
@@ -190,6 +191,7 @@ fun ServerDetailScreen(
     onRemoveBannedIp: suspend (String) -> Boolean = { false },
     onDeleteServer: () -> Unit,
     initialTab: Int = 0,
+    webAdminPort: Int? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -201,20 +203,15 @@ fun ServerDetailScreen(
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
 
-    var selectedTab by remember { mutableIntStateOf(initialTab) }
-    var selectedSettingsSection by remember { mutableStateOf(SettingsSubSection.GENERAL) }
+    var selectedTab by rememberSaveable(server.id) { mutableIntStateOf(initialTab) }
+    var contentSection by rememberSaveable(server.id) { mutableStateOf(SettingsSubSection.PLUGINS_MODS) }
+    var worldSection by rememberSaveable(server.id) { mutableStateOf(SettingsSubSection.WORLD) }
+    var managementSection by rememberSaveable(server.id) { mutableStateOf(SettingsSubSection.GENERAL) }
     var showOverflowMenu by remember { mutableStateOf(false) }
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showShareDialog by remember { mutableStateOf(false) }
 
     BackHandler(onBack = onBack)
-
-    val topTabs = listOf(
-        DetailTab.CONSOLE to stringResource(R.string.tab_console),
-        DetailTab.PERFORMANCE to stringResource(R.string.tab_performance),
-        DetailTab.PLAYERS to stringResource(R.string.tab_players),
-        DetailTab.SETTINGS to stringResource(R.string.tab_settings)
-    )
 
     val showPluginsOrMods = server.type.supportsPlugins || server.type.supportsMods
     val pluginModLabel = when {
@@ -226,21 +223,40 @@ fun ServerDetailScreen(
     val showLiveMap = !server.type.isProxy && !server.type.isBedrockNative &&
         server.type != ServerType.VANILLA && (server.type.supportsPlugins || server.type.supportsMods)
 
-    val settingsSubSections = remember(server.type, pluginModLabel, showPluginsOrMods, showWorld, showLiveMap) {
-        buildList {
-            add(SettingsSubSection.GENERAL to "General")
+    val topTabs = listOf(
+        DetailTab.CONSOLE to stringResource(R.string.tab_console),
+        DetailTab.PERFORMANCE to stringResource(R.string.tab_performance),
+        DetailTab.PLAYERS to stringResource(R.string.tab_players),
+        DetailTab.CONTENT to stringResource(R.string.tab_content),
+        DetailTab.WORLD_MAP to stringResource(R.string.tab_world_map),
+        DetailTab.MANAGEMENT to stringResource(R.string.tab_management)
+    )
+    val visibleTabs = topTabs.filter { showWorld || it.first != DetailTab.WORLD_MAP }
+    val activeTabIndex = visibleTabs.indexOfFirst { it.first.ordinal == selectedTab }.coerceAtLeast(0)
+    val activeTab = visibleTabs[activeTabIndex].first
+    val settingsSubSections = when (activeTab) {
+        DetailTab.CONTENT -> buildList {
             if (showPluginsOrMods) add(SettingsSubSection.PLUGINS_MODS to pluginModLabel)
             add(SettingsSubSection.FILES to context.getString(R.string.tab_files))
-            if (showWorld) add(SettingsSubSection.WORLD to context.getString(R.string.tab_world))
-            if (showLiveMap) add(SettingsSubSection.LIVE_MAP to context.getString(R.string.tab_live_map))
-            add(SettingsSubSection.BACKUPS to context.getString(R.string.tab_backups))
-            add(SettingsSubSection.AUTOMATION to context.getString(R.string.tab_automation))
         }
+        DetailTab.WORLD_MAP -> buildList {
+            add(SettingsSubSection.WORLD to context.getString(R.string.tab_world))
+            if (showLiveMap) add(SettingsSubSection.LIVE_MAP to context.getString(R.string.tab_live_map))
+        }
+        DetailTab.MANAGEMENT -> listOf(
+            SettingsSubSection.GENERAL to stringResource(R.string.tab_settings),
+            SettingsSubSection.BACKUPS to stringResource(R.string.tab_backups),
+            SettingsSubSection.AUTOMATION to stringResource(R.string.tab_automation)
+        )
+        else -> emptyList()
     }
-
-    if (settingsSubSections.none { it.first == selectedSettingsSection }) {
-        selectedSettingsSection = SettingsSubSection.GENERAL
+    val savedSection = when (activeTab) {
+        DetailTab.CONTENT -> contentSection
+        DetailTab.WORLD_MAP -> worldSection
+        else -> managementSection
     }
+    val activeSection = settingsSubSections.firstOrNull { it.first == savedSection }?.first
+        ?: settingsSubSections.firstOrNull()?.first
 
     val isRunning = status == ServerStatus.RUNNING
     val isStarting = status == ServerStatus.STARTING
@@ -256,10 +272,7 @@ fun ServerDetailScreen(
         ServerStatus.STANDBY -> "待機"
     }
 
-    val isInspection = androidx.compose.ui.platform.LocalInspectionMode.current
-    val localIp = remember(isInspection) {
-        if (isInspection) "192.168.1.42" else getLocalIpAddress() ?: "127.0.0.1"
-    }
+    val localIp = rememberLanIp()
 
     if (showDeleteDialog) {
         AlertDialog(
@@ -514,7 +527,6 @@ fun ServerDetailScreen(
                 .padding(innerPadding)
         ) {
             // Connection Card: Stacked LAN IP and Remote Tunnel rows
-            val lanAddress = "$localIp:${server.port}"
             MineServeCard(
                 contentPadding = PaddingValues(0.dp),
                 modifier = Modifier
@@ -522,51 +534,20 @@ fun ServerDetailScreen(
                     .padding(horizontal = 16.dp, vertical = 6.dp)
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                clipboard.setText(AnnotatedString(lanAddress))
-                                scope.launch { snackbarHostState.showSnackbar("複製 $lanAddress") }
-                            }
-                            .padding(horizontal = 14.dp, vertical = 9.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Lan,
-                            contentDescription = null,
-                            tint = colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Text(
-                            text = "區域網路",
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.SemiBold,
-                            color = colorScheme.onSurfaceVariant,
-                            modifier = Modifier.width(52.dp)
-                        )
-                        Text(
-                            text = lanAddress,
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                fontFamily = monoFont,
-                                fontWeight = FontWeight.Medium,
-                                fontFeatureSettings = "tnum"
-                            ),
-                            color = colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f)
-                        )
-                        Icon(
-                            imageVector = Icons.Rounded.ContentCopy,
-                            contentDescription = "複製 LAN 地址",
-                            tint = colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(15.dp)
+                    LanAddressRow(
+                        label = stringResource(R.string.lan_game_address),
+                        address = localIp?.let { "$it:${server.port}" },
+                        modifier = Modifier.padding(horizontal = 14.dp)
+                    )
+                    if (webAdminPort != null) {
+                        HorizontalDivider(color = colorScheme.outlineVariant)
+                        LanAddressRow(
+                            label = stringResource(R.string.lan_panel_address),
+                            address = localIp?.let { "http://$it:$webAdminPort" },
+                            modifier = Modifier.padding(horizontal = 14.dp)
                         )
                     }
-
-                    HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.35f))
+                    HorizontalDivider(color = colorScheme.outlineVariant)
 
                     when (tunnelState) {
                         is TunnelState.Connected -> {
@@ -737,15 +718,15 @@ fun ServerDetailScreen(
                 }
             }
 
-            // M3 PrimaryScrollableTabRow: Console, Performance, Players, Settings
+            // Keep the same tab order as the web panel.
             PrimaryScrollableTabRow(
-                selectedTabIndex = selectedTab,
+                selectedTabIndex = activeTabIndex,
                 containerColor = colorScheme.surfaceContainerLow,
                 contentColor = colorScheme.primary,
                 edgePadding = 16.dp,
                 indicator = {
                     TabRowDefaults.PrimaryIndicator(
-                        modifier = Modifier.tabIndicatorOffset(selectedTab, matchContentSize = true),
+                        modifier = Modifier.tabIndicatorOffset(activeTabIndex, matchContentSize = true),
                         width = Dp.Unspecified,
                         color = colorScheme.primary
                     )
@@ -754,10 +735,10 @@ fun ServerDetailScreen(
                     HorizontalDivider(color = colorScheme.outlineVariant)
                 }
             ) {
-                topTabs.forEachIndexed { index, pair ->
+                visibleTabs.forEachIndexed { index, pair ->
                     Tab(
-                        selected = selectedTab == index,
-                        onClick = { selectedTab = index },
+                        selected = activeTabIndex == index,
+                        onClick = { selectedTab = pair.first.ordinal },
                         selectedContentColor = colorScheme.primary,
                         unselectedContentColor = colorScheme.onSurfaceVariant,
                         text = {
@@ -777,7 +758,7 @@ fun ServerDetailScreen(
                     .fillMaxWidth()
                     .weight(1f)
             ) {
-                when (topTabs[selectedTab].first) {
+                when (activeTab) {
                     DetailTab.CONSOLE -> ConsoleTab(
                         emulator = emulator,
                         refreshTrigger = refreshTrigger,
@@ -806,18 +787,24 @@ fun ServerDetailScreen(
                         onAddBannedIp = onAddBannedIp,
                         onRemoveBannedIp = onRemoveBannedIp
                     )
-                    DetailTab.SETTINGS -> {
+                    DetailTab.CONTENT, DetailTab.WORLD_MAP, DetailTab.MANAGEMENT -> {
                         Column(modifier = Modifier.fillMaxSize()) {
-                            LazyRow(
+                            if (settingsSubSections.size > 1) LazyRow(
                                 modifier = Modifier.fillMaxWidth(),
                                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 items(settingsSubSections) { (section, label) ->
-                                    val selected = selectedSettingsSection == section
+                                    val selected = activeSection == section
                                     FilterChip(
                                         selected = selected,
-                                        onClick = { selectedSettingsSection = section },
+                                        onClick = {
+                                            when (activeTab) {
+                                                DetailTab.CONTENT -> contentSection = section
+                                                DetailTab.WORLD_MAP -> worldSection = section
+                                                else -> managementSection = section
+                                            }
+                                        },
                                         label = {
                                             Text(
                                                 text = label,
@@ -841,7 +828,7 @@ fun ServerDetailScreen(
                                     .fillMaxWidth()
                                     .weight(1f)
                             ) {
-                                when (selectedSettingsSection) {
+                                when (activeSection) {
                                     SettingsSubSection.GENERAL -> SettingsTab(
                                         server = server,
                                         allServers = allServers,
@@ -894,7 +881,7 @@ fun ServerDetailScreen(
                                         onSendCommand = onSendCommand,
                                         onNavigateToLiveMap = {
                                             if (showLiveMap) {
-                                                selectedSettingsSection = SettingsSubSection.LIVE_MAP
+                                                worldSection = SettingsSubSection.LIVE_MAP
                                             }
                                         }
                                     )
@@ -936,6 +923,7 @@ fun ServerDetailScreen(
                                         onEnterStandby = onEnterStandby,
                                         onExitStandby = onExitStandby
                                     )
+                                    null -> Unit
                                 }
                             }
                         }
@@ -944,23 +932,6 @@ fun ServerDetailScreen(
             }
         }
     }
-}
-
-private fun getLocalIpAddress(): String? {
-    try {
-        val interfaces = NetworkInterface.getNetworkInterfaces()
-        while (interfaces.hasMoreElements()) {
-            val iface = interfaces.nextElement()
-            val addresses = iface.inetAddresses
-            while (addresses.hasMoreElements()) {
-                val addr = addresses.nextElement()
-                if (!addr.isLoopbackAddress && addr is java.net.Inet4Address) {
-                    return addr.hostAddress
-                }
-            }
-        }
-    } catch (_: Exception) {}
-    return null
 }
 
 @com.devwithzachary.mineserve.ui.preview.MineServeScreenPreviews

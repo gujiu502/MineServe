@@ -1,7 +1,6 @@
 package com.devwithzachary.mineserve.ui.screens.credits
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,13 +15,11 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Handshake
 import androidx.compose.material.icons.rounded.VolunteerActivism
@@ -47,12 +44,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.devwithzachary.mineserve.BuildConfig
 import com.devwithzachary.mineserve.R
 import com.devwithzachary.mineserve.designsystem.components.MineServeCard
 import com.devwithzachary.mineserve.designsystem.components.MineServeTableContainer
@@ -64,20 +59,12 @@ import com.devwithzachary.mineserve.model.MineServeAboutData
 import com.devwithzachary.mineserve.model.SharedCreditCategory
 import com.devwithzachary.mineserve.ui.theme.LayoutManager
 
-data class PatreonSupporter(
-    val name: String,
-    val tier: String = "Patreon Supporter"
-)
-
-val PATREON_SUPPORTERS: List<PatreonSupporter> =
-    MineServeAboutData.SUPPORTERS.map { PatreonSupporter(name = it.name, tier = it.tier) }
-
 enum class CreditCategory(val label: String) {
-    ALL("All"),
-    SERVERS("Server Software"),
-    SYSTEM("Runtime & Linux"),
-    TUNNELING("Tunneling"),
-    LIBRARIES("APIs & Libraries")
+    ALL("全部"),
+    SERVERS("伺服器軟體"),
+    SYSTEM("執行環境與系統"),
+    TUNNELING("隧道"),
+    LIBRARIES("API 與程式庫")
 }
 
 data class SoftwareCredit(
@@ -209,7 +196,7 @@ fun CreditsScreen(
                                 modifier = Modifier.size(20.dp)
                             )
                             Text(
-                                text = "提交PR或在GitHub上報告問題以加入獎勵清單！",
+                                text = "歡迎在 GitHub 回報問題或提交程式碼。",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -227,91 +214,7 @@ fun CreditsScreen(
                     ) {
                         Icon(Icons.Rounded.Code, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("在GitHub上貢獻", fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-
-            if (!BuildConfig.IS_PLAY_STORE) {
-                MineServeCard(modifier = Modifier.fillMaxWidth()) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Favorite,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.size(22.dp)
-                            )
-                            Text(
-                                text = "項目支持者",
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                        }
-
-                        Text(
-                            text = "特別感謝我們慷慨支持MineServe開發者的Patreon、YouTube及買我一杯咖啡的會員，他們的支持推動著持續發展！",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        MineServeTableContainer {
-                            PATREON_SUPPORTERS.forEachIndexed { index, supporter ->
-                                MineServeTableRow(showDivider = index < PATREON_SUPPORTERS.lastIndex) {
-                                    Row(
-                                        modifier = Modifier.weight(1f),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(34.dp)
-                                                .clip(CircleShape)
-                                                .background(MaterialTheme.colorScheme.errorContainer),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Rounded.Favorite,
-                                                contentDescription = null,
-                                                tint = MaterialTheme.colorScheme.onErrorContainer,
-                                                modifier = Modifier.size(16.dp)
-                                            )
-                                        }
-
-                                        Column {
-                                            Text(
-                                                text = supporter.name,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.onSurface
-                                            )
-                                            Text(
-                                                text = supporter.tier,
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.primary
-                                            )
-                                        }
-                                    }
-
-                                    Surface(
-                                        shape = ShapeDefaults.Small,
-                                        color = MaterialTheme.colorScheme.errorContainer
-                                    ) {
-                                        Text(
-                                            text = "支援者",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            color = MaterialTheme.colorScheme.onErrorContainer,
-                                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                                        )
-                                    }
-                                }
-                            }
-                        }
+                        Text("前往 GitHub", fontWeight = FontWeight.Bold)
                     }
                 }
             }

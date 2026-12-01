@@ -522,4 +522,12 @@
     <string name="widget_server_details">%1$s %2$s · 連接埠 %3$d</string>
     <string name="tile_running">上線（%1$d/%2$d）</string>
     <string name="tile_stopped">已停止（點一下以啟動）</string>
+    <string name="tab_content">內容</string>
+    <string name="tab_world_map">世界與地圖</string>
+    <string name="tab_management">管理</string>
+    <string name="lan_ip">區域網路 IP</string>
+    <string name="lan_game_address">遊戲位址</string>
+    <string name="lan_panel_address">網頁管理網址</string>
+    <string name="lan_ip_unavailable">目前無法取得區域網路 IP</string>
+    <string name="lan_copy_address">複製%1$s</string>
 </resources>

@@ -1,6 +1,5 @@
 package com.devwithzachary.mineserve.ui.screens.dashboard
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -29,7 +28,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ShapeDefaults
@@ -43,16 +42,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.devwithzachary.mineserve.R
-import com.devwithzachary.mineserve.designsystem.assets.MineServeBrandAssets
 import com.devwithzachary.mineserve.model.MinecraftServer
 import com.devwithzachary.mineserve.model.ServerMetrics
 import com.devwithzachary.mineserve.model.ServerStatus
 import com.devwithzachary.mineserve.tunnel.TunnelState
+import com.devwithzachary.mineserve.ui.components.MineServeMark
 import com.devwithzachary.mineserve.ui.components.NotificationPermissionCard
 import com.devwithzachary.mineserve.ui.components.ServerCard
 import com.devwithzachary.mineserve.ui.theme.LayoutManager
@@ -89,7 +87,7 @@ fun DashboardScreen(
             listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset < 40
         }
     }
-    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
     val runningCount = serverStatuses.count {
         it.value == ServerStatus.RUNNING || it.value == ServerStatus.STARTING
@@ -104,19 +102,13 @@ fun DashboardScreen(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = colorScheme.surface,
         topBar = {
-            LargeTopAppBar(
+            TopAppBar(
                 title = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Image(
-                            painter = MineServeBrandAssets.brandIconPainter(),
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(32.dp)
-                                .clip(ShapeDefaults.Small)
-                        )
+                        MineServeMark(Modifier.size(36.dp))
                         Text(
                             text = stringResource(R.string.app_name),
                             maxLines = 1
@@ -227,7 +219,7 @@ fun DashboardScreen(
                     }
                 },
                 scrollBehavior = scrollBehavior,
-                colors = TopAppBarDefaults.largeTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = colorScheme.surface,
                     scrolledContainerColor = colorScheme.surfaceContainerLow,
                     titleContentColor = colorScheme.onSurface,

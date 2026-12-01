@@ -69,13 +69,13 @@ object MineServeAboutData {
      * Unified release version shared across Android, Linux Desktop, and Web Remote Admin.
      * Always kept in lockstep with `versionName` in `app/build.gradle.kts`.
      */
-    const val APP_VERSION = "1.8.1"
+    const val APP_VERSION = "1.10.0"
     const val VERSION_CODE = 15
 
     const val WEBSITE_URL = "https://mineserve.app"
     const val GITHUB_REPO_URL = "https://github.com/devwithzachary/MineServe"
     const val GITHUB_ISSUES_URL = "https://github.com/devwithzachary/MineServe/issues"
-    const val GITHUB_RELEASES_URL = "https://github.com/devwithzachary/MineServe/releases"
+    const val GITHUB_RELEASES_URL = "https://github.com/gujiu502/MineServe/releases"
     const val DISCORD_URL = "https://discord.gg/QdT9yCrKmV"
     const val PATREON_URL = "https://patreon.com/devwithzachary"
     const val BUYMEACOFFEE_URL = "https://www.buymeacoffee.com/devwithzachary"
@@ -270,9 +270,28 @@ object MineServeAboutData {
 
     val FULL_CHANGELOG_HISTORY: List<PlatformReleaseChangelog> = listOf(
         PlatformReleaseChangelog(
+            version = "v1.10.0",
+            date = "2026-12-01",
+            initialExpanded = true,
+            highlights = listOf(
+                PlatformChangelogHighlight(
+                    text = "重新設計 Android 與區域網路管理面板，統一伺服器狀態、主要操作和管理分頁。",
+                    platform = ChangelogPlatform.ANDROID
+                ),
+                PlatformChangelogHighlight(
+                    text = "分別顯示並複製遊戲連線位址與網頁管理網址。",
+                    platform = ChangelogPlatform.ANDROID
+                ),
+                PlatformChangelogHighlight(
+                    text = "瀏覽器與面板失去連線時，可直接重試。",
+                    platform = ChangelogPlatform.ALL
+                )
+            )
+        ),
+        PlatformReleaseChangelog(
             version = "v1.9.0",
             date = "進行中",
-            initialExpanded = true,
+            initialExpanded = false,
             highlights = listOf(
                 PlatformChangelogHighlight(
                     text = "已添加 beta 版本，支援 macOS (Apple Silicon 和 Intel) 及 Windows (x64)，包含桌面應用程式和無頭模式。",

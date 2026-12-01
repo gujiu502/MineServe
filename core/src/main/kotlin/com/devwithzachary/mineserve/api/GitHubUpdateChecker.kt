@@ -1,6 +1,7 @@
 package com.devwithzachary.mineserve.api
 
 import com.devwithzachary.mineserve.core.CoreLog as Log
+import com.devwithzachary.mineserve.model.MineServeAboutData
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
@@ -18,7 +19,7 @@ class GitHubUpdateChecker(
 ) {
     companion object {
         private const val TAG = "GitHubUpdateChecker"
-        private const val RELEASES_API_URL = "https://api.github.com/repos/devwithzachary/mineserve/releases/latest"
+        private const val RELEASES_API_URL = "https://api.github.com/repos/gujiu502/MineServe/releases/latest"
     }
 
     suspend fun checkLatestRelease(currentVersionName: String): UpdateCheckResult = withContext(Dispatchers.IO) {
@@ -32,16 +33,16 @@ class GitHubUpdateChecker(
                     if (resp.code == 404) {
                         return@withContext UpdateCheckResult.UpToDate(currentVersionName, currentVersionName)
                     }
-                    return@withContext UpdateCheckResult.Error("GitHub API HTTP error: ${resp.code}")
+                    return@withContext UpdateCheckResult.Error("GitHub API 回應錯誤 ${resp.code}")
                 }
 
-                val body = resp.body?.string() ?: return@withContext UpdateCheckResult.Error("Empty response from GitHub")
+                val body = resp.body?.string() ?: return@withContext UpdateCheckResult.Error("GitHub 回應沒有內容")
                 val obj = json.parseToJsonElement(body).jsonObject
 
                 val tagName = obj["tag_name"]?.jsonPrimitive?.contentOrNull ?: ""
                 val name = obj["name"]?.jsonPrimitive?.contentOrNull ?: tagName
                 val releaseNotes = obj["body"]?.jsonPrimitive?.contentOrNull ?: ""
-                val htmlUrl = obj["html_url"]?.jsonPrimitive?.contentOrNull ?: "https://github.com/devwithzachary/mineserve/releases"
+                val htmlUrl = obj["html_url"]?.jsonPrimitive?.contentOrNull ?: MineServeAboutData.GITHUB_RELEASES_URL
                 val publishedAt = obj["published_at"]?.jsonPrimitive?.contentOrNull ?: ""
 
                 // Find direct APK download asset if present
@@ -79,7 +80,7 @@ class GitHubUpdateChecker(
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed checking GitHub release: ${e.message}", e)
-            UpdateCheckResult.Error(e.message ?: "Failed to connect to GitHub")
+            UpdateCheckResult.Error(e.message ?: "無法連線至 GitHub")
         }
     }
 

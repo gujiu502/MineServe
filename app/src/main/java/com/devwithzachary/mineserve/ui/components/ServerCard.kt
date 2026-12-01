@@ -20,7 +20,7 @@ import androidx.compose.material.icons.rounded.Terminal
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ShapeDefaults
@@ -177,11 +177,9 @@ fun ServerCard(
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        // Action Row: Primary Start/Stop Button + FilledTonalButton Console
-        Row(
+        Column(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             if (isRunning || isStarting || isStopping) {
                 Button(
@@ -194,7 +192,7 @@ fun ServerCard(
                         disabledContentColor = colorScheme.onSurfaceVariant
                     ),
                     shape = ShapeDefaults.Medium,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     if (isStopping) {
                         CircularProgressIndicator(
@@ -216,7 +214,7 @@ fun ServerCard(
                         contentColor = colorScheme.onPrimary
                     ),
                     shape = ShapeDefaults.Medium,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
@@ -224,14 +222,10 @@ fun ServerCard(
                 }
             }
 
-            FilledTonalButton(
+            OutlinedButton(
                 onClick = onConsoleClick,
-                colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = colorScheme.secondaryContainer,
-                    contentColor = colorScheme.onSecondaryContainer
-                ),
                 shape = ShapeDefaults.Medium,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Icon(Icons.Rounded.Terminal, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(6.dp))

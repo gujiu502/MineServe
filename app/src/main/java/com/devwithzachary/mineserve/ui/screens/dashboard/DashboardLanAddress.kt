@@ -12,8 +12,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -24,10 +26,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.devwithzachary.mineserve.R
 import com.devwithzachary.mineserve.designsystem.components.MineServeCard
-import com.devwithzachary.mineserve.designsystem.components.MineServeTableMonoText
+import com.devwithzachary.mineserve.designsystem.theme.LocalMineServeMonoFontFamily
 import com.devwithzachary.mineserve.net.portforward.PortForwardManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
@@ -37,48 +44,68 @@ import kotlinx.coroutines.flow.map
 
 @Composable
 internal fun DashboardLanAddress(webAdminPort: Int?) {
-    val context = LocalContext.current
-    val addresses = remember(context) { observeLanAddress(context) }
-    val ip by addresses.collectAsStateWithLifecycle(initialValue = null)
-    val webAddress = ip?.let { address -> webAdminPort?.let { "http://$address:$it" } }
-    val copyAddress = webAddress ?: ip
-
+    val ip = rememberLanIp()
     MineServeCard(modifier = Modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text("區域網路 IP", style = MaterialTheme.typography.titleSmall)
-                if (ip == null) {
-                    Text(
-                        "連上 Wi-Fi 或乙太網路後，即可查看區域網路 IP。",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                } else {
-                    MineServeTableMonoText(text = ip.orEmpty(), color = MaterialTheme.colorScheme.onSurface)
-                    if (webAddress != null) {
-                        Text(
-                            "網頁管理",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                        MineServeTableMonoText(text = webAddress, color = MaterialTheme.colorScheme.primary)
-                    }
-                }
-            }
-            if (copyAddress != null) {
-                val copyLabel = if (webAddress != null) "複製管理網址" else "複製區域網路 IP"
-                IconButton(onClick = {
-                    val clipboard = context.getSystemService(ClipboardManager::class.java)
-                    clipboard?.setPrimaryClip(ClipData.newPlainText("MineServe address", copyAddress))
-                }) {
-                    Icon(Icons.Rounded.ContentCopy, contentDescription = copyLabel)
-                }
+        Column {
+            LanAddressRow(
+                label = stringResource(R.string.lan_ip),
+                address = ip,
+                addressStyle = MaterialTheme.typography.titleLarge
+            )
+            if (webAdminPort != null) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                LanAddressRow(
+                    stringResource(R.string.lan_panel_address),
+                    ip?.let { "http://$it:$webAdminPort" }
+                )
             }
         }
     }
+}
+
+@Composable
+internal fun LanAddressRow(
+    label: String,
+    address: String?,
+    modifier: Modifier = Modifier,
+    addressStyle: TextStyle = MaterialTheme.typography.bodyMedium
+) {
+    val context = LocalContext.current
+    Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Column(
+            modifier = Modifier.weight(1f).padding(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+        ) {
+            Text(label, style = MaterialTheme.typography.labelMedium)
+            Text(
+                text = address ?: stringResource(R.string.lan_ip_unavailable),
+                style = if (address == null) MaterialTheme.typography.bodySmall else addressStyle.copy(
+                    fontFamily = LocalMineServeMonoFontFamily.current
+                ),
+                color = if (address == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary,
+                maxLines = if (address == null) 2 else 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        if (address != null) {
+            val copyLabel = stringResource(R.string.lan_copy_address, label)
+            IconButton(onClick = {
+                context.getSystemService(ClipboardManager::class.java)
+                    ?.setPrimaryClip(ClipData.newPlainText(label, address))
+            }) {
+                Icon(Icons.Rounded.ContentCopy, contentDescription = copyLabel)
+            }
+        }
+    }
+}
+
+@Composable
+internal fun rememberLanIp(): String? {
+    if (LocalInspectionMode.current) return "192.168.1.42"
+    val context = LocalContext.current
+    val addresses = remember(context) { observeLanAddress(context) }
+    val ip by addresses.collectAsStateWithLifecycle(initialValue = null)
+    return ip
 }
 
 private fun observeLanAddress(context: Context) = callbackFlow {

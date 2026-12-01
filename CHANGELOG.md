@@ -2,6 +2,13 @@
 
 All notable changes to the MineServe project will be documented in this file.
 
+## [1.10.0] - 2026-12-01
+
+- 重新設計 Android 與區域網路管理面板，採用石墨底色、亮綠操作按鈕和統一的伺服器狀態樣式。
+- 統一伺服器頁面的主控台、效能、玩家、內容、世界與地圖、管理分頁。
+- 提供可各自複製的遊戲連線位址與網頁管理網址。瀏覽器與面板失去連線時，可直接重試。
+- Android 的版本檢查改用此分支的 GitHub 發行版。
+
 ## [1.9.0] - Unreleased
 
 ### What's New

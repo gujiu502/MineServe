@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MineServe Web 管理員</title>
+  <title>MineServe 網頁管理</title>
   <link rel="stylesheet" href="/mineserve-m3-tokens.css">
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -14,7 +14,7 @@
   <div id="login-view" class="login-container">
     <div class="login-card">
       <div class="login-brand">
-        <img src="/logo.png" alt="MineServe 標誌" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <h1>MineServe</h1>
         <p>網頁遠端管理</p>
       </div>
@@ -46,12 +46,12 @@
       <div class="sidebar-header">
         <div class="brand-row">
           <div class="brand-logo-slot">
-            <img src="/logo.png" alt="MineServe 標誌" class="brand-logo-img">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
           <div class="brand-meta">
             <div class="brand-title-row">
               <span class="brand-title">MineServe</span>
-              <span id="sidebar-version-pill" class="version-pill mono">v1.8.1</span>
+              <span id="sidebar-version-pill" class="version-pill mono">—</span>
             </div>
             <div id="system-info" class="system-info">載入主機資訊中…</div>
           </div>
@@ -154,15 +154,23 @@
           </div>
         </div>
 
-        <!-- Connection & Public Access Strip -->
-        <div id="connection-strip" class="connection-strip hidden">
-          <button id="btn-copy-local-addr" class="m3-chip m3-chip--neutral net-chip-btn hidden" type="button" title="複製區域網路 IP">
-            <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18q-.825 0-1.412-.587T2 16V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v10q0 .825-.587 1.413T20 18zm0-2h16V6H4zm0 4v-2h16v2z"/></svg>
-            <span id="net-local-label" class="hidden">區域網路</span>
-            <code id="net-local-addr" class="mono"></code>
-            <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18q-.825 0-1.412-.587T7 16V4q0-.825.588-1.412T9 2h9q.825 0 1.413.588T20 4v12q0 .825-.587 1.413T18 18zm0-2h9V4H9zm-4 6q-.825 0-1.412-.587T3 20V6h2v14h11v2z"/></svg>
-          </button>
+        <div id="connection-lost" class="connection-lost hidden" role="status">
+          <span>與管理面板的連線已中斷。請確認手機仍在同一網路，且網頁管理已啟用。</span>
+          <button id="btn-reconnect" class="btn btn-secondary btn-sm" type="button">重新連線</button>
+        </div>
 
+        <div class="address-grid">
+          <button id="btn-copy-local-addr" class="address-card hidden" type="button" title="複製遊戲位址">
+            <span class="address-card-text"><span id="net-local-label">遊戲位址</span><code id="net-local-addr" class="mono"></code></span>
+            <span class="address-copy">複製</span>
+          </button>
+          <button id="btn-copy-panel-addr" class="address-card" type="button" title="複製網頁管理網址">
+            <span class="address-card-text"><span>網頁管理網址</span><code id="net-panel-addr" class="mono"></code></span>
+            <span class="address-copy">複製</span>
+          </button>
+        </div>
+
+        <div id="connection-strip" class="connection-strip hidden">
           <button id="btn-copy-public-addr" class="m3-chip m3-chip--neutral net-chip-btn" type="button" title="公開通道狀態">
             <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m-1-2.05V18q-.825 0-1.412-.587T9 16v-1l-4.8-4.8q-.075.45-.137.9T4 12q0 3.025 1.988 5.3T11 19.95m6.9-2.55q.5-.55.9-1.187t.663-1.325T19.863 13.5T20 12q0-2.45-1.362-4.475T15 4.6V5q0 .825-.587 1.413T13 7h-2v2q0 .425-.288.713T10 10H8v2h6q.425 0 .713.288T15 13v3h1q.65 0 1.175.388T17.9 17.4"/></svg>
             <span id="net-public-badge">僅限區域網路</span>
@@ -188,6 +196,46 @@
       </div>
 
       <div id="server-workspace" class="workspace hidden">
+        <!-- Canonical 6-Tab Workspace Bar -->
+        <nav class="tabs-bar" aria-label="伺服器管理分頁">
+          <button class="tab-btn active" aria-current="page" data-tab="console" type="button">控制台</button>
+          <button class="tab-btn" data-tab="performance" type="button">效能</button>
+          <button class="tab-btn" data-tab="players" type="button">玩家</button>
+          <button class="tab-btn" data-tab="content" type="button">內容</button>
+          <button class="tab-btn" data-tab="worldmap" type="button">世界與地圖</button>
+          <button class="tab-btn" data-tab="management" type="button">管理</button>
+        </nav>
+
+        <!-- Tab 1: Console -->
+        <section id="tab-console" class="tab-panel active">
+          <div class="m3-card console-card">
+            <div class="console-header-row">
+              <span id="console-line-count" class="player-sub">即時伺服器控制台</span>
+              <button type="button" id="btn-copy-console" class="btn btn-secondary btn-sm">
+                <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18q-.825 0-1.412-.587T7 16V4q0-.825.588-1.412T9 2h9q.825 0 1.413.588T20 4v12q0 .825-.587 1.413T18 18zm0-2h9V4H9zm-4 6q-.825 0-1.412-.587T3 20V6h2v14h11v2z"/></svg>
+                <span>複製控制台輸出</span>
+              </button>
+            </div>
+            <div id="console-output" class="console-output"></div>
+            <div id="console-quick-chips" class="console-quick-chips">
+              <button type="button" class="console-quick-chip" data-cmd="save-all">儲存世界</button>
+              <button type="button" class="console-quick-chip" data-cmd="list">列出玩家</button>
+              <button type="button" class="console-quick-chip" data-cmd="time set day">切換白天</button>
+              <button type="button" class="console-quick-chip" data-cmd="weather clear">切換晴天</button>
+            </div>
+            <form id="console-form" class="console-input-bar">
+              <input type="text" id="console-input" placeholder="輸入伺服器指令，例如 say Hello、list、op Steve、save-all" autocomplete="off">
+              <button type="submit" class="btn btn-primary" aria-label="送出指令">
+                <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20v-6l8-2l-8-2V4l19 8z"/></svg>
+                <span>送出</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Tab 2: Performance -->
+        <section id="tab-performance" class="tab-panel">
+
         <!-- Metrics Strip (4 MetricTelemetryTile cards) -->
         <div class="metrics-grid">
           <div class="metric-card">
@@ -227,45 +275,6 @@
           </div>
         </div>
 
-        <!-- Canonical 6-Tab Workspace Bar -->
-        <nav class="tabs-bar" aria-label="伺服器管理分頁">
-          <button class="tab-btn active" data-tab="console" type="button">控制台</button>
-          <button class="tab-btn" data-tab="performance" type="button">效能</button>
-          <button class="tab-btn" data-tab="players" type="button">玩家</button>
-          <button class="tab-btn" data-tab="content" type="button">內容</button>
-          <button class="tab-btn" data-tab="worldmap" type="button">世界 &amp; 地圖</button>
-          <button class="tab-btn" data-tab="management" type="button">管理</button>
-        </nav>
-
-        <!-- Tab 1: Console -->
-        <section id="tab-console" class="tab-panel active">
-          <div class="m3-card console-card">
-            <div class="console-header-row">
-              <span id="console-line-count" class="player-sub">即時伺服器控制台</span>
-              <button type="button" id="btn-copy-console" class="btn btn-secondary btn-sm">
-                <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18q-.825 0-1.412-.587T7 16V4q0-.825.588-1.412T9 2h9q.825 0 1.413.588T20 4v12q0 .825-.587 1.413T18 18zm0-2h9V4H9zm-4 6q-.825 0-1.412-.587T3 20V6h2v14h11v2z"/></svg>
-                <span>複製控制台輸出</span>
-              </button>
-            </div>
-            <div id="console-output" class="console-output"></div>
-            <div id="console-quick-chips" class="console-quick-chips">
-              <button type="button" class="console-quick-chip" data-cmd="save-all">儲存世界</button>
-              <button type="button" class="console-quick-chip" data-cmd="list">列出玩家</button>
-              <button type="button" class="console-quick-chip" data-cmd="time set day">切換白天</button>
-              <button type="button" class="console-quick-chip" data-cmd="weather clear">切換晴天</button>
-            </div>
-            <form id="console-form" class="console-input-bar">
-              <input type="text" id="console-input" placeholder="輸入伺服器指令，例如 say Hello、list、op Steve、save-all" autocomplete="off">
-              <button type="submit" class="btn btn-primary" aria-label="送出指令">
-                <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20v-6l8-2l-8-2V4l19 8z"/></svg>
-                <span>送出</span>
-              </button>
-            </form>
-          </div>
-        </section>
-
-        <!-- Tab 2: Performance -->
-        <section id="tab-performance" class="tab-panel">
           <div class="settings-layout">
             <div class="panel-card">
               <h3>即時效能 &amp; 儲存空間</h3>
@@ -366,7 +375,7 @@
         <section id="tab-content" class="tab-panel">
           <div class="subtab-toolbar">
             <div class="m3-segmented-row" role="tablist" aria-label="內容分區">
-              <button type="button" class="m3-segmented-btn active" data-parent-tab="content" data-subtab="plugins">模組 / 模塊</button>
+              <button type="button" class="m3-segmented-btn active" data-parent-tab="content" data-subtab="plugins">模組與外掛</button>
               <button type="button" class="m3-segmented-btn" data-parent-tab="content" data-subtab="files">檔案</button>
             </div>
           </div>
@@ -376,7 +385,7 @@
               <div class="settings-layout">
                 <div class="m3-card">
                   <div class="files-toolbar" style="margin-bottom:10px;">
-                    <h3 style="margin:0;">已安裝模組 / 模塊</h3>
+                    <h3 style="margin:0;">已安裝模組與外掛</h3>
                   </div>
                   <input type="search" id="plugins-filter-input" placeholder="篩選已安裝的模組或模塊..." style="margin-bottom:10px;">
                   <div id="plugins-installed-list" class="m3-table" style="max-height:46vh;overflow-y:auto;"></div>
@@ -627,7 +636,7 @@
         <section id="tab-management" class="tab-panel">
           <div class="subtab-toolbar">
             <div class="m3-segmented-row" role="tablist" aria-label="管理區段">
-              <button type="button" class="m3-segmented-btn active" data-parent-tab="management" data-subtab="settings">網路 &amp; JVM</button>
+              <button type="button" class="m3-segmented-btn active" data-parent-tab="management" data-subtab="settings">設定與網路</button>
               <button type="button" class="m3-segmented-btn" data-parent-tab="management" data-subtab="backups">備份</button>
               <button type="button" class="m3-segmented-btn" data-parent-tab="management" data-subtab="automation">自動化</button>
             </div>
@@ -1240,7 +1249,7 @@
             </div>
           </div>
           <div id="diag-selftest-list" class="m3-table" style="margin-top:8px;"></div>
-          <pre id="diag-logcat-output" class="console-output" style="max-height:240px;margin-top:8px;font-size:11px;">Click "Capture Logs" to inspect redacted app &amp; engine logs.</pre>
+          <pre id="diag-logcat-output" class="console-output" style="max-height:240px;margin-top:8px;font-size:11px;">選擇「擷取日誌」查看已遮蔽敏感資訊的 App 與引擎日誌。</pre>
         </div>
       </div>
 
@@ -1284,7 +1293,7 @@
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <strong style="font-size:18px;">MineServe</strong>
-              <span id="about-version-badge" class="status-badge RUNNING">v1.8.1</span>
+              <span id="about-version-badge" class="status-badge RUNNING">—</span>
               <span id="about-platform-badge" class="role-badge OWNER">LINUX</span>
               <span class="role-badge VIEWER">GPL-3.0</span>
             </div>
@@ -1302,7 +1311,6 @@
       <div class="files-toolbar" style="margin-bottom:0;">
         <div class="m3-segmented-row" role="tablist" aria-label="關於頁面">
           <button type="button" id="about-tab-changelog-btn" class="m3-segmented-btn active" data-about-tab="changelog">變更記錄</button>
-          <button type="button" id="about-tab-supporters-btn" class="m3-segmented-btn" data-about-tab="supporters">支持者</button>
           <button type="button" id="about-tab-credits-btn" class="m3-segmented-btn" data-about-tab="credits">開源致謝</button>
         </div>
         <button type="button" id="open-whatsnew-from-about-btn" class="btn btn-secondary btn-sm">查看最新動態指南</button>
@@ -1311,17 +1319,6 @@
       <div id="about-changelog-section" class="m3-card">
         <h3 style="margin-top:0;">平臺發佈歷史</h3>
         <div id="about-changelog-list" style="display:flex;flex-direction:column;gap:12px;"></div>
-      </div>
-
-      <div id="about-supporters-section" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
-        <div class="m3-card">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-            <svg class="ms-icon ms-icon--error" viewBox="0 0 24 24" fill="currentColor"><path d="m12 21l-1.45-1.3q-2.525-2.275-4.175-3.925T3.75 12.812T2.388 10.4T2 8.15Q2 5.8 3.575 4.225T7.5 2.65q1.3 0 2.475.55T12 4.75q.85-1 2.025-1.55t2.475-.55q2.35 0 3.925 1.575T22 8.15q0 1.15-.387 2.25t-1.363 2.412t-2.625 2.963T13.45 19.7z"/></svg>
-            <h3 style="margin:0;">項目支持者</h3>
-          </div>
-          <p class="player-sub" style="margin:0;">感謝 MineServe 的支持者們。</p>
-        </div>
-        <div id="about-supporters-list" class="m3-table"></div>
       </div>
 
       <div id="about-credits-section" class="m3-card hidden">

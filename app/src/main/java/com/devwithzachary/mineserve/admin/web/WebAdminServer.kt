@@ -1218,7 +1218,7 @@ class WebAdminServer(
     private fun buildNetworkSummary(server: MinecraftServer): JSONObject {
         val tState = tunnelManager.getTunnelState(server.id)
         val pfState = portForwardManager.getState(server.id)
-        val localIp = portForwardManager.getLocalWifiIpAddress().orEmpty()
+        val localIp = portForwardManager.getLocalWifiIpAddress(allowNonLanFallback = false).orEmpty()
         val providerLabel = when (server.tunnelConfig.provider) {
             TunnelProvider.MINESERVE_CLOUD -> "MineServe Cloud"
             TunnelProvider.BORE -> "Bore"

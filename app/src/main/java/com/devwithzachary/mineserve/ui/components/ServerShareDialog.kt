@@ -47,7 +47,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.devwithzachary.mineserve.R
 import com.devwithzachary.mineserve.designsystem.components.NetworkAddressChip
 import com.devwithzachary.mineserve.designsystem.theme.LocalMineServeColors
 import com.devwithzachary.mineserve.model.MinecraftServer
@@ -58,7 +60,7 @@ import com.devwithzachary.mineserve.tunnel.TunnelState
 fun ServerShareDialog(
     server: MinecraftServer,
     tunnelState: TunnelState,
-    localIp: String,
+    localIp: String?,
     onDismiss: () -> Unit,
     onEnableTunnel: () -> Unit
 ) {
@@ -228,7 +230,7 @@ fun ServerShareDialog(
                                                 putExtra(Intent.EXTRA_TEXT, shareText)
                                                 type = "text/plain"
                                             }
-                                            context.startActivity(Intent.createChooser(sendIntent, "Share Minecraft Server"))
+                                            context.startActivity(Intent.createChooser(sendIntent, "分享 Minecraft 伺服器"))
                                         },
                                         shape = ShapeDefaults.Medium,
                                         modifier = Modifier.weight(1f)
@@ -333,75 +335,79 @@ fun ServerShareDialog(
 
                 1 -> {
                     val host = localIp
-                    val port = server.port
-                    val fullAddress = "$host:$port"
-                    val bedrockDeepLink = QrCodeHelper.buildBedrockDeepLink(server.name, host, port)
+                    if (host == null) {
+                        Text(stringResource(R.string.lan_ip_unavailable))
+                    } else {
+                        val port = server.port
+                        val fullAddress = "$host:$port"
+                        val bedrockDeepLink = QrCodeHelper.buildBedrockDeepLink(server.name, host, port)
 
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        QrCodeView(content = bedrockDeepLink, sizeDp = 180.dp)
-
-                        NetworkAddressChip(
-                            address = fullAddress,
-                            isPublicTunnel = false,
-                            onCopied = {
-                                Toast.makeText(context, "複製 $it", Toast.LENGTH_SHORT).show()
-                            }
-                        )
-
-                        Row(
+                        Column(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            Button(
-                                onClick = {
-                                    runCatching {
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(bedrockDeepLink)).apply {
-                                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                        }
-                                        context.startActivity(intent)
-                                    }.onFailure {
-                                        Toast.makeText(context, "Minecraft Bedrock 沒有安裝", Toast.LENGTH_SHORT).show()
-                                    }
-                                },
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = colorScheme.primary,
-                                    contentColor = colorScheme.onPrimary
-                                ),
-                                shape = ShapeDefaults.Medium,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text("加入 Bedrock")
-                            }
+                            QrCodeView(content = bedrockDeepLink, sizeDp = 180.dp)
 
-                            FilledTonalButton(
-                                onClick = {
-                                    val shareText = QrCodeHelper.buildInviteText(
-                                        serverName = server.name,
-                                        serverType = server.type.displayName,
-                                        version = server.version,
-                                        host = host,
-                                        port = port,
-                                        isTunnel = false
-                                    )
-                                    val sendIntent = Intent().apply {
-                                        action = Intent.ACTION_SEND
-                                        putExtra(Intent.EXTRA_TEXT, shareText)
-                                        type = "text/plain"
-                                    }
-                                    context.startActivity(Intent.createChooser(sendIntent, "Share Minecraft Server"))
-                                },
-                                shape = ShapeDefaults.Medium,
-                                modifier = Modifier.weight(1f)
+                            NetworkAddressChip(
+                                address = fullAddress,
+                                isPublicTunnel = false,
+                                onCopied = {
+                                    Toast.makeText(context, "複製 $it", Toast.LENGTH_SHORT).show()
+                                }
+                            )
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text("分享邀請")
+                                Button(
+                                    onClick = {
+                                        runCatching {
+                                            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(bedrockDeepLink)).apply {
+                                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                            }
+                                            context.startActivity(intent)
+                                        }.onFailure {
+                                            Toast.makeText(context, "Minecraft Bedrock 沒有安裝", Toast.LENGTH_SHORT).show()
+                                        }
+                                    },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = colorScheme.primary,
+                                        contentColor = colorScheme.onPrimary
+                                    ),
+                                    shape = ShapeDefaults.Medium,
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text("加入 Bedrock")
+                                }
+
+                                FilledTonalButton(
+                                    onClick = {
+                                        val shareText = QrCodeHelper.buildInviteText(
+                                            serverName = server.name,
+                                            serverType = server.type.displayName,
+                                            version = server.version,
+                                            host = host,
+                                            port = port,
+                                            isTunnel = false
+                                        )
+                                        val sendIntent = Intent().apply {
+                                            action = Intent.ACTION_SEND
+                                            putExtra(Intent.EXTRA_TEXT, shareText)
+                                            type = "text/plain"
+                                        }
+                                        context.startActivity(Intent.createChooser(sendIntent, "分享 Minecraft 伺服器"))
+                                    },
+                                    shape = ShapeDefaults.Medium,
+                                    modifier = Modifier.weight(1f)
+                                ) {
+                                    Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text("分享邀請")
+                                }
                             }
                         }
                     }

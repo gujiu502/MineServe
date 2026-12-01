@@ -72,7 +72,7 @@ fun ServerCard(
         ServerStatus.STOPPING -> stringResource(R.string.status_stopping)
         ServerStatus.ERROR -> stringResource(R.string.status_error)
         ServerStatus.STOPPED -> stringResource(R.string.status_offline)
-        ServerStatus.STANDBY -> "Standby"
+        ServerStatus.STANDBY -> "待機"
     }
 
     MineServeCard(
@@ -100,7 +100,7 @@ fun ServerCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "${server.type.displayName} ${server.version} - Port ${server.port}",
+                    text = "${server.type.displayName} ${server.version} - 端口 ${server.port}",
                     style = MaterialTheme.typography.bodyMedium,
                     color = colorScheme.onSurfaceVariant,
                     maxLines = 1,
@@ -136,7 +136,7 @@ fun ServerCard(
                         modifier = Modifier.size(14.dp)
                     )
                     Text(
-                        text = if (isConnected) tunnelState.fullAddress else "Tunnel claim needed",
+                        text = if (isConnected) tunnelState.fullAddress else "需要隧道申請",
                         style = MaterialTheme.typography.bodySmall.copy(
                             fontFamily = monoFont,
                             fontWeight = FontWeight.Medium
@@ -170,7 +170,7 @@ fun ServerCard(
             if (isRunning && metrics != null) {
                 MetadataMonoChip(text = "CPU ${metrics.cpuPercentage.toInt()}%")
                 MetadataMonoChip(
-                    text = if (metrics.onlinePlayerCount == 1) "1 Player" else "${metrics.onlinePlayerCount} Players"
+                    text = if (metrics.onlinePlayerCount == 1) "1 名玩家" else "${metrics.onlinePlayerCount} 名玩家"
                 )
             }
         }

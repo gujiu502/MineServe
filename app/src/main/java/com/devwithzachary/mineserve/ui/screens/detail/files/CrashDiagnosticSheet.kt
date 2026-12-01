@@ -98,7 +98,7 @@ fun CrashDiagnosticSheet(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     MineServeTableMonoText(
-                        text = "Source: ${report.sourceFile}",
+                        text = "來源：${report.sourceFile}",
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -131,7 +131,7 @@ fun CrashDiagnosticSheet(
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
                         Text(
-                            text = "Relevant Log Snippet",
+                            text = "相關日誌片段",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -154,7 +154,7 @@ fun CrashDiagnosticSheet(
             if (report.suggestedFixes.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
-                        text = "Suggested 1-Tap Fixes",
+                        text = "建議一鍵解決方案",
                         style = MaterialTheme.typography.labelLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary

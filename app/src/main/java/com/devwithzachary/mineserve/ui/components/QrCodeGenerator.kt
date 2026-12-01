@@ -78,17 +78,17 @@ object QrCodeHelper {
         val connectionType = if (isTunnel) "Public Online Link (No Port Forwarding needed)" else "Local Wi-Fi LAN"
         val bedrockLink = buildBedrockDeepLink(serverName, host, port)
         return """
-            🎮 Join my Minecraft Server!
-            
-            Server: $serverName
-            Engine: $serverType ($version)
-            Network: $connectionType
-            
-            🔹 Java Edition Address: $host:$port
-            🔹 Bedrock Address: $host (Port: $port)
-            🔹 Bedrock 1-Tap Join Link: $bedrockLink
-            
-            Hosted with MineServe on Android
+            🎮 加入我的 Minecraft 伺服器!
+
+伺服器: $serverName
+引擎: $serverType ($version)
+網路: $connectionType
+
+🔹 Java 版本地址: $host:$port
+🔹 Bedrock 地址: $host (端口: $port)
+🔹 Bedrock 一鍵連接連結: $bedrockLink
+
+由 MineServe 在 Android 上架設
         """.trimIndent()
     }
 }
@@ -120,7 +120,7 @@ fun QrCodeView(
         if (bitmap != null) {
             Image(
                 bitmap = bitmap.asImageBitmap(),
-                contentDescription = "Server QR Code",
+                contentDescription = "伺服器 QR 碼",
                 modifier = Modifier.size(sizeDp - 24.dp)
             )
         }

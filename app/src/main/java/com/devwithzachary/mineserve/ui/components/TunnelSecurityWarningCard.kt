@@ -81,7 +81,7 @@ fun TunnelSecurityWarningCard(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Close,
-                        contentDescription = "Dismiss Warning",
+                        contentDescription = "關閉警告訊息",
                         tint = extended.onWarningContainer,
                         modifier = Modifier.size(14.dp)
                     )

@@ -15,8 +15,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material3.Button
@@ -47,10 +45,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.devwithzachary.mineserve.BuildConfig
 import com.devwithzachary.mineserve.cloud.CloudAccountProfile
 import com.devwithzachary.mineserve.cloud.CloudAccountState
-import com.devwithzachary.mineserve.cloud.CloudPricing
 import com.devwithzachary.mineserve.designsystem.components.MineServeCard
 import com.devwithzachary.mineserve.designsystem.components.MineServeDialog
 import com.devwithzachary.mineserve.designsystem.components.MineServeTableContainer
@@ -66,7 +62,6 @@ import java.util.Locale
 fun MineServeCloudScreen(
     cloudState: CloudAccountState,
     onBack: () -> Unit,
-    onOpenCloudPortal: () -> Unit,
     onRefreshCloud: () -> Unit,
     onSignOutCloud: () -> Unit,
     onRequestCloudOtp: (email: String, onResult: (Result<Unit>) -> Unit) -> Unit = { _, _ -> },
@@ -105,7 +100,7 @@ fun MineServeCloudScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        Text("MineServe Cloud", fontWeight = FontWeight.Bold)
+                        Text("MineServe 雲端", fontWeight = FontWeight.Bold)
                         Surface(
                             shape = ShapeDefaults.Small,
                             color = MaterialTheme.colorScheme.tertiaryContainer
@@ -122,7 +117,7 @@ fun MineServeCloudScreen(
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "返回")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -162,11 +157,7 @@ fun MineServeCloudScreen(
                                 modifier = Modifier.size(22.dp)
                             )
                             Text(
-                                text = when {
-                                    cloudState.isLinked -> "Linked Account"
-                                    BuildConfig.IS_PLAY_STORE -> "Sign In to MineServe Cloud"
-                                    else -> "Optional Cloud Add-On"
-                                },
+                                text = if (cloudState.isLinked) "連結帳號" else "登入MineServe雲端服務",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -189,201 +180,54 @@ fun MineServeCloudScreen(
                     }
 
                     if (!cloudState.isLinked) {
-                        if (BuildConfig.IS_PLAY_STORE) {
-                            Text(
-                                text = "Sign in with an existing MineServe Cloud account to sync custom *.play.mineserve.app addresses, remote Web Admin access, and encrypted off-device backups. Local hosting is 100% free. Purchases and plan changes are not available in this app.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        Text(
+                            text = "輸入 MineServe 雲端帳號的電子郵件地址。",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
 
-                            OutlinedTextField(
-                                value = otpEmail,
-                                onValueChange = {
-                                    otpEmail = it
-                                    if (otpIsError) otpFeedback = null
-                                },
-                                label = { Text("Email address") },
-                                singleLine = true,
-                                enabled = !otpBusy && !otpSent,
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
-                                modifier = Modifier.fillMaxWidth()
-                            )
+                        OutlinedTextField(
+                            value = otpEmail,
+                            onValueChange = {
+                                otpEmail = it
+                                if (otpIsError) otpFeedback = null
+                            },
+                            label = { Text("電子郵件地址") },
+                            singleLine = true,
+                            enabled = !otpBusy && !otpSent,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+                            modifier = Modifier.fillMaxWidth()
+                        )
 
-                            if (!otpSent) {
-                                Button(
-                                    onClick = {
-                                        val trimmed = otpEmail.trim()
-                                        if (trimmed.isBlank() || !trimmed.contains("@")) {
-                                            otpIsError = true
-                                            otpFeedback = "Please enter a valid email address."
-                                            return@Button
-                                        }
-                                        otpBusy = true
-                                        otpFeedback = null
-                                        otpIsError = false
-                                        onRequestCloudOtp(trimmed) { result ->
-                                            otpBusy = false
-                                            result.fold(
-                                                onSuccess = {
-                                                    otpSent = true
-                                                    otpCode = ""
-                                                    otpIsError = false
-                                                    otpFeedback = "A 6-digit verification code has been sent to $trimmed."
-                                                },
-                                                onFailure = { err ->
-                                                    otpIsError = true
-                                                    otpFeedback = err.message ?: "Failed to send verification code."
-                                                }
-                                            )
-                                        }
-                                    },
-                                    enabled = !otpBusy && otpEmail.isNotBlank(),
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.primary,
-                                        contentColor = MaterialTheme.colorScheme.onPrimary
-                                    ),
-                                    shape = ShapeDefaults.Medium,
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    if (otpBusy) {
-                                        CircularProgressIndicator(
-                                            color = MaterialTheme.colorScheme.onPrimary,
-                                            strokeWidth = 2.dp,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                    }
-                                    Text("Send Sign-In Code", fontWeight = FontWeight.Bold)
-                                }
-                            } else {
-                                OutlinedTextField(
-                                    value = otpCode,
-                                    onValueChange = { input ->
-                                        otpCode = input.filter { it.isDigit() }.take(6)
-                                        if (otpIsError) otpFeedback = null
-                                    },
-                                    label = { Text("6-digit verification code") },
-                                    textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
-                                    singleLine = true,
-                                    enabled = !otpBusy,
-                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-
-                                Button(
-                                    onClick = {
-                                        otpBusy = true
-                                        otpFeedback = null
-                                        otpIsError = false
-                                        onVerifyCloudOtp(otpEmail.trim(), otpCode) { result ->
-                                            otpBusy = false
-                                            result.fold(
-                                                onSuccess = {
-                                                    otpSent = false
-                                                    otpCode = ""
-                                                    otpFeedback = null
-                                                    otpIsError = false
-                                                },
-                                                onFailure = { err ->
-                                                    otpIsError = true
-                                                    otpFeedback = err.message ?: "Invalid verification code."
-                                                }
-                                            )
-                                        }
-                                    },
-                                    enabled = !otpBusy && otpCode.length == 6,
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.primary,
-                                        contentColor = MaterialTheme.colorScheme.onPrimary
-                                    ),
-                                    shape = ShapeDefaults.Medium,
-                                    modifier = Modifier.fillMaxWidth()
-                                ) {
-                                    if (otpBusy) {
-                                        CircularProgressIndicator(
-                                            color = MaterialTheme.colorScheme.onPrimary,
-                                            strokeWidth = 2.dp,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                    }
-                                    Text("Verify & Sign In", fontWeight = FontWeight.Bold)
-                                }
-
-                                Row(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.SpaceBetween
-                                ) {
-                                    TextButton(
-                                        onClick = {
-                                            otpSent = false
-                                            otpCode = ""
-                                            otpFeedback = null
-                                            otpIsError = false
-                                        },
-                                        enabled = !otpBusy
-                                    ) {
-                                        Text("Change Email")
-                                    }
-                                    TextButton(
-                                        onClick = {
-                                            otpBusy = true
-                                            otpFeedback = null
-                                            otpIsError = false
-                                            onRequestCloudOtp(otpEmail.trim()) { result ->
-                                                otpBusy = false
-                                                result.fold(
-                                                    onSuccess = {
-                                                        otpIsError = false
-                                                        otpFeedback = "New 6-digit code sent to ${otpEmail.trim()}."
-                                                    },
-                                                    onFailure = { err ->
-                                                        otpIsError = true
-                                                        otpFeedback = err.message ?: "Failed to resend code."
-                                                    }
-                                                )
-                                            }
-                                        },
-                                        enabled = !otpBusy
-                                    ) {
-                                        Text("Resend Code")
-                                    }
-                                }
-                            }
-
-                            otpFeedback?.let { msg ->
-                                Text(
-                                    text = msg,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = if (otpIsError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
-                                )
-                            }
-                        } else {
-                            Text(
-                                text = "Your Android phone hosts your Minecraft servers 100% free forever (with Bore, Playit.gg, UPnP, and local/WebDAV backups). MineServe Cloud is an optional add-on (not 24/7 cloud hosting) that adds a custom *.play.mineserve.app address, remote browser Web Admin from anywhere, and encrypted R2 backups. Try Plus free for 7 days.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                                Text(
-                                    text = "How linking works:",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = "1. Sign in or pick a plan in the Cloud Portal.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                                Text(
-                                    text = "2. Tap 'Open MineServe App' in your browser to link this phone.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
+                        if (!otpSent) {
                             Button(
-                                onClick = onOpenCloudPortal,
+                                onClick = {
+                                    val trimmed = otpEmail.trim()
+                                    if (trimmed.isBlank() || !trimmed.contains("@")) {
+                                        otpIsError = true
+                                        otpFeedback = "Please enter a valid email address."
+                                        return@Button
+                                    }
+                                    otpBusy = true
+                                    otpFeedback = null
+                                    otpIsError = false
+                                    onRequestCloudOtp(trimmed) { result ->
+                                        otpBusy = false
+                                        result.fold(
+                                            onSuccess = {
+                                                otpSent = true
+                                                otpCode = ""
+                                                otpIsError = false
+                                                otpFeedback = "A 6-digit verification code has been sent to $trimmed."
+                                            },
+                                            onFailure = { err ->
+                                                otpIsError = true
+                                                otpFeedback = err.message ?: "無法傳送驗證碼。"
+                                            }
+                                        )
+                                    }
+                                },
+                                enabled = !otpBusy && otpEmail.isNotBlank(),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = MaterialTheme.colorScheme.primary,
                                     contentColor = MaterialTheme.colorScheme.onPrimary
@@ -391,14 +235,122 @@ fun MineServeCloudScreen(
                                 shape = ShapeDefaults.Medium,
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text("Sign In / Link Account", fontWeight = FontWeight.Bold)
+                                if (otpBusy) {
+                                    CircularProgressIndicator(
+                                        color = MaterialTheme.colorScheme.onPrimary,
+                                        strokeWidth = 2.dp,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                }
+                                Text("送出登入代碼", fontWeight = FontWeight.Bold)
                             }
+                        } else {
+                            OutlinedTextField(
+                                value = otpCode,
+                                onValueChange = { input ->
+                                    otpCode = input.filter { it.isDigit() }.take(6)
+                                    if (otpIsError) otpFeedback = null
+                                },
+                                label = { Text("6位數驗證碼") },
+                                textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
+                                singleLine = true,
+                                enabled = !otpBusy,
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+
+                            Button(
+                                onClick = {
+                                    otpBusy = true
+                                    otpFeedback = null
+                                    otpIsError = false
+                                    onVerifyCloudOtp(otpEmail.trim(), otpCode) { result ->
+                                        otpBusy = false
+                                        result.fold(
+                                            onSuccess = {
+                                                otpSent = false
+                                                otpCode = ""
+                                                otpFeedback = null
+                                                otpIsError = false
+                                            },
+                                            onFailure = { err ->
+                                                otpIsError = true
+                                                otpFeedback = err.message ?: "驗證碼不正確。"
+                                            }
+                                        )
+                                    }
+                                },
+                                enabled = !otpBusy && otpCode.length == 6,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = MaterialTheme.colorScheme.primary,
+                                    contentColor = MaterialTheme.colorScheme.onPrimary
+                                ),
+                                shape = ShapeDefaults.Medium,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                if (otpBusy) {
+                                    CircularProgressIndicator(
+                                        color = MaterialTheme.colorScheme.onPrimary,
+                                        strokeWidth = 2.dp,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                }
+                                Text("驗證並登入", fontWeight = FontWeight.Bold)
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                TextButton(
+                                    onClick = {
+                                        otpSent = false
+                                        otpCode = ""
+                                        otpFeedback = null
+                                        otpIsError = false
+                                    },
+                                    enabled = !otpBusy
+                                ) {
+                                    Text("更改電子郵件")
+                                }
+                                TextButton(
+                                    onClick = {
+                                        otpBusy = true
+                                        otpFeedback = null
+                                        otpIsError = false
+                                        onRequestCloudOtp(otpEmail.trim()) { result ->
+                                            otpBusy = false
+                                            result.fold(
+                                                onSuccess = {
+                                                    otpIsError = false
+                                                    otpFeedback = "New 6-digit code sent to ${otpEmail.trim()}."
+                                                },
+                                                onFailure = { err ->
+                                                    otpIsError = true
+                                                    otpFeedback = err.message ?: "無法重新發送代碼。"
+                                                }
+                                            )
+                                        }
+                                    },
+                                    enabled = !otpBusy
+                                ) {
+                                    Text("重新發送代碼")
+                                }
+                            }
+                        }
+
+                        otpFeedback?.let { msg ->
+                            Text(
+                                text = msg,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = if (otpIsError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
+                            )
                         }
                     } else {
                         Text(
-                            text = profile?.email ?: "Account linked",
+                            text = profile?.email ?: "帳號已連結",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -426,7 +378,7 @@ fun MineServeCloudScreen(
 
                         if (profile != null && profile.activeSubdomains.isNotEmpty()) {
                             Text(
-                                text = "Active Addresses",
+                                text = "活躍地址",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -446,21 +398,6 @@ fun MineServeCloudScreen(
                         }
 
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                            if (!BuildConfig.IS_PLAY_STORE) {
-                                Button(
-                                    onClick = onOpenCloudPortal,
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = MaterialTheme.colorScheme.primary,
-                                        contentColor = MaterialTheme.colorScheme.onPrimary
-                                    ),
-                                    shape = ShapeDefaults.Small,
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Open Portal", fontWeight = FontWeight.Bold)
-                                }
-                            }
                             FilledTonalButton(
                                 onClick = { showSignOutConfirm = true },
                                 colors = ButtonDefaults.filledTonalButtonColors(
@@ -468,9 +405,9 @@ fun MineServeCloudScreen(
                                     contentColor = MaterialTheme.colorScheme.onErrorContainer
                                 ),
                                 shape = ShapeDefaults.Small,
-                                modifier = if (BuildConfig.IS_PLAY_STORE) Modifier.fillMaxWidth() else Modifier
+                                modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text("Sign Out", fontWeight = FontWeight.SemiBold)
+                                Text("登出", fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -481,7 +418,7 @@ fun MineServeCloudScreen(
 
             if (isPaidSubscriber) {
                 Text(
-                    text = "How to Use Cloud Features",
+                    text = "如何使用雲端功能",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface,
@@ -489,7 +426,7 @@ fun MineServeCloudScreen(
                 )
 
                 CloudSetupGuideCard(
-                    title = "Custom Server Domain & Remote Panel",
+                    title = "自定義伺服器域名與遠程管理面板",
                     steps = listOf(
                         "1. Open any server and go to the Settings tab -> Public Multiplayer Tunneling.",
                         "2. Tap the MineServe Cloud provider chip.",
@@ -499,7 +436,7 @@ fun MineServeCloudScreen(
                 )
 
                 CloudSetupGuideCard(
-                    title = "Encrypted Cloud Backups",
+                    title = "加密雲端備份",
                     steps = listOf(
                         "1. Open any server and go to the Backups tab -> Cloud Backup Sync.",
                         "2. Turn on Enable Cloud Backup Sync (and optionally Auto-Sync on Backup Creation).",
@@ -507,94 +444,6 @@ fun MineServeCloudScreen(
                         "4. Tap Cloud on any local backup to upload, or manage and restore snapshots under MineServe Cloud Snapshots."
                     )
                 )
-            } else if (BuildConfig.IS_PLAY_STORE) {
-                if (cloudState.isLinked) {
-                    MineServeCard(modifier = Modifier.fillMaxWidth()) {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(
-                                text = "Free Plan Active",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                            Text(
-                                text = "Your account is currently on the Free plan. Custom cloud addresses, remote Web Admin relays, and encrypted cloud backups require an active MineServe Plus or Pro membership. Account upgrades and purchases are not available in this app.",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            } else {
-                val pricing = remember { CloudPricing.current() }
-                Text(
-                    text = "Plans & Pricing",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
-                if (pricing.isEstimatedLocal) {
-                    Text(
-                        text = "Estimated local pricing (${pricing.currencyCode}) - Stripe Checkout confirms your exact local currency.",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-
-                CloudPlanCard(
-                    title = "Free Forever",
-                    price = "${pricing.free} / month",
-                    subtitle = "Everything local in MineServe",
-                    isCurrent = profile?.tier == "FREE" || !cloudState.isLinked,
-                    features = listOf(
-                        "Unlimited Java & Bedrock servers",
-                        "Built-in Bore, Playit.gg & router UPnP",
-                        "Local Wi-Fi Web Admin & Live Map",
-                        "Local backups & self-hosted WebDAV"
-                    )
-                )
-
-                CloudPlanCard(
-                    title = "MineServe Plus (7-Day Free Trial)",
-                    price = "${pricing.plusMonthly} / mo  (or ${pricing.plusYearly} / yr)",
-                    subtitle = "7 days free for new subscribers - cancel anytime",
-                    highlighted = true,
-                    isCurrent = false,
-                    features = listOf(
-                        "1 custom *.play.mineserve.app address",
-                        "Remote Web Admin & Live Map access",
-                        "10 GB encrypted Cloudflare R2 backups",
-                        "Multi-region low-latency relays (US, UK, EU, AP)"
-                    )
-                )
-
-                CloudPlanCard(
-                    title = "MineServe Pro",
-                    price = "${pricing.proMonthly} / mo  (or ${pricing.proYearly} / yr)",
-                    subtitle = "For communities & creators",
-                    isCurrent = false,
-                    features = listOf(
-                        "Up to 3 custom addresses",
-                        "Short *.playms.uk addresses (e.g. smp.playms.uk)",
-                        "50 GB encrypted Cloudflare R2 backups",
-                        "Custom domain CNAME / SRV support"
-                    )
-                )
-
-                FilledTonalButton(
-                    onClick = onOpenCloudPortal,
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                    ),
-                    shape = ShapeDefaults.Medium,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text("Start 7-Day Free Trial in Browser Portal", fontWeight = FontWeight.SemiBold)
-                }
             }
         }
     }
@@ -602,8 +451,8 @@ fun MineServeCloudScreen(
     if (showSignOutConfirm) {
         MineServeDialog(
             onDismissRequest = { showSignOutConfirm = false },
-            title = "Sign Out of MineServe Cloud?",
-            confirmLabel = "Sign Out",
+            title = "退出MineServe Cloud?",
+            confirmLabel = "登出",
             onConfirm = {
                 showSignOutConfirm = false
                 onSignOutCloud()
@@ -612,7 +461,7 @@ fun MineServeCloudScreen(
             isDestructive = true
         ) {
             Text(
-                text = "This unlinks your device from MineServe Cloud. Local servers and backups are not affected.",
+                text = "此操作將斷開您的設備與MineServe Cloud的連接。本地伺服器和備份不受影響。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -644,85 +493,6 @@ private fun CloudSetupGuideCard(
     }
 }
 
-@Composable
-private fun CloudPlanCard(
-    title: String,
-    price: String,
-    subtitle: String,
-    features: List<String>,
-    highlighted: Boolean = false,
-    isCurrent: Boolean = false
-) {
-    MineServeCard(
-        containerColor = if (highlighted) {
-            MaterialTheme.colorScheme.surfaceContainerHigh
-        } else {
-            MaterialTheme.colorScheme.surfaceContainer
-        },
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                if (isCurrent) {
-                    Surface(
-                        shape = ShapeDefaults.Small,
-                        color = MaterialTheme.colorScheme.primaryContainer
-                    ) {
-                        Text(
-                            text = "CURRENT",
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp)
-                        )
-                    }
-                }
-            }
-            Text(
-                text = price,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.ExtraBold,
-                color = MaterialTheme.colorScheme.primary
-            )
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                features.forEach { feat ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Check,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(14.dp)
-                        )
-                        Text(
-                            text = feat,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
 @com.devwithzachary.mineserve.ui.preview.MineServeScreenPreviews
 @Composable
 private fun MineServeCloudLinkedPreview() {
@@ -730,7 +500,6 @@ private fun MineServeCloudLinkedPreview() {
         MineServeCloudScreen(
             cloudState = com.devwithzachary.mineserve.ui.preview.MineServePreviewFixtures.sampleCloudLinkedState,
             onBack = {},
-            onOpenCloudPortal = {},
             onRefreshCloud = {},
             onSignOutCloud = {}
         )
@@ -744,7 +513,6 @@ private fun MineServeCloudUnlinkedPreview() {
         MineServeCloudScreen(
             cloudState = com.devwithzachary.mineserve.ui.preview.MineServePreviewFixtures.sampleCloudUnlinkedState,
             onBack = {},
-            onOpenCloudPortal = {},
             onRefreshCloud = {},
             onSignOutCloud = {}
         )

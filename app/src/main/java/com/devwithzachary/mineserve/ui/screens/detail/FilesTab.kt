@@ -161,7 +161,7 @@ fun FilesTab(
                     Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
                     refreshFiles()
                 } else {
-                    Toast.makeText(context, "Failed to import file", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "無法匯入檔案", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -193,7 +193,7 @@ fun FilesTab(
                     if (ok) {
                         refreshFiles()
                     } else {
-                        Toast.makeText(context, "Failed to create file", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "無法建立檔案", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -210,7 +210,7 @@ fun FilesTab(
                     if (ok) {
                         refreshFiles()
                     } else {
-                        Toast.makeText(context, "Failed to create directory", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "無法建立資料夾", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -229,7 +229,7 @@ fun FilesTab(
                     if (ok) {
                         refreshFiles()
                     } else {
-                        Toast.makeText(context, "Rename failed", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "重命名失敗", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -248,7 +248,7 @@ fun FilesTab(
                     if (ok) {
                         refreshFiles()
                     } else {
-                        Toast.makeText(context, "Failed to delete ${target.name}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "無法刪除 ${target.name}", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -274,7 +274,7 @@ fun FilesTab(
                             refreshFiles()
                         },
                         onFailure = { error ->
-                            Toast.makeText(context, "Unzip failed: ${error.message ?: "Unknown error"}", Toast.LENGTH_LONG).show()
+                            Toast.makeText(context, "解壓失敗: ${error.message ?: "未知錯誤"}", Toast.LENGTH_LONG).show()
                             refreshFiles()
                         }
                     )
@@ -286,8 +286,8 @@ fun FilesTab(
     if (isUnzipping) {
         MineServeDialog(
             onDismissRequest = {},
-            title = "Extracting Archive",
-            confirmLabel = "Please Wait",
+            title = "正在解壓檔案",
+            confirmLabel = "請等待",
             onConfirm = {},
             confirmEnabled = false
         ) {
@@ -301,7 +301,7 @@ fun FilesTab(
                     modifier = Modifier.size(28.dp)
                 )
                 Text(
-                    text = "Extracting files, please wait...",
+                    text = "正在解壓文件，請稍候...",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -318,7 +318,7 @@ fun FilesTab(
                     val ok = onApplyQuickFix(fix)
                     showCrashModal = false
                     if (ok) {
-                        Toast.makeText(context, "Fix applied successfully", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "已成功應用修復", Toast.LENGTH_SHORT).show()
                         refreshFiles()
                     }
                 }
@@ -349,7 +349,7 @@ fun FilesTab(
                 ) {
                     Icon(
                         imageVector = Icons.Rounded.Home,
-                        contentDescription = "Root",
+                        contentDescription = "根目錄",
                         tint = if (currentPath.isEmpty()) {
                             MaterialTheme.colorScheme.primary
                         } else {
@@ -417,7 +417,7 @@ fun FilesTab(
                                 crashReport = result
                                 showCrashModal = true
                             } else {
-                                Toast.makeText(context, "No fatal crash errors detected in server logs", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "伺服器日誌中未發現致命錯誤", Toast.LENGTH_SHORT).show()
                             }
                         }
                     },
@@ -437,14 +437,14 @@ fun FilesTab(
                     } else {
                         Icon(Icons.Rounded.BugReport, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(4.dp))
-                        Text("Diagnostics", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                        Text("診斷", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                     }
                 }
 
                 IconButton(onClick = { isSearchActive = !isSearchActive }) {
                     Icon(
                         imageVector = Icons.Rounded.Search,
-                        contentDescription = "Search",
+                        contentDescription = "搜尋",
                         tint = if (isSearchActive) {
                             MaterialTheme.colorScheme.primary
                         } else {
@@ -456,7 +456,7 @@ fun FilesTab(
                 IconButton(onClick = { refreshFiles() }) {
                     Icon(
                         imageVector = Icons.Rounded.Refresh,
-                        contentDescription = "Refresh",
+                        contentDescription = "重新整理",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -477,7 +477,7 @@ fun FilesTab(
                         searchResults = emptyList()
                     }
                 },
-                placeholder = { Text("Search files & folders...") },
+                placeholder = { Text("搜尋檔案與資料夾...") },
                 leadingIcon = {
                     Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                 },
@@ -510,7 +510,7 @@ fun FilesTab(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "New File",
+                    text = "新檔案",
                     style = MaterialTheme.typography.labelMedium,
                     maxLines = 1,
                     softWrap = false,
@@ -536,7 +536,7 @@ fun FilesTab(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "New Folder",
+                    text = "新資料夾",
                     style = MaterialTheme.typography.labelMedium,
                     maxLines = 1,
                     softWrap = false,
@@ -562,7 +562,7 @@ fun FilesTab(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Import",
+                    text = "匯入",
                     style = MaterialTheme.typography.labelMedium,
                     maxLines = 1,
                     softWrap = false,
@@ -594,8 +594,8 @@ fun FilesTab(
                     ) {
                         MineServeEmptyState(
                             icon = Icons.Rounded.FolderOff,
-                            title = if (isSearchActive) "No matching files found" else "This directory is empty",
-                            supportingText = if (isSearchActive) "Try a different filename or path." else "Create a file, folder, or import an archive."
+                            title = if (isSearchActive) "找不到匹配的檔案" else "此目錄為空",
+                            supportingText = if (isSearchActive) "請嘗試不同的檔名或路徑。" else "建立檔案、資料夾或匯入壓縮檔案。"
                         )
                     }
                 } else {
@@ -651,7 +651,7 @@ fun FilesTab(
                                     } else if (entry.extension.equals("zip", ignoreCase = true) || entry.isArchive) {
                                         fileToUnzip = entry
                                     } else {
-                                        Toast.makeText(context, "Binary file: Use Export or Duplicate to manage", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, "二進位檔案：使用導出或複製來管理", Toast.LENGTH_SHORT).show()
                                     }
                                 },
                                 onRename = {
@@ -667,9 +667,9 @@ fun FilesTab(
                                     scope.launch {
                                         val ok = onExportFile(entry.relativePath)
                                         if (ok) {
-                                            Toast.makeText(context, "Exported to Downloads/MineServe", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "已導出至下載/MineServe", Toast.LENGTH_SHORT).show()
                                         } else {
-                                            Toast.makeText(context, "Export failed", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "導出失敗", Toast.LENGTH_SHORT).show()
                                         }
                                     }
                                 },

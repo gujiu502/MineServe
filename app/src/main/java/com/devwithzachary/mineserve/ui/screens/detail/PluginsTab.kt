@@ -154,9 +154,9 @@ fun PluginsTab(
             uris.forEach { uri ->
                 onImportJar(uri, isModServer) { success ->
                     if (success) {
-                        Toast.makeText(context, "Imported JAR successfully!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "已成功匯入 JAR!", Toast.LENGTH_SHORT).show()
                     } else {
-                        Toast.makeText(context, "Failed to import JAR", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "無法匯入 JAR", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -179,7 +179,7 @@ fun PluginsTab(
                     onSuccess = { meta -> pendingModpackIndex = meta },
                     onFailure = { err ->
                         pendingModpackUri = null
-                        Toast.makeText(context, "Failed reading .mrpack: ${err.message}", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, "讀取 .mrpack 失敗: ${err.message}", Toast.LENGTH_LONG).show()
                     }
                 )
             }
@@ -196,8 +196,8 @@ fun PluginsTab(
                 pendingModpackIndex = null
                 pendingModpackUri = null
             },
-            title = "Install Modpack?",
-            confirmLabel = "Install Modpack",
+            title = "安裝模組包?",
+            confirmLabel = "安裝模組包",
             onConfirm = {
                 if (onImportModpack != null) {
                     isInstallingModpack = true
@@ -210,10 +210,10 @@ fun PluginsTab(
                         modpackProgress = null
                         result.fold(
                             onSuccess = { installed ->
-                                Toast.makeText(context, "Modpack '${installed.name}' installed successfully!", Toast.LENGTH_LONG).show()
+                                Toast.makeText(context, "模組包 '${installed.name}' 已成功安裝!", Toast.LENGTH_LONG).show()
                             },
                             onFailure = { err ->
-                                Toast.makeText(context, "Modpack install failed: ${err.message}", Toast.LENGTH_LONG).show()
+                                Toast.makeText(context, "模組包安裝失敗：${err.message}", Toast.LENGTH_LONG).show()
                             }
                         )
                     }
@@ -237,19 +237,19 @@ fun PluginsTab(
                 }
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
                 Text(
-                    text = "- $serverModsCount server mods will be downloaded into mods/",
+                    text = "將下載 $serverModsCount 個伺服器模組至 mods/。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 Text(
-                    text = "- Configuration overrides will be applied to the server root",
+                    text = "- 配置覆蓋將應用於伺服器根目錄",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )
                 val targetMc = meta.dependencies["minecraft"]
                 if (targetMc != null) {
                     Text(
-                        text = "- Target Minecraft: $targetMc (Current: ${server.version})",
+                        text = "- 目標 Minecraft: $targetMc (當前: ${server.version})",
                         style = MaterialTheme.typography.bodySmall,
                         color = if (targetMc == server.version) MaterialTheme.colorScheme.primary else extColors.warning
                     )
@@ -262,8 +262,8 @@ fun PluginsTab(
         val prog = modpackProgress!!
         MineServeDialog(
             onDismissRequest = {},
-            title = "Installing Modpack...",
-            confirmLabel = "Installing",
+            title = "安裝模組包...",
+            confirmLabel = "正在安裝",
             onConfirm = {},
             confirmEnabled = false
         ) {
@@ -310,7 +310,7 @@ fun PluginsTab(
                 projectDetails = null
             },
             title = proj.name,
-            confirmLabel = if (isInstalling) "Installing..." else stringResource(R.string.plugins_install_btn),
+            confirmLabel = if (isInstalling) "正在安裝..." else stringResource(R.string.plugins_install_btn),
             onConfirm = {
                 installingMap[proj.id] = true
                 scope.launch {
@@ -324,19 +324,19 @@ fun PluginsTab(
                         onInstallPluginOrMod(resolved.first, resolved.second, isModServer) { success ->
                             installingMap[proj.id] = false
                             if (success) {
-                                Toast.makeText(context, "Installed ${resolved.first}!", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "已成功安裝 ${resolved.first}!", Toast.LENGTH_SHORT).show()
                                 selectedProjectForDetails = null
                             } else {
-                                Toast.makeText(context, "Failed to install ${resolved.first}", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "無法安裝 ${resolved.first}", Toast.LENGTH_SHORT).show()
                             }
                         }
                     } else {
                         installingMap[proj.id] = false
-                        Toast.makeText(context, "No compatible release found for this server version", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, "此伺服器版本未找到合適的釋出版本", Toast.LENGTH_LONG).show()
                     }
                 }
             },
-            dismissLabel = "Close",
+            dismissLabel = "關閉",
             confirmEnabled = !isInstalling
         ) {
             Column(
@@ -387,7 +387,7 @@ fun PluginsTab(
                         }
                         if (proj.downloads > 0) {
                             Text(
-                                text = "Downloads: ${String.format(Locale.US, "%,d", proj.downloads)}",
+                                text = "下載: ${String.format(Locale.US, "%,d", proj.downloads)}",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontFamily = monoFont,
                                 fontWeight = FontWeight.SemiBold,
@@ -453,7 +453,7 @@ fun PluginsTab(
     pendingDeletePlugin?.let { plugin ->
         MineServeDialog(
             onDismissRequest = { pendingDeletePlugin = null },
-            title = "Delete ${plugin.name}?",
+            title = "刪除 ${plugin.name}?",
             confirmLabel = stringResource(R.string.delete),
             onConfirm = {
                 pendingDeletePlugin = null
@@ -525,7 +525,7 @@ fun PluginsTab(
                 ) {
                     Icon(Icons.Rounded.FileUpload, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Upload .JAR", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    Text("上傳 .JAR", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -539,7 +539,7 @@ fun PluginsTab(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Search Modrinth",
+                        text = "搜尋 Modrinth",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -549,7 +549,7 @@ fun PluginsTab(
                         color = MaterialTheme.colorScheme.surfaceContainerHighest
                     ) {
                         Text(
-                            text = if (isModServer) "Mods ($loaderFilter)" else "Plugins (Paper/Spigot)",
+                            text = if (isModServer) "模組 ($loaderFilter)" else "外掛 (Paper/Spigot)",
                             style = MaterialTheme.typography.labelSmall,
                             fontFamily = monoFont,
                             color = MaterialTheme.colorScheme.primary,
@@ -605,7 +605,7 @@ fun PluginsTab(
                                 strokeWidth = 2.dp
                             )
                         } else {
-                            Icon(Icons.Rounded.Search, contentDescription = "Search")
+                            Icon(Icons.Rounded.Search, contentDescription = "搜尋")
                         }
                     }
                 }
@@ -715,14 +715,14 @@ fun PluginsTab(
                                                     onInstallPluginOrMod(resolved.first, resolved.second, isModServer) { success ->
                                                         installingMap[result.id] = false
                                                         if (success) {
-                                                            Toast.makeText(context, "Installed ${resolved.first}!", Toast.LENGTH_SHORT).show()
+                                                            Toast.makeText(context, "已成功安裝 ${resolved.first}!", Toast.LENGTH_SHORT).show()
                                                         } else {
-                                                            Toast.makeText(context, "Failed to install ${resolved.first}", Toast.LENGTH_SHORT).show()
+                                                            Toast.makeText(context, "無法安裝 ${resolved.first}", Toast.LENGTH_SHORT).show()
                                                         }
                                                     }
                                                 } else {
                                                     installingMap[result.id] = false
-                                                    Toast.makeText(context, "No download found for ${result.name}", Toast.LENGTH_LONG).show()
+                                                    Toast.makeText(context, "未找到${result.name}的下載內容", Toast.LENGTH_LONG).show()
                                                 }
                                             }
                                         },
@@ -747,7 +747,7 @@ fun PluginsTab(
                                         } else if (alreadyInstalled) {
                                             Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(14.dp))
                                             Spacer(modifier = Modifier.width(4.dp))
-                                            Text("Installed", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                                            Text("已安裝", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                                         } else {
                                             Text(
                                                 text = stringResource(R.string.plugins_install_btn),
@@ -776,7 +776,7 @@ fun PluginsTab(
             MineServeEmptyState(
                 icon = if (isModServer) Icons.Rounded.Widgets else Icons.Rounded.Extension,
                 title = emptyMessage,
-                supportingText = "Search Modrinth above or upload a .jar file."
+                supportingText = "在 Modrinth 上搜尋，或上傳一個 .jar 檔案。"
             )
         } else {
             MineServeTableContainer {

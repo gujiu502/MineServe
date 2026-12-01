@@ -357,7 +357,7 @@ fun OpsSection(
                                     overflow = TextOverflow.Ellipsis
                                 )
                                 PlayerRoleBadge(
-                                    text = "OP Level ${entry.level}",
+                                    text = "OP 級別 ${entry.level}",
                                     containerColor = extColors.warningContainer,
                                     contentColor = extColors.onWarningContainer
                                 )

@@ -177,7 +177,7 @@ fun SplashScreen(
                                     Icon(Icons.Rounded.FolderOpen, contentDescription = null)
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = "Import Local Rootfs (.tar.gz)",
+                                        text = "匯入本地根目錄 (.tar.gz)",
                                         fontWeight = FontWeight.SemiBold
                                     )
                                 }
@@ -209,7 +209,7 @@ fun SplashScreen(
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    text = "Downloading Ubuntu base image: ${setupState.bytesDownloaded / (1024 * 1024)} MB / ${setupState.totalBytes / (1024 * 1024)} MB (${setupState.downloadPercent}%)",
+                                    text = "下載 Ubuntu 基底影像：${setupState.bytesDownloaded / (1024 * 1024)} MB / ${setupState.totalBytes / (1024 * 1024)} MB (${setupState.downloadPercent}%)",
                                     style = MaterialTheme.typography.bodySmall,
                                     fontFamily = monoFont,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -345,7 +345,7 @@ fun SplashScreen(
                                 Icon(Icons.Rounded.FolderOpen, contentDescription = null)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text(
-                                    text = "Import Local Rootfs (.tar.gz)",
+                                    text = "匯入本地根目錄 (.tar.gz)",
                                     fontWeight = FontWeight.SemiBold
                                 )
                             }

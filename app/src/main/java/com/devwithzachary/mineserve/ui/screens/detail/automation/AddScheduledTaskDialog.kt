@@ -179,13 +179,13 @@ fun AddScheduledTaskDialog(
                     title = {
                         Column {
                             Text(
-                                text = "New Scheduled Task",
+                                text = "新定時任務",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Configure automated execution rules",
+                                text = "設定自動執行規則",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -195,7 +195,7 @@ fun AddScheduledTaskDialog(
                         IconButton(onClick = onDismiss) {
                             Icon(
                                 imageVector = Icons.Rounded.Close,
-                                contentDescription = "Close",
+                                contentDescription = "關閉",
                                 tint = MaterialTheme.colorScheme.onSurface
                             )
                         }
@@ -211,7 +211,7 @@ fun AddScheduledTaskDialog(
                             shape = ShapeDefaults.Small,
                             modifier = Modifier.padding(end = 8.dp)
                         ) {
-                            Text(text = "Save", fontWeight = FontWeight.Bold)
+                            Text(text = "儲存", fontWeight = FontWeight.Bold)
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
@@ -240,7 +240,7 @@ fun AddScheduledTaskDialog(
                             shape = ShapeDefaults.Small,
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("Cancel")
+                            Text("取消")
                         }
                         Button(
                             onClick = saveTaskAction,
@@ -252,7 +252,7 @@ fun AddScheduledTaskDialog(
                             shape = ShapeDefaults.Small,
                             modifier = Modifier.weight(1f)
                         ) {
-                            Text("Save Task", fontWeight = FontWeight.Bold)
+                            Text("儲存任務", fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -271,7 +271,7 @@ fun AddScheduledTaskDialog(
                 MineServeCard(modifier = Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         Text(
-                            text = "1. Task Action",
+                            text = "1. 執行動作",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -287,11 +287,11 @@ fun AddScheduledTaskDialog(
                                     onClick = {
                                         taskType = type
                                         taskName = when (type) {
-                                            ScheduledTaskType.WORLD_BACKUP -> "Periodic World Backup"
-                                            ScheduledTaskType.FULL_BACKUP -> "Daily Full Backup"
-                                            ScheduledTaskType.RESTART_SERVER -> "Nightly Server Restart"
-                                            ScheduledTaskType.BROADCAST_MESSAGE -> "Discord Announcement"
-                                            ScheduledTaskType.CUSTOM_COMMAND -> "Custom Console Command"
+                                            ScheduledTaskType.WORLD_BACKUP -> "定期世界備份"
+                                            ScheduledTaskType.FULL_BACKUP -> "每日完整備份"
+                                            ScheduledTaskType.RESTART_SERVER -> "夜間伺服器重啟"
+                                            ScheduledTaskType.BROADCAST_MESSAGE -> "Discord 訊息公告"
+                                            ScheduledTaskType.CUSTOM_COMMAND -> "自訂控制台指令"
                                         }
                                         if (type == ScheduledTaskType.RESTART_SERVER) {
                                             frequency = ScheduleFrequency.EVERY_X_DAYS
@@ -310,7 +310,7 @@ fun AddScheduledTaskDialog(
                         OutlinedTextField(
                             value = taskName,
                             onValueChange = { taskName = it },
-                            label = { Text("Task Name") },
+                            label = { Text("任務名稱") },
                             singleLine = true,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -319,7 +319,7 @@ fun AddScheduledTaskDialog(
                             OutlinedTextField(
                                 value = commandText,
                                 onValueChange = { commandText = it },
-                                label = { Text(if (taskType == ScheduledTaskType.BROADCAST_MESSAGE) "Message or /say ..." else "Console Command") },
+                                label = { Text(if (taskType == ScheduledTaskType.BROADCAST_MESSAGE) "訊息或 /say ..." else "控制台指令") },
                                 textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth()
@@ -330,16 +330,16 @@ fun AddScheduledTaskDialog(
                             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Column {
                                     Text(
-                                        text = "Backup Retention Policy",
+                                        text = "備份保留策略",
                                         style = MaterialTheme.typography.labelLarge,
                                         fontWeight = FontWeight.SemiBold,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
                                         text = if ((retentionCountText.toIntOrNull() ?: 0) > 0) {
-                                            "Keep newest ${retentionCountText.toIntOrNull()} backups, automatically delete older ones"
+                                            "保留最新 ${retentionCountText.toIntOrNull()} 備份，自動刪除較舊的"
                                         } else {
-                                            "Keep all backups indefinitely without auto-deletion"
+                                            "保留所有備份無限期，不自動刪除"
                                         },
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -376,7 +376,7 @@ fun AddScheduledTaskDialog(
                 MineServeCard(modifier = Modifier.fillMaxWidth()) {
                     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         Text(
-                            text = "2. Schedule Timing",
+                            text = "2. 計劃時間",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -399,7 +399,7 @@ fun AddScheduledTaskDialog(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
-                                    text = "Resolved: $liveComputedDescription",
+                                    text = "已解決：$liveComputedDescription",
                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     fontWeight = FontWeight.SemiBold,
                                     style = MaterialTheme.typography.bodySmall
@@ -408,7 +408,7 @@ fun AddScheduledTaskDialog(
                         }
 
                         Text(
-                            text = "Select Timing Mode",
+                            text = "選擇執行模式",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )

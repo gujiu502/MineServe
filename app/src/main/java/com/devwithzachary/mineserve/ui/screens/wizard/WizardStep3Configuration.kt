@@ -89,7 +89,7 @@ fun WizardStep3Configuration(
             }
         } else {
             Text(
-                text = "Network & Port",
+                text = "網路與端口",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = Color.White
@@ -101,7 +101,7 @@ fun WizardStep3Configuration(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "Bedrock Dedicated Server is a native C++ binary and manages memory dynamically without JVM heap (-Xmx) limits.",
+                    text = "Bedrock 獨立伺服器是原生 C++ 檔案，並自動動態管理記憶體，無需 JVM 堆疊限制 (-Xmx)。",
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.White.copy(alpha = 0.8f),
                     modifier = Modifier.padding(16.dp)

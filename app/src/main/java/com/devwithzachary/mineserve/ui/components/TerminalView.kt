@@ -359,12 +359,12 @@ fun TerminalCanvasView(
                         ) {
                             Icon(
                                 Icons.Default.ContentCopy,
-                                contentDescription = "Copy Selection",
+                                contentDescription = "複製選取",
                                 modifier = Modifier.size(16.dp),
                                 tint = Color.Black
                             )
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Copy", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.Black)
+                            Text("複製", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.Black)
                         }
 
                         // 2. Select All Screen Text
@@ -378,12 +378,12 @@ fun TerminalCanvasView(
                         ) {
                             Icon(
                                 Icons.Default.SelectAll,
-                                contentDescription = "Select All",
+                                contentDescription = "選擇全部",
                                 modifier = Modifier.size(16.dp),
                                 tint = EmeraldLight
                             )
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Select All", fontSize = 12.sp, color = EmeraldLight)
+                            Text("選擇全部", fontSize = 12.sp, color = EmeraldLight)
                         }
 
                         // 3. Share Selected Text
@@ -407,7 +407,7 @@ fun TerminalCanvasView(
                         ) {
                             Icon(
                                 Icons.Default.Share,
-                                contentDescription = "Share Selection",
+                                contentDescription = "分享選取",
                                 tint = Slate400,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -423,7 +423,7 @@ fun TerminalCanvasView(
                         ) {
                             Icon(
                                 Icons.Default.Close,
-                                contentDescription = "Clear Selection",
+                                contentDescription = "清除選取",
                                 tint = Slate400,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -456,12 +456,12 @@ fun TerminalCanvasView(
                     ) {
                         Icon(
                             imageVector = Icons.Default.ArrowDownward,
-                            contentDescription = "Scroll to Bottom",
+                            contentDescription = "滾動至底部",
                             tint = Color.White,
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = "Scroll to Bottom ($currentScrollOffset)",
+                            text = "滾動至底部 ($currentScrollOffset)",
                             color = Color.White,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold

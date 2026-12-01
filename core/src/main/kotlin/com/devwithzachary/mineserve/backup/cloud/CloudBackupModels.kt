@@ -4,9 +4,9 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class CloudProviderType(val displayName: String) {
-    MINESERVE_CLOUD("MineServe Cloud"),
+    MINESERVE_CLOUD("MineServe 雲端"),
     WEBDAV("Nextcloud / WebDAV"),
-    SAF_FOLDER("Android Cloud / Storage Folder")
+    SAF_FOLDER("Android Cloud / 存儲資料夾")
 }
 
 @Serializable

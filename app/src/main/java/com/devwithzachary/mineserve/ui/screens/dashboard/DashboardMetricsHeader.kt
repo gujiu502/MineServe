@@ -70,7 +70,7 @@ fun DashboardMetricsHeader(
                         .background(if (runningCount > 0) extended.onlineEmerald else colorScheme.outline)
                 )
                 Text(
-                    text = "Active Servers",
+                    text = "活躍伺服器",
                     style = MaterialTheme.typography.labelMedium,
                     color = colorScheme.onSurfaceVariant
                 )
@@ -104,7 +104,7 @@ fun DashboardMetricsHeader(
                     modifier = Modifier.size(16.dp)
                 )
                 Text(
-                    text = "Allocated RAM",
+                    text = "分配記憶體",
                     style = MaterialTheme.typography.labelMedium,
                     color = colorScheme.onSurfaceVariant
                 )

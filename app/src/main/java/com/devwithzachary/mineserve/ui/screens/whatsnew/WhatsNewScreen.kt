@@ -75,7 +75,7 @@ fun WhatsNewScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         Text(
-                            text = "What's New",
+                            text = "最新消息",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold
                         )
@@ -141,14 +141,14 @@ fun WhatsNewScreen(
                         Spacer(modifier = Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "Never show this screen automatically for future updates",
+                                text = "未來更新時，不會自動顯示此畫面",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold,
                                 color = MaterialTheme.colorScheme.onSurface,
                                 softWrap = true
                             )
                             Text(
-                                text = "You can toggle this anytime or review What's New in App Settings.",
+                                text = "您可以隨時切換或查看「What's New」在應用程式設定中。",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 softWrap = true
@@ -168,7 +168,7 @@ fun WhatsNewScreen(
                             .height(48.dp)
                     ) {
                         Text(
-                            text = "Got It, Let's Go",
+                            text = "已確認，開始進行",
                             fontWeight = FontWeight.Bold
                         )
                     }
@@ -221,7 +221,7 @@ fun WhatsNewScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Major Update Highlights & Feature Guide",
+                                text = "主要更新重點與功能指南",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary
                             )
@@ -318,7 +318,7 @@ private fun WhatsNewFeatureCard(feature: WhatsNewFeature) {
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = "Where to find it in the app:",
+                            text = "可在應用程式內找到它：",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary

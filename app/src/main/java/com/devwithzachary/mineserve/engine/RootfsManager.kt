@@ -1,6 +1,7 @@
 package com.devwithzachary.mineserve.engine
 
 import android.content.Context
+import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Build
 import android.util.Log
@@ -684,9 +685,16 @@ class RootfsManager(private val context: Context, private val pRootEngine: PRoot
         try {
             val etcDir = File(rootfsDir, "etc").apply { if (!exists()) mkdirs() }
             
-            // DNS configuration (Cloudflare, Google, and Android Emulator SLIRP DNS 10.0.2.3)
+            // PRoot uses glibc's resolver instead of Android's network resolver.
+            val connectivity = context.getSystemService(ConnectivityManager::class.java)
+            val networkDns = connectivity?.activeNetwork
+                ?.let { connectivity.getLinkProperties(it) }
+                ?.dnsServers.orEmpty()
+                .mapNotNull { it.hostAddress }
+            val fallbackDns = listOf("1.1.1.1", "8.8.8.8", "10.0.2.3")
+            val nameservers = (networkDns + fallbackDns).distinct().take(3)
             val resolvConf = File(etcDir, "resolv.conf")
-            resolvConf.writeText("nameserver 1.1.1.1\nnameserver 8.8.8.8\nnameserver 10.0.2.3\n")
+            resolvConf.writeText(nameservers.joinToString(separator = "\n", postfix = "\n") { "nameserver $it" })
 
             // Hosts
             val hosts = File(etcDir, "hosts")

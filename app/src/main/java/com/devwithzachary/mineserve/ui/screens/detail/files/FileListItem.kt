@@ -140,7 +140,7 @@ fun FileListItem(
             IconButton(onClick = { showMenu = true }) {
                 Icon(
                     imageVector = Icons.Rounded.MoreVert,
-                    contentDescription = "Options",
+                    contentDescription = "選項",
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -151,7 +151,7 @@ fun FileListItem(
             ) {
                 if (!entry.isDirectory && (entry.isEditable || entry.isLog)) {
                     DropdownMenuItem(
-                        text = { Text("Edit in Code Editor") },
+                        text = { Text("在編輯器中修改") },
                         leadingIcon = {
                             Icon(Icons.Rounded.Edit, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                         },
@@ -163,7 +163,7 @@ fun FileListItem(
                 }
                 if (!entry.isDirectory && (entry.isArchive || entry.extension.equals("zip", ignoreCase = true))) {
                     DropdownMenuItem(
-                        text = { Text("Unzip / Extract") },
+                        text = { Text("解壓 / 提取") },
                         leadingIcon = {
                             Icon(Icons.Rounded.FolderZip, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary)
                         },
@@ -174,7 +174,7 @@ fun FileListItem(
                     )
                 }
                 DropdownMenuItem(
-                    text = { Text("Rename") },
+                    text = { Text("重新命名") },
                     leadingIcon = {
                         Icon(Icons.Rounded.DriveFileRenameOutline, contentDescription = null)
                     },
@@ -185,7 +185,7 @@ fun FileListItem(
                 )
                 if (!entry.isDirectory) {
                     DropdownMenuItem(
-                        text = { Text("Duplicate") },
+                        text = { Text("複製") },
                         leadingIcon = {
                             Icon(Icons.Rounded.ContentCopy, contentDescription = null)
                         },
@@ -195,7 +195,7 @@ fun FileListItem(
                         }
                     )
                     DropdownMenuItem(
-                        text = { Text("Export to Downloads") },
+                        text = { Text("導出至下載") },
                         leadingIcon = {
                             Icon(Icons.Rounded.Download, contentDescription = null)
                         },
@@ -206,7 +206,7 @@ fun FileListItem(
                     )
                 }
                 DropdownMenuItem(
-                    text = { Text("Delete", color = MaterialTheme.colorScheme.error) },
+                    text = { Text("刪除", color = MaterialTheme.colorScheme.error) },
                     leadingIcon = {
                         Icon(Icons.Rounded.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
                     },

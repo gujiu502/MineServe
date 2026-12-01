@@ -74,15 +74,15 @@ object CrashLogAnalyzer {
             }
             val snippet = extractSnippetAround(lines, "UnsupportedClassVersionError")
             return CrashDiagnosticReport(
-                title = "Incompatible Java Version",
+                title = "不兼容 Java 版本",
                 severity = CrashSeverity.CRITICAL,
                 issueType = CrashIssueType.INCOMPATIBLE_JAVA_VERSION,
-                summary = "The Minecraft engine or one of its mods requires Java $reqJava, but the server is running an older Java runtime.",
+                summary = "Minecraft 引擎或其模組需要 Java $reqJava，但伺服器正在運行較舊的 Java 運行時。",
                 explanation = "Java class files compiled for newer Minecraft versions require OpenJDK $reqJava or newer. MineServe can automatically switch this server to Java $reqJava.",
                 suggestedFixes = listOf(
                     QuickFixAction(
-                        label = "Switch to Java $reqJava",
-                        description = "Change the server Java runtime to Java $reqJava",
+                        label = "切換至 Java $reqJava",
+                        description = "更改伺服器 Java 執行環境為 Java $reqJava",
                         actionType = QuickFixType.CHANGE_JAVA_VERSION,
                         payload = reqJava
                     )
@@ -99,15 +99,15 @@ object CrashLogAnalyzer {
         ) {
             val snippet = extractSnippetAround(lines, "OutOfMemoryError", "Java heap space", "insufficient memory")
             return CrashDiagnosticReport(
-                title = "Out of Memory (OOM)",
+                title = "記憶體不足 (OOM)",
                 severity = CrashSeverity.CRITICAL,
                 issueType = CrashIssueType.OUT_OF_MEMORY,
-                summary = "The server ran out of allocated RAM heap memory and was terminated by the JVM.",
+                summary = "伺服器已耗盡分配的 RAM 記憶體，並因 JVM 而被終止。",
                 explanation = "Minecraft servers with mods, plugins, or large view distances need more RAM. Increasing RAM allocation prevents garbage collection freezes and crashes.",
                 suggestedFixes = listOf(
                     QuickFixAction(
-                        label = "Increase RAM to 3072 MB",
-                        description = "Allocate more RAM to the server process",
+                        label = "增加 RAM 至 3072 MB",
+                        description = "為伺服器過程分配更多記憶體",
                         actionType = QuickFixType.INCREASE_RAM,
                         payload = "3072"
                     )
@@ -123,15 +123,15 @@ object CrashLogAnalyzer {
         ) {
             val snippet = extractSnippetAround(lines, "agree to the EULA", "eula.txt")
             return CrashDiagnosticReport(
-                title = "Minecraft EULA Not Accepted",
+                title = "Minecraft EULA 沒有接受",
                 severity = CrashSeverity.CRITICAL,
                 issueType = CrashIssueType.EULA_NOT_ACCEPTED,
-                summary = "The Minecraft server stopped because the Mojang End User License Agreement (EULA) is not accepted.",
+                summary = "伺服器已停止，因為 Mojang 結尾使用者授權協議 (EULA) 沒有被接受。",
                 explanation = "Mojang requires server owners to agree to the EULA before starting. MineServe can set eula=true in eula.txt for you.",
                 suggestedFixes = listOf(
                     QuickFixAction(
-                        label = "Accept EULA (eula=true)",
-                        description = "Automatically accept the Mojang EULA in eula.txt",
+                        label = "接受 EULA (eula=true)",
+                        description = "自動接受 Mojang EULA 在 eula.txt",
                         actionType = QuickFixType.ACCEPT_EULA,
                         payload = "eula.txt"
                     )
@@ -149,15 +149,15 @@ object CrashLogAnalyzer {
         ) {
             val snippet = extractSnippetAround(lines, "BindException", "FAILED TO BIND TO PORT", "Address already in use")
             return CrashDiagnosticReport(
-                title = "Port Already in Use",
+                title = "端口已佔用",
                 severity = CrashSeverity.CRITICAL,
                 issueType = CrashIssueType.PORT_ALREADY_IN_USE,
-                summary = "The configured server port is already occupied by another running server or system process.",
+                summary = "配置的伺服器端口已被另一個正在運行的伺服器或系統進程所佔用。",
                 explanation = "Two servers cannot listen on the same port at the same time. Assigning an unused port resolves the conflict immediately.",
                 suggestedFixes = listOf(
                     QuickFixAction(
-                        label = "Auto Assign Open Port",
-                        description = "Assign the next available port number",
+                        label = "自動分配開放端口",
+                        description = "分配下一可用端口號碼",
                         actionType = QuickFixType.CHANGE_PORT,
                         payload = ""
                     )
@@ -176,15 +176,15 @@ object CrashLogAnalyzer {
         ) {
             val snippet = extractSnippetAround(lines, "DuplicateModsFoundException", "ModResolutionException", "incompatible", "requires version")
             return CrashDiagnosticReport(
-                title = "Mod Conflict or Missing Dependency",
+                title = "模組衝突或缺少依賴",
                 severity = CrashSeverity.CRITICAL,
                 issueType = CrashIssueType.MOD_CONFLICT_OR_MISSING_DEP,
-                summary = "Fabric/Forge detected incompatible, duplicate, or missing required mod dependencies.",
+                summary = "Fabric/Forge 被檢測到不兼容、重複或缺少所需模組的依賴。",
                 explanation = "Check your mods directory for duplicate version jars or missing library dependencies required by your installed mods.",
                 suggestedFixes = listOf(
                     QuickFixAction(
-                        label = "Open Mods Folder",
-                        description = "Browse and manage files in the mods folder",
+                        label = "開啟模組資料夾",
+                        description = "瀏覽並管理模組檔案",
                         actionType = QuickFixType.OPEN_FILE_EDITOR,
                         payload = "mods"
                     )
@@ -201,15 +201,15 @@ object CrashLogAnalyzer {
         ) {
             val snippet = extractSnippetAround(lines, "Corrupted region file", "out of bounds", "Wrong location!")
             return CrashDiagnosticReport(
-                title = "Corrupted World Region or Chunk",
+                title = "毀損的世界區域或方塊",
                 severity = CrashSeverity.WARNING,
                 issueType = CrashIssueType.CORRUPTED_WORLD_CHUNK,
-                summary = "The Minecraft world loader detected corrupted world chunk data or region coordinate errors.",
+                summary = "Minecraft世界載入器偵測到異常的區域或方塊數據錯誤。",
                 explanation = "Restoring a recent backup or inspecting the world region files in the world folder can recover the corrupt data.",
                 suggestedFixes = listOf(
                     QuickFixAction(
-                        label = "Open World Folder",
-                        description = "Explore world data and backups",
+                        label = "開啟世界資料夾",
+                        description = "探索世界資料與備份",
                         actionType = QuickFixType.OPEN_FILE_EDITOR,
                         payload = "world"
                     )
@@ -227,15 +227,15 @@ object CrashLogAnalyzer {
         ) {
             val snippet = extractSnippetAround(lines, "ScannerException", "ParserException", "Cannot load configuration", "Invalid YAML")
             return CrashDiagnosticReport(
-                title = "Configuration Syntax Error",
+                title = "配置語法錯誤",
                 severity = CrashSeverity.WARNING,
                 issueType = CrashIssueType.SYNTAX_ERROR_CONFIG,
-                summary = "A plugin or server configuration file contains invalid YAML, JSON, or formatting syntax.",
+                summary = "外掛或伺服器設定檔包含不合法的YAML、JSON或格式化語法。",
                 explanation = "Review the syntax error in the configuration file using the built-in syntax-highlighted editor to fix misplaced indentation or quotes.",
                 suggestedFixes = listOf(
                     QuickFixAction(
-                        label = "Open File Explorer",
-                        description = "Locate and edit the configuration file",
+                        label = "開啟檔案管理員",
+                        description = "定位並編輯設定檔",
                         actionType = QuickFixType.OPEN_FILE_EDITOR,
                         payload = ""
                     )
@@ -252,15 +252,15 @@ object CrashLogAnalyzer {
         ) {
             val snippet = extractSnippetAround(lines, "Exception in thread", "FATAL", "CRITICAL")
             return CrashDiagnosticReport(
-                title = "Server Runtime Exception",
+                title = "伺服器運行時例外",
                 severity = CrashSeverity.WARNING,
                 issueType = CrashIssueType.UNKNOWN_CRASH,
-                summary = "The Minecraft server encountered an unhandled exception during startup or execution.",
+                summary = "Minecraft伺服器在啟動或執行期間遭遇未處理的異常。",
                 explanation = "Inspect the log output below to identify the failing component, mod, or plugin.",
                 suggestedFixes = listOf(
                     QuickFixAction(
-                        label = "View Full Latest Log",
-                        description = "Open logs/latest.log in Code Editor",
+                        label = "查看最新日誌",
+                        description = "開啟logs/latest.log於編輯器中",
                         actionType = QuickFixType.OPEN_FILE_EDITOR,
                         payload = "logs/latest.log"
                     )

@@ -125,7 +125,7 @@ fun WizardStep2Software(
                                         border = BorderStroke(1.dp, GoldYellow.copy(alpha = 0.6f))
                                     ) {
                                         Text(
-                                            text = "BETA",
+                                            text = "測試版",
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = GoldYellow,

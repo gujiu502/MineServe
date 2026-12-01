@@ -87,7 +87,7 @@ fun SquaremapInstallView(
                         color = MaterialTheme.colorScheme.primaryContainer
                     ) {
                         Text(
-                            text = "Recommended",
+                            text = "建議",
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
@@ -97,7 +97,7 @@ fun SquaremapInstallView(
                 }
 
                 Text(
-                    text = "Lightweight, ultra-fast 2D web map optimized for mobile devices with minimal RAM and CPU overhead. Features real-time player tracking, multi-world support, and Leaflet web rendering.",
+                    text = "輕量級、極速 2D 網頁地圖，專為移動設備設計，具有最小的 RAM 和 CPU 過負荷。支援實時玩家追蹤、多世界支援及 Leaflet 網頁渲染。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -109,7 +109,7 @@ fun SquaremapInstallView(
                 ) {
                     Box(modifier = Modifier.padding(10.dp)) {
                         MineServeTableMonoText(
-                            text = "Default HTTP Port: 8081 - 2D Interactive Leaflet",
+                            text = "預設 HTTP 端口：8081 - 2D 直覺 Leaflet",
                             color = MaterialTheme.colorScheme.tertiary
                         )
                     }
@@ -160,7 +160,7 @@ fun ServerStoppedMapView(
     ) {
         MineServeEmptyState(
             icon = Icons.Rounded.Map,
-            title = "$pluginName is Installed",
+            title = "$pluginName 已安裝",
             supportingText = stringResource(R.string.map_offline_notice),
             actionLabel = stringResource(R.string.map_btn_start_server),
             onActionClick = onStartServer

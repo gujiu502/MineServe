@@ -80,9 +80,9 @@ fun DimensionRowCard(
                     )
                     MineServeTableMonoText(
                         text = if (dimInfo.exists) {
-                            "${formatWorldFileSize(dimInfo.sizeBytes)} - ${dimInfo.regionFilesCount} region files (${dimInfo.totalChunksCount} chunks)"
+                            "${formatWorldFileSize(dimInfo.sizeBytes)} - ${dimInfo.regionFilesCount} 區域檔案 (${dimInfo.totalChunksCount} 塊)"
                         } else {
-                            "Not yet generated"
+                            "尚未生成"
                         },
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -100,7 +100,7 @@ fun DimensionRowCard(
                     shape = ShapeDefaults.Small
                 ) {
                     Text(
-                        text = if (dimInfo.dimension == DimensionType.NETHER) "Reset Nether" else "Reset End",
+                        text = if (dimInfo.dimension == DimensionType.NETHER) "重置地獄" else "重置末地",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -111,7 +111,7 @@ fun DimensionRowCard(
                     color = MaterialTheme.colorScheme.primaryContainer
                 ) {
                     Text(
-                        text = "Primary",
+                        text = "主用",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
                         fontWeight = FontWeight.SemiBold,

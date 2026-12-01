@@ -133,7 +133,7 @@ fun RemoteAdminScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Web Remote Admin",
+                        text = "網頁遠端管理",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
@@ -142,7 +142,7 @@ fun RemoteAdminScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = "返回"
                         )
                     }
                 },
@@ -201,13 +201,13 @@ fun RemoteAdminScreen(
 
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = "Web Remote Admin",
+                                text = "網頁遠端管理",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = if (adminConfig.enabled) "Server running on port ${adminConfig.port}" else "Service stopped",
+                                text = if (adminConfig.enabled) "伺服器正在於端口 ${adminConfig.port} 上運行" else "服務已停止",
                                 style = MaterialTheme.typography.bodySmall,
                                 fontFamily = monoFont,
                                 color = if (adminConfig.enabled) {
@@ -232,13 +232,13 @@ fun RemoteAdminScreen(
 
             // Connection & Access Group
             if (adminConfig.enabled && adminState.localUrl != null) {
-                MineServeSettingsGroup(title = "Local Network Access") {
+                MineServeSettingsGroup(title = "本地網路存取") {
                     Column(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(14.dp)
                     ) {
                         Text(
-                            text = "Open this address in any browser on your home Wi-Fi network to control your Minecraft servers from a PC or tablet:",
+                            text = "在您的家庭 Wi-Fi 網路上的任何瀏覽器中打開此地址，即可透過電腦或平板控制您的 Minecraft 伺服器：",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -252,7 +252,7 @@ fun RemoteAdminScreen(
                                 address = adminState.localUrl,
                                 isPublicTunnel = false,
                                 onCopied = {
-                                    Toast.makeText(context, "URL copied to clipboard", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "URL 已複製至剪貼板", Toast.LENGTH_SHORT).show()
                                 },
                                 modifier = Modifier.weight(1f)
                             )
@@ -267,7 +267,7 @@ fun RemoteAdminScreen(
                             ) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                    contentDescription = "Open in Browser",
+                                    contentDescription = "在瀏覽器中開啟",
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             }
@@ -285,11 +285,11 @@ fun RemoteAdminScreen(
                             ) {
                                 Image(
                                     bitmap = qrBitmap.asImageBitmap(),
-                                    contentDescription = "Web Admin QR Code",
+                                    contentDescription = "網頁管理 QR 碼",
                                     modifier = Modifier.size(160.dp)
                                 )
                                 Text(
-                                    text = "Scan with your laptop or tablet camera to open instantly",
+                                    text = "使用您的筆記本電腦或平板電腦的相機掃描以立即開啟",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -300,7 +300,7 @@ fun RemoteAdminScreen(
             }
 
             // Security & Authentication Group
-            MineServeSettingsGroup(title = "Security & Admin Credentials") {
+            MineServeSettingsGroup(title = "安全與管理員憑證") {
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -316,7 +316,7 @@ fun RemoteAdminScreen(
                             modifier = Modifier.size(18.dp)
                         )
                         Text(
-                            text = "Require strong credentials to access server consoles, files, and configuration via the web panel.",
+                            text = "透過網頁面板，需強密碼才能存取伺服器控制台、檔案及設定。",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -328,7 +328,7 @@ fun RemoteAdminScreen(
                             usernameInput = it
                             onUpdateConfig(adminConfig.copy(username = it.trim()))
                         },
-                        label = { Text("Admin Username") },
+                        label = { Text("管理員使用者名稱") },
                         leadingIcon = { Icon(Icons.Rounded.Person, contentDescription = null) },
                         singleLine = true,
                         modifier = Modifier.fillMaxWidth()
@@ -340,13 +340,13 @@ fun RemoteAdminScreen(
                             passwordInput = it
                             onUpdateConfig(adminConfig.copy(password = it))
                         },
-                        label = { Text("Admin Password") },
+                        label = { Text("管理員密碼") },
                         leadingIcon = { Icon(Icons.Rounded.Key, contentDescription = null) },
                         trailingIcon = {
                             IconButton(onClick = { passwordVisible = !passwordVisible }) {
                                 Icon(
                                     imageVector = if (passwordVisible) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                                    contentDescription = "Toggle password visibility"
+                                    contentDescription = "顯示密碼"
                                 )
                             }
                         },
@@ -363,7 +363,7 @@ fun RemoteAdminScreen(
                             onClick = {
                                 val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                                 clipboard.setPrimaryClip(ClipData.newPlainText("MineServe Admin Password", passwordInput))
-                                Toast.makeText(context, "Password copied to clipboard", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "密碼已複製至剪貼板", Toast.LENGTH_SHORT).show()
                             },
                             colors = ButtonDefaults.filledTonalButtonColors(
                                 containerColor = MaterialTheme.colorScheme.secondaryContainer,
@@ -374,14 +374,14 @@ fun RemoteAdminScreen(
                         ) {
                             Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Copy Password", style = MaterialTheme.typography.labelMedium)
+                            Text("複製密碼", style = MaterialTheme.typography.labelMedium)
                         }
 
                         FilledTonalButton(
                             onClick = {
                                 val newPass = onGeneratePassword()
                                 passwordInput = newPass
-                                Toast.makeText(context, "Generated new strong password", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "生成新的強密碼", Toast.LENGTH_SHORT).show()
                             },
                             colors = ButtonDefaults.filledTonalButtonColors(
                                 containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -392,7 +392,7 @@ fun RemoteAdminScreen(
                         ) {
                             Icon(Icons.Rounded.Autorenew, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Generate", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                            Text("產生", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                         }
                     }
 
@@ -405,7 +405,7 @@ fun RemoteAdminScreen(
                                 onUpdateConfig(adminConfig.copy(port = parsedPort))
                             }
                         },
-                        label = { Text("Local HTTP Port") },
+                        label = { Text("本地 HTTP 端口") },
                         textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
@@ -426,13 +426,13 @@ fun RemoteAdminScreen(
             )
 
             // Public Internet Exposure Group
-            MineServeSettingsGroup(title = "Public Internet Exposure") {
+            MineServeSettingsGroup(title = "公開網路暴露") {
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = "Optionally make the remote web panel accessible outside your local Wi-Fi network using UPnP router port forwarding or public tunnels.",
+                        text = "可選地透過 UPnP 路由器端口映射或公共隧道，將遠端網頁面板設定為在您本地 Wi-Fi 網路上外接。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -511,14 +511,14 @@ fun RemoteAdminScreen(
                                     playitSecretInput = it
                                     onUpdateConfig(adminConfig.copy(playitSecret = it.trim()))
                                 },
-                                label = { Text("Playit Secret Key (Optional)") },
-                                placeholder = { Text("Paste playit.gg secret key or leave blank to claim") },
+                                label = { Text("Playit 秘密鍵（可選）") },
+                                placeholder = { Text("貼上 playit.gg 秘密鍵 或留空以申領") },
                                 textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                                 singleLine = true,
                                 modifier = Modifier.fillMaxWidth()
                             )
                             Text(
-                                text = "Leave empty to automatically generate a claim link on playit.gg.",
+                                text = "留空可自動產生 claim 鏈接於 playit.gg",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -537,7 +537,7 @@ fun RemoteAdminScreen(
                                         customBoreHostInput = it
                                         onUpdateConfig(adminConfig.copy(customBoreHost = it.trim()))
                                     },
-                                    label = { Text("Relay Host") },
+                                    label = { Text("中繼主機") },
                                     textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                                     singleLine = true,
                                     modifier = Modifier.weight(2f)
@@ -552,7 +552,7 @@ fun RemoteAdminScreen(
                                             onUpdateConfig(adminConfig.copy(customBorePort = p))
                                         }
                                     },
-                                    label = { Text("Port") },
+                                    label = { Text("連接埠") },
                                     textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                                     singleLine = true,
@@ -560,7 +560,7 @@ fun RemoteAdminScreen(
                                 )
                             }
                             Text(
-                                text = "Default public relay is bore.pub on port 7835.",
+                                text = "預設公開 Relay 是 bore.pub 在端口 7835 上。",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -610,7 +610,7 @@ fun RemoteAdminScreen(
                                                 modifier = Modifier.size(16.dp)
                                             )
                                             Spacer(modifier = Modifier.width(6.dp))
-                                            Text("Open Playit Claim Link")
+                                            Text("開啟 Playit 申領連結")
                                         }
                                     }
                                 }
@@ -620,7 +620,7 @@ fun RemoteAdminScreen(
                                     address = exp.publicUrl,
                                     isPublicTunnel = true,
                                     onCopied = {
-                                        Toast.makeText(context, "Public URL copied", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, "公開 URL 已複製", Toast.LENGTH_SHORT).show()
                                     },
                                     modifier = Modifier.fillMaxWidth()
                                 )
@@ -632,7 +632,7 @@ fun RemoteAdminScreen(
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
                                     Text(
-                                        text = "Exposure error: ${exp.error}",
+                                        text = "暴露錯誤：${exp.error}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onErrorContainer,
                                         modifier = Modifier.padding(12.dp)
@@ -659,7 +659,7 @@ fun RemoteAdminScreen(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
-                                    text = "Internet exposure allows remote management outside your Wi-Fi network. Ensure you have set a strong password and never share it publicly.",
+                                    text = "網路暴露允許遠端管理，請確保已設定強密碼且勿公眾分享。",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = extColors.onWarningContainer
                                 )

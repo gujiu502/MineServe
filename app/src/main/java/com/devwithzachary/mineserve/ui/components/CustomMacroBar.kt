@@ -84,13 +84,13 @@ fun CustomMacroBar(
                 icon = {
                     Icon(
                         imageVector = Icons.Rounded.Tune,
-                        contentDescription = "Customize Macros",
+                        contentDescription = "自訂宏指令",
                         modifier = Modifier.size(16.dp)
                     )
                 },
                 label = {
                     Text(
-                        text = "Macros",
+                        text = "宏指令",
                         style = MaterialTheme.typography.labelMedium
                     )
                 },
@@ -157,7 +157,7 @@ fun CustomizeMacrosDialog(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Custom Macro Bar",
+                    text = "自訂宏欄",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
@@ -170,12 +170,12 @@ fun CustomizeMacrosDialog(
                 ) {
                     Icon(
                         Icons.Default.RestartAlt,
-                        contentDescription = "Reset Defaults",
+                        contentDescription = "還原預設值",
                         modifier = Modifier.size(16.dp),
                         tint = Slate400
                     )
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text(text = "Reset", color = Slate400, fontSize = 12.sp)
+                    Text(text = "重設", color = Slate400, fontSize = 12.sp)
                 }
             }
         },
@@ -185,7 +185,7 @@ fun CustomizeMacrosDialog(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "Quick shortcuts above the console terminal for 1-tap commands:",
+                    text = "控制台上方的快速捷徑，支援一鍵執行命令：",
                     color = Slate400,
                     fontSize = 12.sp
                 )
@@ -232,7 +232,7 @@ fun CustomizeMacrosDialog(
                                 ) {
                                     Icon(
                                         Icons.Default.Delete,
-                                        contentDescription = "Delete Macro",
+                                        contentDescription = "刪除宏指令",
                                         tint = RedstoneRed,
                                         modifier = Modifier.size(16.dp)
                                     )
@@ -251,7 +251,7 @@ fun CustomizeMacrosDialog(
                     ) {
                         Icon(Icons.Default.Add, contentDescription = null, tint = EmeraldPrimary, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text(text = "Add Custom Macro", color = Color.White)
+                        Text(text = "新增自訂宏指令", color = Color.White)
                     }
                 } else {
                     Card(
@@ -266,7 +266,7 @@ fun CustomizeMacrosDialog(
                             OutlinedTextField(
                                 value = newLabel,
                                 onValueChange = { newLabel = it },
-                                label = { Text("Label (e.g. Day)") },
+                                label = { Text("標籤（例如：Day）") },
                                 singleLine = true,
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = EmeraldPrimary,
@@ -280,7 +280,7 @@ fun CustomizeMacrosDialog(
                             OutlinedTextField(
                                 value = newCommand,
                                 onValueChange = { newCommand = it },
-                                label = { Text("Command (e.g. /time set day)") },
+                                label = { Text("指令（例如：/time set day）") },
                                 singleLine = true,
                                 colors = OutlinedTextFieldDefaults.colors(
                                     focusedBorderColor = EmeraldPrimary,
@@ -297,7 +297,7 @@ fun CustomizeMacrosDialog(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(
-                                    text = "Execute immediately",
+                                    text = "立即執行",
                                     color = Color.White,
                                     fontSize = 12.sp
                                 )
@@ -316,7 +316,7 @@ fun CustomizeMacrosDialog(
                                 horizontalArrangement = Arrangement.End
                             ) {
                                 TextButton(onClick = { showAddForm = false }) {
-                                    Text(text = "Cancel", color = Slate400)
+                                    Text(text = "取消", color = Slate400)
                                 }
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Button(
@@ -339,7 +339,7 @@ fun CustomizeMacrosDialog(
                                     colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
                                     shape = RoundedCornerShape(8.dp)
                                 ) {
-                                    Text(text = "Add", color = Color.Black, fontWeight = FontWeight.Bold)
+                                    Text(text = "新增", color = Color.Black, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -353,7 +353,7 @@ fun CustomizeMacrosDialog(
                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldPrimary),
                 shape = RoundedCornerShape(8.dp)
             ) {
-                Text(text = "Done", color = Color.Black, fontWeight = FontWeight.Bold)
+                Text(text = "完成", color = Color.Black, fontWeight = FontWeight.Bold)
             }
         }
     )

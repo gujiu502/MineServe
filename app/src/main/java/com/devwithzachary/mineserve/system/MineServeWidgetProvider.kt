@@ -38,30 +38,30 @@ class MineServeWidgetProvider : AppWidgetProvider() {
 
             if (server == null) {
                 views.setTextViewText(R.id.widget_server_name, "MineServe")
-                views.setTextViewText(R.id.widget_status_text, "No servers created")
-                views.setTextViewText(R.id.widget_stats_text, "Tap to create your first server")
-                views.setTextViewText(R.id.widget_action_btn, "Open")
+                views.setTextViewText(R.id.widget_status_text, context.getString(R.string.widget_no_servers))
+                views.setTextViewText(R.id.widget_stats_text, context.getString(R.string.widget_create_first_server))
+                views.setTextViewText(R.id.widget_action_btn, context.getString(R.string.widget_open))
             } else {
                 val isRunning = snapshot.status == ServerStatus.RUNNING || snapshot.status == ServerStatus.STARTING
                 views.setTextViewText(R.id.widget_server_name, server.name)
                 views.setTextViewText(
                     R.id.widget_status_text,
                     when (snapshot.status) {
-                        ServerStatus.RUNNING -> "ONLINE"
-                        ServerStatus.STARTING -> "STARTING"
-                        ServerStatus.STOPPING -> "STOPPING"
-                        else -> "STOPPED"
+                        ServerStatus.RUNNING -> context.getString(R.string.status_online)
+                        ServerStatus.STARTING -> context.getString(R.string.status_starting)
+                        ServerStatus.STOPPING -> context.getString(R.string.status_stopping)
+                        else -> context.getString(R.string.widget_stopped)
                     }
                 )
                 views.setTextViewText(
                     R.id.widget_stats_text,
                     if (isRunning) {
-                        "${snapshot.onlinePlayers}/${snapshot.maxPlayers} players - ${snapshot.ramMb} MB RAM"
+                        context.getString(R.string.widget_running_stats, snapshot.onlinePlayers, snapshot.maxPlayers, snapshot.ramMb)
                     } else {
-                        "${server.type.displayName} ${server.version} - Port ${server.port}"
+                        context.getString(R.string.widget_server_details, server.type.displayName, server.version, server.port)
                     }
                 )
-                views.setTextViewText(R.id.widget_action_btn, if (isRunning) "Stop" else "Start")
+                views.setTextViewText(R.id.widget_action_btn, context.getString(if (isRunning) R.string.widget_stop else R.string.widget_start))
             }
 
             val openIntent = Intent(context, MainActivity::class.java).apply {

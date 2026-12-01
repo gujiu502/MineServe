@@ -103,7 +103,7 @@ fun ChunkPreGenCard(
                 )
                 Spacer(Modifier.width(8.dp))
                 Text(
-                    text = "Chunk Pre-Generator",
+                    text = "塊體預生成器",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -111,13 +111,13 @@ fun ChunkPreGenCard(
             }
 
             Text(
-                text = "Generate chunks around spawn while the server is empty to eliminate player exploration lag. Uses Chunky if installed or native /forceload stepping.",
+                text = "當伺服器空閒時，生成周圍的塊，以消除玩家探索延遲。若已安裝 Chunky 或使用原生 /forceload 步驟。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Text(
-                text = "Dimension",
+                text = "維度",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -137,7 +137,7 @@ fun ChunkPreGenCard(
             }
 
             Text(
-                text = "Radius (blocks around 0, 0)",
+                text = "半徑（繞 0, 0 塊）",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -185,7 +185,7 @@ fun ChunkPreGenCard(
                 Button(
                     onClick = {
                         if (!isRunning) {
-                            Toast.makeText(context, "Start the server first to pre-generate chunks.", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(context, "啟動伺服器前預生成塊", Toast.LENGTH_SHORT).show()
                             return@Button
                         }
                         WorldPregenManager.startPregen(
@@ -209,7 +209,7 @@ fun ChunkPreGenCard(
                     Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        text = if (isRunning) "Start Pre-Generation" else "Start Server to Pre-Generate",
+                        text = if (isRunning) "開始預生成" else "啟動伺服器以預生成塊",
                         fontWeight = FontWeight.SemiBold
                     )
                 }
@@ -225,7 +225,7 @@ fun ChunkPreGenCard(
                 ) {
                     Icon(Icons.Rounded.Stop, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Stop Pre-Generation", fontWeight = FontWeight.SemiBold)
+                    Text("停止預生成", fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -302,7 +302,7 @@ fun RegionInspectorCard(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "Region File Inspector (.mca)",
+                        text = "區域檔案檢視器 (.mca)",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -311,7 +311,7 @@ fun RegionInspectorCard(
                 IconButton(onClick = { loadRegions() }, modifier = Modifier.size(32.dp)) {
                     Icon(
                         imageVector = Icons.Rounded.Refresh,
-                        contentDescription = "Refresh regions",
+                        contentDescription = "刷新區域",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp)
                     )
@@ -319,7 +319,7 @@ fun RegionInspectorCard(
             }
 
             Text(
-                text = "Inspect individual Anvil (.mca) region files sorted by size to spot bloated or corrupted regions.",
+                text = "檢查個別 Anvil (.mca) 區域檔案，依大小排序，以找出臃腫或損壞的區域。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -354,14 +354,14 @@ fun RegionInspectorCard(
                     )
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        text = "Scanning .mca region headers...",
+                        text = "掃描 .mca 區域頭部...",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             } else if (filtered.isEmpty()) {
                 Text(
-                    text = "No .mca region files found.",
+                    text = "未找到.mca區域檔案。",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -399,7 +399,7 @@ fun RegionInspectorCard(
                                         ) {
                                             Icon(
                                                 imageVector = Icons.Rounded.Delete,
-                                                contentDescription = "Delete region",
+                                                contentDescription = "刪除區域",
                                                 tint = MaterialTheme.colorScheme.error,
                                                 modifier = Modifier.size(16.dp)
                                             )
@@ -420,7 +420,7 @@ fun RegionInspectorCard(
                 }
                 if (filtered.size > 20) {
                     Text(
-                        text = "Showing top 20 largest regions of ${filtered.size}.",
+                        text = "顯示 ${filtered.size} 最大的前20個區域",
                         style = MaterialTheme.typography.labelSmall,
                         fontFamily = monoFont,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -434,18 +434,18 @@ fun RegionInspectorCard(
         val target = regionToDelete!!
         MineServeDialog(
             onDismissRequest = { regionToDelete = null },
-            title = "Delete Region ${target.fileName}?",
-            confirmLabel = "Delete",
+            title = "刪除區域 ${target.fileName}?",
+            confirmLabel = "刪除",
             onConfirm = {
                 scope.launch {
                     val ok = WorldManager.deleteRegionFile(serverDir, target.dimension, target.fileName, levelName)
                     regionToDelete = null
                     if (ok) {
-                        Toast.makeText(context, "Deleted ${target.fileName}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "已刪除 ${target.fileName}", Toast.LENGTH_SHORT).show()
                         loadRegions()
                         onWorldMutated()
                     } else {
-                        Toast.makeText(context, "Failed to delete region file.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "無法刪除區域檔案。", Toast.LENGTH_SHORT).show()
                     }
                 }
             },
@@ -453,7 +453,7 @@ fun RegionInspectorCard(
             isDestructive = true
         ) {
             Text(
-                text = "This permanently deletes ${target.fileName} (${target.chunkCount} chunks, ${formatWorldFileSize(target.sizeBytes)}) from ${target.dimension.displayName}. The server will regenerate this region when visited.",
+                text = "此操作將永久刪除 ${target.fileName} (${target.chunkCount} 塊，${formatWorldFileSize(target.sizeBytes)}) 自 ${target.dimension.displayName}。伺服器在被訪問時會重新生成該區域。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

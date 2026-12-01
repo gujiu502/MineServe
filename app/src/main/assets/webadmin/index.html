@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="zh-Hant" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MineServe Web Admin</title>
+  <title>MineServe Web 管理員</title>
   <link rel="stylesheet" href="/mineserve-m3-tokens.css">
   <link rel="stylesheet" href="/styles.css">
 </head>
@@ -14,26 +14,26 @@
   <div id="login-view" class="login-container">
     <div class="login-card">
       <div class="login-brand">
-        <img src="/logo.png" alt="MineServe Logo" class="brand-logo">
+        <img src="/logo.png" alt="MineServe 標誌" class="brand-logo">
         <h1>MineServe</h1>
-        <p>Web Remote Admin</p>
+        <p>網頁遠端管理</p>
       </div>
       <form id="login-form">
         <div class="form-group">
-          <label for="login-user">Username</label>
+          <label for="login-user">使用者名稱</label>
           <input type="text" id="login-user" autocomplete="username" required value="admin">
         </div>
         <div class="form-group">
-          <label for="login-pass">Password</label>
+          <label for="login-pass">密碼</label>
           <div class="password-field-wrap">
             <input type="password" id="login-pass" autocomplete="current-password" required>
-            <button type="button" class="password-toggle-btn" data-toggle-password="login-pass" aria-label="Show password">
+            <button type="button" class="password-toggle-btn" data-toggle-password="login-pass" aria-label="顯示密碼">
               <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16q1.875 0 3.188-1.312T16.5 11.5t-1.312-3.187T12 7T8.813 8.313T7.5 11.5t1.313 3.188T12 16m0-1.8q-1.125 0-1.912-.788T9.3 11.5t.788-1.912T12 8.8t1.913.788t.787 1.912t-.787 1.913T12 14.2m0 4.8q-3.65 0-6.65-2.037T1 11.5q1.35-3.425 4.35-5.462T12 4t6.65 2.038T23 11.5q-1.35 3.425-4.35 5.463T12 19"/></svg>
             </button>
           </div>
         </div>
         <div id="login-error" class="error-banner hidden"></div>
-        <button type="submit" id="login-btn" class="btn btn-primary btn-full">Sign In</button>
+        <button type="submit" id="login-btn" class="btn btn-primary btn-full">登入</button>
       </form>
     </div>
   </div>
@@ -46,17 +46,17 @@
       <div class="sidebar-header">
         <div class="brand-row">
           <div class="brand-logo-slot">
-            <img src="/logo.png" alt="MineServe Logo" class="brand-logo-img">
+            <img src="/logo.png" alt="MineServe 標誌" class="brand-logo-img">
           </div>
           <div class="brand-meta">
             <div class="brand-title-row">
               <span class="brand-title">MineServe</span>
               <span id="sidebar-version-pill" class="version-pill mono">v1.8.1</span>
             </div>
-            <div id="system-info" class="system-info">Loading host info...</div>
+            <div id="system-info" class="system-info">載入主機資訊中…</div>
           </div>
         </div>
-        <button id="mobile-close-sidebar" class="btn-icon mobile-only" type="button" title="Close Menu" aria-label="Close Menu">
+        <button id="mobile-close-sidebar" class="btn-icon mobile-only" type="button" title="關閉選單" aria-label="關閉選單">
           <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
@@ -64,9 +64,9 @@
       <div class="sidebar-actions">
         <button id="open-create-modal-btn" class="btn btn-primary" type="button">
           <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M11 13H6q-.425 0-.712-.288T5 12t.288-.712T6 11h5V6q0-.425.288-.712T12 5t.713.288T13 6v5h5q.425 0 .713.288T19 12t-.288.713T18 13h-5v5q0 .425-.288.713T12 19t-.712-.288T11 18z"/></svg>
-          <span>New Server</span>
+          <span>新增伺服器</span>
         </button>
-        <button id="open-import-server-modal-btn" class="btn-icon-outlined" type="button" title="Import Server (.zip)" aria-label="Import Server (.zip)">
+        <button id="open-import-server-modal-btn" class="btn-icon-outlined" type="button" title="匯入伺服器（.zip）" aria-label="匯入伺服器（.zip）">
           <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M14 14v-2h-2v2zm2-2v-2h-2v2zm-2-2V8h-2v2zm-10 10q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20zm0-2h16V8h-4v2h2v2h-2v2h2v2h-2v2h-2v-2h2v-2h-2v-2h2V8h-8.825l-2-2H4z"/></svg>
         </button>
       </div>
@@ -77,7 +77,7 @@
         <button id="open-cloud-modal-btn" class="drawer-nav-item drawer-nav-item--cloud hidden" type="button">
           <span class="drawer-nav-item-left">
             <svg class="ms-icon ms-icon--tertiary" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 20q-2.275 0-3.887-1.575T1 14.575q0-1.95 1.175-3.475T5.25 9.15q.625-2.3 2.5-3.725T12 4q2.925 0 4.963 2.038T19 11q1.725.2 2.863 1.488T23 15.5q0 1.875-1.312 3.188T18.5 20z"/></svg>
-            <span>MineServe Cloud</span>
+            <span>MineServe 雲端</span>
           </span>
           <span id="sidebar-cloud-badge" class="m3-chip m3-chip--tertiary hidden"></span>
         </button>
@@ -85,14 +85,14 @@
         <button id="open-users-modal-btn" class="drawer-nav-item hidden" type="button">
           <span class="drawer-nav-item-left">
             <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12q-1.65 0-2.825-1.175T8 8t1.175-2.825T12 4t2.825 1.175T16 8t-1.175 2.825T12 12m-8 8v-2.8q0-.85.438-1.562T5.6 14.55q1.55-.775 3.15-1.162T12 13t3.25.388 3.15 1.162q.725.375 1.163 1.088T20 17.2V20z"/></svg>
-            <span>Users &amp; Audit</span>
+            <span>使用者 &amp; 稽核</span>
           </span>
         </button>
 
         <button id="open-host-tools-btn" class="drawer-nav-item hidden" type="button">
           <span class="drawer-nav-item-left">
             <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="m9.25 22l-.4-3.2q-.325-.125-.612-.3t-.563-.375L4.7 19.375l-2.75-4.75l2.575-1.95q-.05-.175-.062-.338T4.45 12t.013-.338.062-.337L1.95 9.375l2.75-4.75l2.975 1.25q.275-.2.575-.375t.6-.3l.4-3.2h5.5l.4 3.2q.325.125.613.3t.562.375l2.975-1.25l2.75 4.75l-2.575 1.95q.05.175.063.338T19.55 12t-.013.338-.062.337l2.575 1.95l-2.75 4.75l-2.975-1.25q-.275.2-.575.375t-.6.3l-.4 3.2zM12 15.5q1.45 0 2.475-1.025T15.5 12t-1.025-2.475T12 8.5T9.525 9.525T8.5 12t1.025 2.475T12 15.5"/></svg>
-            <span>App Settings</span>
+            <span>應用程式設定</span>
           </span>
         </button>
 
@@ -103,7 +103,7 @@
               <span id="current-user-name" class="user-profile-name">admin</span>
             </span>
             <span class="account-profile-right">
-              <span id="current-user-role" class="role-badge OWNER">Owner</span>
+              <span id="current-user-role" class="role-badge OWNER">擁有者</span>
               <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="m12 15l-5-5h10z"/></svg>
             </span>
           </button>
@@ -111,11 +111,11 @@
           <div id="account-popover-menu" class="account-popover hidden" role="menu">
             <button id="open-password-modal-btn" class="popover-menu-item" type="button" role="menuitem">
               <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14q-.825 0-1.412-.587T5 12t.588-1.412T7 10t1.413.588T9 12t-.587 1.413T7 14m0 4q-2.5 0-4.25-1.75T1 12t1.75-4.25T7 6q1.675 0 3.038.825T12.2 9H21l3 3l-4.5 4.5l-2-1.5l-2 1.5l-2.125-1.5H12.2q-.8 1.35-2.162 2.175T7 18"/></svg>
-              <span>Change Password</span>
+              <span>變更密碼</span>
             </button>
             <button id="logout-btn" class="popover-menu-item popover-menu-item--danger" type="button" role="menuitem">
               <svg class="ms-icon ms-icon--sm ms-icon--error" viewBox="0 0 24 24" fill="currentColor"><path d="M5 21q-.825 0-1.412-.587T3 19V5q0-.825.588-1.412T5 3h7v2H5v14h7v2zm11-4l-1.375-1.45l2.55-2.55H9v-2h8.175l-2.55-2.55L16 7l5 5z"/></svg>
-              <span>Sign Out</span>
+              <span>登出</span>
             </button>
           </div>
         </div>
@@ -126,13 +126,13 @@
       <header class="topbar">
         <div class="topbar-main-row">
           <div class="topbar-left">
-            <button id="mobile-menu-btn" class="btn-icon mobile-only" type="button" title="Menu" aria-label="Menu">
+            <button id="mobile-menu-btn" class="btn-icon mobile-only" type="button" title="選單" aria-label="選單">
               <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18v-2h18v2zm0-5v-2h18v2zm0-5V6h18v2z"/></svg>
             </button>
             <div class="topbar-identity">
               <div class="topbar-title-row">
-                <h2 id="active-server-name">Select a Server</h2>
-                <span id="active-server-badge" class="status-badge hidden">STOPPED</span>
+                <h2 id="active-server-name">選取伺服器</h2>
+                <span id="active-server-badge" class="status-badge hidden">已停止</span>
               </div>
               <div id="active-server-meta" class="server-meta-line"></div>
             </div>
@@ -141,37 +141,37 @@
           <div id="server-controls" class="topbar-controls hidden">
             <button id="btn-start" class="btn btn-primary btn-sm" type="button">
               <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M8 19V5l11 7z"/></svg>
-              <span>Start</span>
+              <span>啟動</span>
             </button>
             <button id="btn-restart" class="btn btn-secondary btn-sm" type="button">
               <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20q-3.35 0-5.675-2.325T4 12t2.325-5.675T12 4q1.725 0 3.3.712T18 6.75V4h2v7h-7V9h4.2q-.8-1.4-2.187-2.2T12 6Q9.5 6 7.75 7.75T6 12t1.75 4.25T12 18q1.925 0 3.475-1.1T17.65 14h2.1q-.7 2.65-2.85 4.325T12 20"/></svg>
-              <span>Restart</span>
+              <span>重新啟動</span>
             </button>
             <button id="btn-stop" class="btn btn-danger btn-sm" type="button">
               <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18V6h12v12z"/></svg>
-              <span>Stop</span>
+              <span>停止</span>
             </button>
           </div>
         </div>
 
         <!-- Connection & Public Access Strip -->
         <div id="connection-strip" class="connection-strip hidden">
-          <button id="btn-copy-local-addr" class="m3-chip m3-chip--neutral net-chip-btn hidden" type="button" title="Copy LAN IP">
+          <button id="btn-copy-local-addr" class="m3-chip m3-chip--neutral net-chip-btn hidden" type="button" title="複製區域網路 IP">
             <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M4 18q-.825 0-1.412-.587T2 16V6q0-.825.588-1.412T4 4h16q.825 0 1.413.588T22 6v10q0 .825-.587 1.413T20 18zm0-2h16V6H4zm0 4v-2h16v2z"/></svg>
-            <span id="net-local-label" class="hidden">LAN</span>
+            <span id="net-local-label" class="hidden">區域網路</span>
             <code id="net-local-addr" class="mono"></code>
             <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18q-.825 0-1.412-.587T7 16V4q0-.825.588-1.412T9 2h9q.825 0 1.413.588T20 4v12q0 .825-.587 1.413T18 18zm0-2h9V4H9zm-4 6q-.825 0-1.412-.587T3 20V6h2v14h11v2z"/></svg>
           </button>
 
-          <button id="btn-copy-public-addr" class="m3-chip m3-chip--neutral net-chip-btn" type="button" title="Public Tunnel Status">
+          <button id="btn-copy-public-addr" class="m3-chip m3-chip--neutral net-chip-btn" type="button" title="公開通道狀態">
             <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22m-1-2.05V18q-.825 0-1.412-.587T9 16v-1l-4.8-4.8q-.075.45-.137.9T4 12q0 3.025 1.988 5.3T11 19.95m6.9-2.55q.5-.55.9-1.187t.663-1.325T19.863 13.5T20 12q0-2.45-1.362-4.475T15 4.6V5q0 .825-.587 1.413T13 7h-2v2q0 .425-.288.713T10 10H8v2h6q.425 0 .713.288T15 13v3h1q.65 0 1.175.388T17.9 17.4"/></svg>
-            <span id="net-public-badge">LAN Only</span>
+            <span id="net-public-badge">僅限區域網路</span>
             <code id="net-public-addr" class="mono hidden"></code>
           </button>
 
           <button id="btn-open-network-tab" class="m3-chip m3-chip--neutral net-chip-btn" type="button">
             <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M11 21v-6h2v2h8v2h-8v2zm-8-2v-2h6v2zm4-4v-2H3v-2h4V9h2v6zm4-2v-2h10v2zm4-4V3h2v2h4v2h-4v2zM3 7V5h10v2z"/></svg>
-            <span>Configure</span>
+            <span>設定</span>
           </button>
 
           <span id="net-public-note" class="connection-note"></span>
@@ -182,9 +182,9 @@
         <div class="m3-empty-icon">
           <svg class="ms-icon ms-icon--lg" viewBox="0 0 24 24" fill="currentColor"><path d="M4 20q-.825 0-1.412-.587T2 18v-4q0-.825.588-1.412T4 12h16q.825 0 1.413.588T22 14v4q0 .825-.587 1.413T20 20zm2-3q.425 0 .713-.288T7 16t-.288-.712T6 15t-.712.288T5 16t.288.713T6 17m-2-7q-.825 0-1.412-.587T2 8V4q0-.825.588-1.412T4 2h16q.825 0 1.413.588T22 4v4q0 .825-.587 1.413T20 10zm2-3q.425 0 .713-.288T7 6t-.288-.712T6 5t-.712.288T5 6t.288.713T6 7"/></svg>
         </div>
-        <h3>No Server Selected</h3>
-        <p>Select a server from the sidebar or create a new one to start managing it.</p>
-        <button id="empty-create-btn" class="btn btn-primary" type="button">+ New Server</button>
+        <h3>尚未選取伺服器</h3>
+        <p>從側欄選取伺服器，或建立新的伺服器。</p>
+        <button id="empty-create-btn" class="btn btn-primary" type="button">＋新增伺服器</button>
       </div>
 
       <div id="server-workspace" class="workspace hidden">
@@ -202,7 +202,7 @@
           <div class="metric-card">
             <div class="metric-header">
               <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M9 15V9h6v6zm2-2h2v-2h-2zm-2 8v-2H7q-.825 0-1.412-.587T5 17v-2H3v-2h2v-2H3V9h2V7q0-.825.588-1.412T7 5h2V3h2v2h2V3h2v2h2q.825 0 1.413.588T19 7v2h2v2h-2v2h2v2h-2v2q0 .825-.587 1.413T17 19h-2v2h-2v-2h-2v2zm8-4V7H7v10z"/></svg>
-              <span class="metric-label">Memory</span>
+              <span class="metric-label">記憶體</span>
             </div>
             <span id="metric-ram" class="metric-value">0 / 0 MB</span>
             <div class="metric-progress-track"><div id="metric-ram-bar" class="metric-progress-fill"></div></div>
@@ -220,45 +220,45 @@
           <div class="metric-card">
             <div class="metric-header">
               <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M1 20v-2.8q0-.85.438-1.562T2.6 14.55q1.55-.775 3.15-1.162T9 13t3.25.388 3.15 1.162q.725.375 1.163 1.088T17 17.2V20zm18 0v-3q0-1.1-.612-2.113T16.65 13.1q1.275.15 2.4.513t2.1.887q.9.5 1.375 1.112T23 17v3zM9 12q-1.65 0-2.825-1.175T5 8t1.175-2.825T9 4t2.825 1.175T13 8t-1.175 2.825T9 12m10-4q0 1.65-1.175 2.825T15 12q-.275 0-.7-.062t-.7-.138q.675-.8 1.038-1.775T15 8t-.362-2.025T13.6 4.2q.35-.125.7-.163T15 4q1.65 0 2.825 1.175T19 8"/></svg>
-              <span class="metric-label">Players</span>
+              <span class="metric-label">玩家</span>
             </div>
-            <span id="metric-players" class="metric-value">0 Online</span>
+            <span id="metric-players" class="metric-value">0 位玩家在線</span>
             <div class="metric-progress-track"><div id="metric-players-bar" class="metric-progress-fill"></div></div>
           </div>
         </div>
 
         <!-- Canonical 6-Tab Workspace Bar -->
-        <nav class="tabs-bar" aria-label="Server workspace tabs">
-          <button class="tab-btn active" data-tab="console" type="button">Console</button>
-          <button class="tab-btn" data-tab="performance" type="button">Performance</button>
-          <button class="tab-btn" data-tab="players" type="button">Players</button>
-          <button class="tab-btn" data-tab="content" type="button">Content</button>
-          <button class="tab-btn" data-tab="worldmap" type="button">World &amp; Map</button>
-          <button class="tab-btn" data-tab="management" type="button">Management</button>
+        <nav class="tabs-bar" aria-label="伺服器管理分頁">
+          <button class="tab-btn active" data-tab="console" type="button">控制台</button>
+          <button class="tab-btn" data-tab="performance" type="button">效能</button>
+          <button class="tab-btn" data-tab="players" type="button">玩家</button>
+          <button class="tab-btn" data-tab="content" type="button">內容</button>
+          <button class="tab-btn" data-tab="worldmap" type="button">世界 &amp; 地圖</button>
+          <button class="tab-btn" data-tab="management" type="button">管理</button>
         </nav>
 
         <!-- Tab 1: Console -->
         <section id="tab-console" class="tab-panel active">
           <div class="m3-card console-card">
             <div class="console-header-row">
-              <span id="console-line-count" class="player-sub">Live Server Console</span>
+              <span id="console-line-count" class="player-sub">即時伺服器控制台</span>
               <button type="button" id="btn-copy-console" class="btn btn-secondary btn-sm">
                 <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18q-.825 0-1.412-.587T7 16V4q0-.825.588-1.412T9 2h9q.825 0 1.413.588T20 4v12q0 .825-.587 1.413T18 18zm0-2h9V4H9zm-4 6q-.825 0-1.412-.587T3 20V6h2v14h11v2z"/></svg>
-                <span>Copy Console Output</span>
+                <span>複製控制台輸出</span>
               </button>
             </div>
             <div id="console-output" class="console-output"></div>
             <div id="console-quick-chips" class="console-quick-chips">
-              <button type="button" class="console-quick-chip" data-cmd="save-all">save-all</button>
-              <button type="button" class="console-quick-chip" data-cmd="list">list</button>
-              <button type="button" class="console-quick-chip" data-cmd="time set day">time set day</button>
-              <button type="button" class="console-quick-chip" data-cmd="weather clear">weather clear</button>
+              <button type="button" class="console-quick-chip" data-cmd="save-all">儲存世界</button>
+              <button type="button" class="console-quick-chip" data-cmd="list">列出玩家</button>
+              <button type="button" class="console-quick-chip" data-cmd="time set day">切換白天</button>
+              <button type="button" class="console-quick-chip" data-cmd="weather clear">切換晴天</button>
             </div>
             <form id="console-form" class="console-input-bar">
-              <input type="text" id="console-input" placeholder="Enter server command (e.g. say Hello, list, op Steve, save-all)..." autocomplete="off">
-              <button type="submit" class="btn btn-primary" aria-label="Send command">
+              <input type="text" id="console-input" placeholder="輸入伺服器指令，例如 say Hello、list、op Steve、save-all" autocomplete="off">
+              <button type="submit" class="btn btn-primary" aria-label="送出指令">
                 <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20v-6l8-2l-8-2V4l19 8z"/></svg>
-                <span>Send</span>
+                <span>送出</span>
               </button>
             </form>
           </div>
@@ -268,15 +268,15 @@
         <section id="tab-performance" class="tab-panel">
           <div class="settings-layout">
             <div class="panel-card">
-              <h3>Live Performance &amp; Storage</h3>
+              <h3>即時效能 &amp; 儲存空間</h3>
               <div class="metrics-grid">
                 <div class="metric-card"><span class="metric-label">CPU</span><span id="perf-cpu" class="metric-value">0%</span></div>
-                <div class="metric-card"><span class="metric-label">Memory</span><span id="perf-ram" class="metric-value">0 MB</span></div>
+                <div class="metric-card"><span class="metric-label">記憶體</span><span id="perf-ram" class="metric-value">0 MB</span></div>
                 <div class="metric-card"><span class="metric-label">TPS</span><span id="perf-tps" class="metric-value">20.0</span></div>
                 <div class="metric-card"><span class="metric-label">MSPT</span><span id="perf-mspt" class="metric-value">0.0 ms</span></div>
-                <div class="metric-card"><span class="metric-label">Uptime</span><span id="perf-uptime" class="metric-value">0s</span></div>
-                <div class="metric-card"><span class="metric-label">Server Disk</span><span id="perf-disk" class="metric-value">0 MB</span></div>
-                <div class="metric-card"><span class="metric-label">Device Free</span><span id="perf-free-disk" class="metric-value">0 GB</span></div>
+                <div class="metric-card"><span class="metric-label">已執行時間</span><span id="perf-uptime" class="metric-value">0s</span></div>
+                <div class="metric-card"><span class="metric-label">伺服器儲存空間</span><span id="perf-disk" class="metric-value">0 MB</span></div>
+                <div class="metric-card"><span class="metric-label">裝置可用空間</span><span id="perf-free-disk" class="metric-value">0 GB</span></div>
               </div>
             </div>
 
@@ -284,13 +284,13 @@
               <div class="m3-card">
                 <div class="files-toolbar" style="margin-bottom:8px;">
                   <div>
-                    <h3 style="margin:0;">CPU &amp; TPS Telemetry</h3>
-                    <div id="perf-chart-summary" class="player-sub">Collecting live samples every 2.5s...</div>
+                    <h3 style="margin:0;">CPU &amp; TPS 監測</h3>
+                    <div id="perf-chart-summary" class="player-sub">每 2.5 秒擷取一次樣本…</div>
                   </div>
                   <div class="chart-legend">
                     <span class="legend-item"><span class="legend-dot legend-cpu"></span>CPU %</span>
                     <span class="legend-item"><span class="legend-dot legend-tps"></span>TPS</span>
-                    <button type="button" id="perf-clear-chart-btn" class="btn btn-ghost btn-sm">Clear</button>
+                    <button type="button" id="perf-clear-chart-btn" class="btn btn-ghost btn-sm">清除</button>
                   </div>
                 </div>
                 <div class="chart-wrap">
@@ -301,11 +301,11 @@
               <div class="m3-card">
                 <div class="files-toolbar" style="margin-bottom:8px;">
                   <div>
-                    <h3 style="margin:0;">Memory Allocation</h3>
-                    <div id="perf-mem-summary" class="player-sub">JVM heap and container footprint</div>
+                    <h3 style="margin:0;">記憶體分配</h3>
+                    <div id="perf-mem-summary" class="player-sub">JVM 堆積與容器用量</div>
                   </div>
                   <div class="chart-legend">
-                    <span class="legend-item"><span class="legend-dot legend-ram"></span>Memory %</span>
+                    <span class="legend-item"><span class="legend-dot legend-ram"></span>記憶體用量（%）</span>
                   </div>
                 </div>
                 <div class="chart-wrap">
@@ -315,14 +315,14 @@
             </div>
 
             <div class="m3-settings-group">
-              <h4 class="m3-settings-group-title">JVM Optimization</h4>
+              <h4 class="m3-settings-group-title">JVM 最佳化</h4>
               <div class="m3-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
                   <div>
-                    <h3 style="margin:0 0 4px;">Aikar's G1GC Preset</h3>
-                    <p class="player-sub" id="perf-aikar-status" style="margin:0;">Checking JVM flags...</p>
+                    <h3 style="margin:0 0 4px;">Aikar 的 G1GC 預設組態</h3>
+                    <p class="player-sub" id="perf-aikar-status" style="margin:0;">檢查JVM旗標...</p>
                   </div>
-                  <button type="button" id="apply-aikar-btn" class="btn btn-primary btn-sm">Apply Aikar's G1GC Flags</button>
+                  <button type="button" id="apply-aikar-btn" class="btn btn-primary btn-sm">應用Aikar的G1GC旗標</button>
                 </div>
               </div>
             </div>
@@ -333,29 +333,29 @@
         <section id="tab-players" class="tab-panel">
           <div class="settings-layout">
             <div class="m3-card">
-              <h3>Player Administration &amp; Access Control</h3>
+              <h3>玩家管理 &amp; 變更權限</h3>
               <div class="player-quick-bar">
-                <input type="text" id="player-quick-target" placeholder="Minecraft username or IP address...">
+                <input type="text" id="player-quick-target" placeholder="Minecraft使用者名稱或IP地址...">
                 <button type="button" class="btn btn-secondary btn-sm" data-player-quick="op">OP</button>
                 <button type="button" class="btn btn-secondary btn-sm" data-player-quick="deop">De-OP</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-player-quick="whitelist">Whitelist</button>
-                <button type="button" class="btn btn-danger btn-sm" data-player-quick="kick">Kick</button>
-                <button type="button" class="btn btn-danger btn-sm" data-player-quick="ban">Ban</button>
-                <button type="button" class="btn btn-secondary btn-sm" data-player-quick="pardon">Pardon</button>
-                <button type="button" class="btn btn-danger btn-sm" data-player-quick="banip">Ban IP</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-player-quick="whitelist">白名單</button>
+                <button type="button" class="btn btn-danger btn-sm" data-player-quick="kick">踢出</button>
+                <button type="button" class="btn btn-danger btn-sm" data-player-quick="ban">封鎖</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-player-quick="pardon">釋放</button>
+                <button type="button" class="btn btn-danger btn-sm" data-player-quick="banip">封鎖IP</button>
               </div>
             </div>
 
             <div class="m3-card">
               <div class="files-toolbar" style="margin-bottom:12px;">
                 <div id="player-filter-chips" class="filter-chip-row">
-                  <button type="button" class="m3-filter-chip active" data-player-filter="online">Online (<span id="players-count-online">0</span>)</button>
-                  <button type="button" class="m3-filter-chip" data-player-filter="ops">Operators (<span id="players-count-ops">0</span>)</button>
-                  <button type="button" class="m3-filter-chip" data-player-filter="whitelist">Whitelisted (<span id="players-count-whitelist">0</span>)</button>
-                  <button type="button" class="m3-filter-chip" data-player-filter="banned">Banned (<span id="players-count-banned">0</span>)</button>
-                  <button type="button" class="m3-filter-chip" data-player-filter="bannedIps">Banned IPs (<span id="players-count-bannedips">0</span>)</button>
+                  <button type="button" class="m3-filter-chip active" data-player-filter="online">在線（<span id="players-count-online">0</span>)</button>
+                  <button type="button" class="m3-filter-chip" data-player-filter="ops">操作員（<span id="players-count-ops">0</span>)</button>
+                  <button type="button" class="m3-filter-chip" data-player-filter="whitelist">白名單（<span id="players-count-whitelist">0</span>)</button>
+                  <button type="button" class="m3-filter-chip" data-player-filter="banned">被禁用（<span id="players-count-banned">0</span>)</button>
+                  <button type="button" class="m3-filter-chip" data-player-filter="bannedIps">被禁用的IP（<span id="players-count-bannedips">0</span>)</button>
                 </div>
-                <input type="search" id="players-roster-search" placeholder="Search roster..." style="max-width:240px;">
+                <input type="search" id="players-roster-search" placeholder="搜尋隊列..." style="max-width:240px;">
               </div>
               <div id="players-roster-table" class="m3-table"></div>
             </div>
@@ -365,9 +365,9 @@
         <!-- Tab 4: Content (Plugins / Mods | Files) -->
         <section id="tab-content" class="tab-panel">
           <div class="subtab-toolbar">
-            <div class="m3-segmented-row" role="tablist" aria-label="Content sections">
-              <button type="button" class="m3-segmented-btn active" data-parent-tab="content" data-subtab="plugins">Plugins / Mods</button>
-              <button type="button" class="m3-segmented-btn" data-parent-tab="content" data-subtab="files">Files</button>
+            <div class="m3-segmented-row" role="tablist" aria-label="內容分區">
+              <button type="button" class="m3-segmented-btn active" data-parent-tab="content" data-subtab="plugins">模組 / 模塊</button>
+              <button type="button" class="m3-segmented-btn" data-parent-tab="content" data-subtab="files">檔案</button>
             </div>
           </div>
 
@@ -376,26 +376,26 @@
               <div class="settings-layout">
                 <div class="m3-card">
                   <div class="files-toolbar" style="margin-bottom:10px;">
-                    <h3 style="margin:0;">Installed Plugins / Mods</h3>
+                    <h3 style="margin:0;">已安裝模組 / 模塊</h3>
                   </div>
-                  <input type="search" id="plugins-filter-input" placeholder="Filter installed plugins or mods..." style="margin-bottom:10px;">
+                  <input type="search" id="plugins-filter-input" placeholder="篩選已安裝的模組或模塊..." style="margin-bottom:10px;">
                   <div id="plugins-installed-list" class="m3-table" style="max-height:46vh;overflow-y:auto;"></div>
                 </div>
 
                 <div class="m3-settings-group">
-                  <h4 class="m3-settings-group-title">Manual &amp; Modpack Imports</h4>
+                  <h4 class="m3-settings-group-title">手動 &amp; 模組包匯入</h4>
                   <div class="m3-card">
-                    <h3>Upload Custom .jar</h3>
-                    <p class="player-sub">Upload a custom plugin or mod .jar file directly into this server's plugins/ or mods/ directory.</p>
+                    <h3>上傳自定義.jar</h3>
+                    <p class="player-sub">直接將一個自訂的 .jar 檔案上傳至伺服器的 plugins/ 或 mods/ 目錄。</p>
                     <form id="plugin-upload-form" class="inline-form" style="margin-bottom:14px;">
                       <input type="file" id="plugin-upload-file" accept=".jar" required>
-                      <button type="submit" id="plugin-upload-btn" class="btn btn-primary btn-sm">Upload .jar</button>
+                      <button type="submit" id="plugin-upload-btn" class="btn btn-primary btn-sm">上傳 .jar</button>
                     </form>
-                    <h3>Import Modrinth Modpack (.mrpack)</h3>
-                    <p class="player-sub">Upload a Modrinth .mrpack archive to extract overrides and download all server-compatible mods. Stop the server first.</p>
+                    <h3>匯入Modrinth模組包 (.mrpack)</h3>
+                    <p class="player-sub">上傳 Modrinth 的 .mrpack 壓縮檔，以提取覆蓋程式和下載伺服器兼容的模組。請先停止伺服器。</p>
                     <form id="modpack-import-form" class="inline-form" style="margin-bottom:0;">
                       <input type="file" id="modpack-import-file" accept=".mrpack" required>
-                      <button type="submit" id="modpack-import-btn" class="btn btn-primary btn-sm">Import .mrpack</button>
+                      <button type="submit" id="modpack-import-btn" class="btn btn-primary btn-sm">匯入 .mrpack</button>
                     </form>
                     <div id="modpack-import-status" class="player-sub" style="margin-top:8px;"></div>
                   </div>
@@ -403,18 +403,18 @@
               </div>
 
               <div class="m3-card">
-                <h3>Modrinth Marketplace</h3>
+                <h3>Modrinth 商店</h3>
                 <form id="modrinth-search-form" class="inline-form">
-                  <input type="text" id="modrinth-query" placeholder="Search Modrinth (Geyser, LuckPerms, Lithium, WorldEdit)..." required>
-                  <button type="submit" class="btn btn-primary btn-sm">Search</button>
+                  <input type="text" id="modrinth-query" placeholder="搜尋 Modrinth (Geyser, LuckPerms, Lithium, WorldEdit)..." required>
+                  <button type="submit" class="btn btn-primary btn-sm">搜尋</button>
                 </form>
                 <div id="modrinth-results-list" style="display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow-y:auto;">
                   <div class="empty-state" style="padding:28px 16px;">
                     <div class="m3-empty-icon">
                       <svg class="ms-icon ms-icon--lg" viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 16q-2.725 0-4.612-1.888T3 9.5t1.888-4.612T9.5 3t4.613 1.888T16 9.5q0 1.1-.35 2.075T14.7 13.3l5.6 5.6q.275.275.275.7t-.275.7t-.7.275t-.7-.275l-5.6-5.6q-.75.6-1.725.95T9.5 16m0-2q1.875 0 3.188-1.312T14 9.5t-1.312-3.187T9.5 5T6.313 6.313T5 9.5t1.313 3.188T9.5 14"/></svg>
                     </div>
-                    <h3>Search Modrinth</h3>
-                    <p>Enter a plugin or mod name above to browse compatible versions for this server.</p>
+                    <h3>搜尋 Modrinth</h3>
+                    <p>輸入上方的模組或模塊名稱，以瀏覽此伺服器相容版本。</p>
                   </div>
                 </div>
               </div>
@@ -424,29 +424,29 @@
           <div id="subtab-files" class="subtab-panel">
             <div class="files-toolbar">
               <div class="files-breadcrumb">
-                <button id="files-up-btn" class="btn btn-secondary btn-sm" type="button">Up</button>
+                <button id="files-up-btn" class="btn btn-secondary btn-sm" type="button">上一層</button>
                 <span id="files-current-path" class="mono">/</span>
               </div>
               <div class="player-actions">
-                <button id="files-new-file-btn" class="btn btn-secondary btn-sm" type="button">+ New File</button>
-                <button id="files-new-dir-btn" class="btn btn-secondary btn-sm" type="button">+ New Folder</button>
-                <button id="files-upload-btn" class="btn btn-primary btn-sm" type="button">Upload File</button>
+                <button id="files-new-file-btn" class="btn btn-secondary btn-sm" type="button">+ 新檔案</button>
+                <button id="files-new-dir-btn" class="btn btn-secondary btn-sm" type="button">+ 新資料夾</button>
+                <button id="files-upload-btn" class="btn btn-primary btn-sm" type="button">上傳檔案</button>
                 <input type="file" id="files-upload-input" class="hidden" multiple>
-                <button id="files-refresh-btn" class="btn btn-secondary btn-sm" type="button">Refresh</button>
+                <button id="files-refresh-btn" class="btn btn-secondary btn-sm" type="button">重新整理</button>
               </div>
             </div>
             <div id="files-drop-banner" class="files-drop-banner">
               <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M11 16V7.85l-2.6 2.6L7 9l5-5l5 5l-1.4 1.45l-2.6-2.6V16zm-5 4q-.825 0-1.412-.587T4 18v-3h2v3h12v-3h2v3q0 .825-.587 1.413T18 20z"/></svg>
-              <span>Drag and drop files into the directory list below to upload directly to the current folder.</span>
+              <span>拖放文件至下方目錄列表中直接上傳。</span>
             </div>
             <div class="files-layout">
-              <div id="files-list" class="files-list" title="Drag and drop files here to upload"></div>
+              <div id="files-list" class="files-list" title="拖放文件到此處以進行上傳"></div>
               <div id="file-editor-pane" class="file-editor-pane hidden">
                 <div class="editor-header">
                   <span id="editor-filename" class="mono"></span>
                   <div class="editor-actions">
-                    <button id="editor-save-btn" class="btn btn-primary btn-sm" type="button">Save</button>
-                    <button id="editor-close-btn" class="btn btn-ghost btn-sm" type="button">Close</button>
+                    <button id="editor-save-btn" class="btn btn-primary btn-sm" type="button">儲存</button>
+                    <button id="editor-close-btn" class="btn btn-ghost btn-sm" type="button">關閉</button>
                   </div>
                 </div>
                 <textarea id="editor-textarea" spellcheck="false"></textarea>
@@ -458,9 +458,9 @@
         <!-- Tab 5: World & Map (World | Live Map) -->
         <section id="tab-worldmap" class="tab-panel">
           <div class="subtab-toolbar">
-            <div class="m3-segmented-row" role="tablist" aria-label="World and map sections">
-              <button type="button" class="m3-segmented-btn active" data-parent-tab="worldmap" data-subtab="world">World</button>
-              <button type="button" class="m3-segmented-btn" data-parent-tab="worldmap" data-subtab="livemap">Live Map</button>
+            <div class="m3-segmented-row" role="tablist" aria-label="世界與地圖分區">
+              <button type="button" class="m3-segmented-btn active" data-parent-tab="worldmap" data-subtab="world">世界</button>
+              <button type="button" class="m3-segmented-btn" data-parent-tab="worldmap" data-subtab="livemap">即時地圖</button>
             </div>
           </div>
 
@@ -468,103 +468,103 @@
             <div class="settings-layout">
               <div class="m3-card">
                 <div class="files-toolbar" style="margin-bottom:6px;">
-                  <h3 style="margin:0;">World Summary (<span id="world-level-name">world</span>)</h3>
-                  <span class="player-sub mono" id="world-totals">Loading world info...</span>
+                  <h3 style="margin:0;">世界摘要（<span id="world-level-name">world</span>)</h3>
+                  <span class="player-sub mono" id="world-totals">載入世界資訊...</span>
                 </div>
                 <div id="world-dimensions-list" class="dimensions-grid" style="margin-top:10px;"></div>
               </div>
 
               <div class="m3-settings-group">
-                <h4 class="m3-settings-group-title">World Seed &amp; Gamerules</h4>
+                <h4 class="m3-settings-group-title">世界種子 &amp; 玩家規則</h4>
                 <div class="m3-card">
                   <div class="form-group">
-                    <label for="world-seed-input">Level Seed</label>
+                    <label for="world-seed-input">等級種子</label>
                     <div class="inline-form" style="margin-bottom:0;">
-                      <input type="text" id="world-seed-input" class="mono" placeholder="(Random seed on first generation)">
-                      <button type="button" id="world-seed-copy-btn" class="btn btn-secondary btn-sm">Copy Seed</button>
+                      <input type="text" id="world-seed-input" class="mono" placeholder="(隨機種子在第一世代)">
+                      <button type="button" id="world-seed-copy-btn" class="btn btn-secondary btn-sm">複製種子</button>
                     </div>
                   </div>
                   <div class="form-grid">
                     <div class="form-group">
-                      <label for="world-difficulty">Difficulty</label>
+                      <label for="world-difficulty">難度</label>
                       <select id="world-difficulty">
-                        <option value="peaceful">Peaceful</option>
-                        <option value="easy">Easy</option>
-                        <option value="normal">Normal</option>
-                        <option value="hard">Hard</option>
+                        <option value="peaceful">和平</option>
+                        <option value="easy">簡單</option>
+                        <option value="normal">普通</option>
+                        <option value="hard">困難</option>
                       </select>
                     </div>
                     <div class="form-group">
-                      <label for="world-gamemode">Default Gamemode</label>
+                      <label for="world-gamemode">預設遊戲模式</label>
                       <select id="world-gamemode">
-                        <option value="survival">Survival</option>
-                        <option value="creative">Creative</option>
-                        <option value="adventure">Adventure</option>
-                        <option value="spectator">Spectator</option>
+                        <option value="survival">生存</option>
+                        <option value="creative">創造</option>
+                        <option value="adventure">冒險</option>
+                        <option value="spectator">旁觀者</option>
                       </select>
                     </div>
                   </div>
                   <div class="toggle-row" style="justify-content:space-between;align-items:center;">
                     <div style="display:flex;gap:18px;flex-wrap:wrap;">
-                      <label class="checkbox-label"><input type="checkbox" id="world-allow-nether"><span>Allow Nether</span></label>
-                      <label class="checkbox-label"><input type="checkbox" id="world-spawn-monsters"><span>Spawn Monsters</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="world-allow-nether"><span>允許地獄</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="world-spawn-monsters"><span>生成怪物</span></label>
                     </div>
-                    <button type="button" id="world-rules-save-btn" class="btn btn-primary btn-sm">Save World Rules</button>
+                    <button type="button" id="world-rules-save-btn" class="btn btn-primary btn-sm">儲存世界規則</button>
                   </div>
                 </div>
               </div>
 
               <div class="players-grid">
                 <div class="m3-card">
-                  <h3>World Import &amp; Export</h3>
-                  <p class="player-sub">Export your Overworld, Nether, and End as a .zip archive, or import a Java Edition world (.zip / .mcworld). Stop the server first.</p>
+                  <h3>世界匯入 &amp; 輸出</h3>
+                  <p class="player-sub">將你的過度世界、地獄和終界導出為 .zip 壓縮檔，或從 Java 版本的 .zip 或 .mcworld 檔案中匯入。請先停止伺服器。</p>
                   <div class="toggle-row" style="margin-bottom:12px;">
-                    <button type="button" id="world-export-btn" class="btn btn-secondary btn-sm">Export World (.zip)</button>
+                    <button type="button" id="world-export-btn" class="btn btn-secondary btn-sm">輸出世界 (.zip)</button>
                   </div>
                   <form id="world-import-form" class="inline-form">
                     <input type="file" id="world-import-file" accept=".zip,.mcworld" required>
-                    <label class="checkbox-label"><input type="checkbox" id="world-import-backup" checked><span>Backup before import</span></label>
-                    <button type="submit" id="world-import-btn" class="btn btn-primary btn-sm">Import World</button>
+                    <label class="checkbox-label"><input type="checkbox" id="world-import-backup" checked><span>備份前匯入</span></label>
+                    <button type="submit" id="world-import-btn" class="btn btn-primary btn-sm">匯入世界</button>
                   </form>
                 </div>
 
                 <div class="m3-card">
-                  <h3>Chunk Pruner &amp; Optimizer</h3>
-                  <p class="player-sub">Delete uninhabited or lightly explored chunks to reclaim storage. Stop the server before pruning.</p>
+                  <h3>塊體壓縮 &amp; 優化器</h3>
+                  <p class="player-sub">刪除未被探索或輕微探索的塊體以回收儲存空間。請在壓縮前停止伺服器。</p>
                   <div class="form-grid" style="margin-bottom:12px;">
                     <div class="form-group">
-                      <label for="prune-threshold">Inhabited Time Threshold</label>
+                      <label for="prune-threshold">已居住時間閾值</label>
                       <select id="prune-threshold">
-                        <option value="UNTOUCHED">0s (Untouched / Pass-through only)</option>
-                        <option value="THIRTY_SECONDS">30s (Quick Sprint)</option>
-                        <option value="TWO_MINUTES">2m (Brief Visit)</option>
-                        <option value="FIVE_MINUTES">5m (Light Exploration)</option>
+                        <option value="UNTOUCHED">0s (未觸碰 / 空閒僅用)</option>
+                        <option value="THIRTY_SECONDS">30s (快速衝刺)</option>
+                        <option value="TWO_MINUTES">2m (短暫探訪)</option>
+                        <option value="FIVE_MINUTES">5m (輕度探索)</option>
                       </select>
                     </div>
                   </div>
                   <div class="toggle-row" style="margin-bottom:12px;">
-                    <label class="checkbox-label"><input type="checkbox" id="prune-nether" checked><span>Prune Nether (DIM-1)</span></label>
-                    <label class="checkbox-label"><input type="checkbox" id="prune-end" checked><span>Prune The End (DIM1)</span></label>
-                    <label class="checkbox-label"><input type="checkbox" id="prune-backup" checked><span>Create world backup first</span></label>
+                    <label class="checkbox-label"><input type="checkbox" id="prune-nether" checked><span>壓縮地獄（DIM-1）</span></label>
+                    <label class="checkbox-label"><input type="checkbox" id="prune-end" checked><span>壓縮終界（DIM1）</span></label>
+                    <label class="checkbox-label"><input type="checkbox" id="prune-backup" checked><span>先建立世界備份</span></label>
                   </div>
-                  <button type="button" id="optimize-world-btn" class="btn btn-primary btn-sm">Run Chunk Pruner</button>
+                  <button type="button" id="optimize-world-btn" class="btn btn-primary btn-sm">運行塊體壓縮</button>
                   <p class="player-sub" id="prune-last-result" style="margin-top:8px;"></p>
                 </div>
 
                 <div class="m3-card">
-                  <h3>Chunk Pre-Generator</h3>
-                  <p class="player-sub">Pre-generate chunks around spawn (0, 0) while the server is running to eliminate exploration lag.</p>
+                  <h3>塊體預生成器</h3>
+                  <p class="player-sub">在伺服器運行期間，將生成器設置於 spawn 點 (0, 0) 周圍的塊體，以消除探索延遲。</p>
                   <div class="form-grid" style="margin-bottom:10px;">
                     <div class="form-group">
-                      <label for="pregen-dim">Dimension</label>
+                      <label for="pregen-dim">維度</label>
                       <select id="pregen-dim">
-                        <option value="OVERWORLD">Overworld</option>
-                        <option value="NETHER">The Nether</option>
-                        <option value="THE_END">The End</option>
+                        <option value="OVERWORLD">主世界</option>
+                        <option value="NETHER">地獄</option>
+                        <option value="THE_END">終界</option>
                       </select>
                     </div>
                     <div class="form-group">
-                      <label for="pregen-radius">Radius (blocks)</label>
+                      <label for="pregen-radius">半徑（方塊）</label>
                       <select id="pregen-radius">
                         <option value="250">250m</option>
                         <option value="500" selected>500m</option>
@@ -573,20 +573,20 @@
                       </select>
                     </div>
                   </div>
-                  <div id="pregen-status-text" class="player-sub" style="margin-bottom:8px;">Idle</div>
+                  <div id="pregen-status-text" class="player-sub" style="margin-bottom:8px;">閒置</div>
                   <div class="player-actions">
-                    <button type="button" id="pregen-start-btn" class="btn btn-primary btn-sm">Start Pre-Generation</button>
-                    <button type="button" id="pregen-stop-btn" class="btn btn-danger btn-sm hidden">Stop Pre-Generation</button>
+                    <button type="button" id="pregen-start-btn" class="btn btn-primary btn-sm">開始預生成</button>
+                    <button type="button" id="pregen-stop-btn" class="btn btn-danger btn-sm hidden">停止預生成</button>
                   </div>
                 </div>
               </div>
 
               <div class="m3-card">
                 <div class="files-toolbar">
-                  <h3 style="margin:0;">Region File Inspector (.mca)</h3>
-                  <button type="button" id="regions-refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+                  <h3 style="margin:0;">區域檔案檢視器 (.mca)</h3>
+                  <button type="button" id="regions-refresh-btn" class="btn btn-secondary btn-sm">重新整理</button>
                 </div>
-                <p class="player-sub">Top .mca region files sorted by size. Stop the server to delete a region.</p>
+                <p class="player-sub">按大小排序的 .mca 區域檔列表。請停止伺服器以刪除一個區塊。</p>
                 <div id="regions-list" class="m3-table" style="max-height:320px;overflow-y:auto;"></div>
               </div>
             </div>
@@ -596,18 +596,18 @@
             <div class="m3-card">
               <div class="files-toolbar">
                 <div>
-                  <h3 style="margin:0;">Squaremap Live Web Map</h3>
-                  <div id="livemap-status-text" class="player-sub">Checking Squaremap status...</div>
+                  <h3 style="margin:0;">方格地圖實時網頁地圖</h3>
+                  <div id="livemap-status-text" class="player-sub">檢查方格地圖狀態...</div>
                 </div>
                 <div class="livemap-port-group">
                   <div id="livemap-port-row" class="livemap-port-group hidden">
-                    <label for="livemap-port-input" class="player-sub" style="margin:0;">Port:</label>
+                    <label for="livemap-port-input" class="player-sub" style="margin:0;">端口：</label>
                     <input type="number" id="livemap-port-input" min="1024" max="65535" value="8081" class="mono">
-                    <button type="button" id="livemap-port-save-btn" class="btn btn-secondary btn-sm">Save Port</button>
+                    <button type="button" id="livemap-port-save-btn" class="btn btn-secondary btn-sm">儲存端口</button>
                   </div>
-                  <button type="button" id="livemap-install-btn" class="btn btn-primary btn-sm hidden">Install Squaremap</button>
-                  <button type="button" id="livemap-open-btn" class="btn btn-primary btn-sm hidden">Open in New Tab</button>
-                  <button type="button" id="livemap-uninstall-btn" class="btn btn-danger btn-sm hidden">Uninstall</button>
+                  <button type="button" id="livemap-install-btn" class="btn btn-primary btn-sm hidden">安裝方格地圖</button>
+                  <button type="button" id="livemap-open-btn" class="btn btn-primary btn-sm hidden">在新視窗中打開</button>
+                  <button type="button" id="livemap-uninstall-btn" class="btn btn-danger btn-sm hidden">解除安裝</button>
                 </div>
               </div>
               <div id="livemap-conflict-banner" class="conflict-banner hidden"></div>
@@ -615,10 +615,10 @@
                 <div class="m3-empty-icon">
                   <svg class="ms-icon ms-icon--lg" viewBox="0 0 24 24" fill="currentColor"><path d="m15 21l-6-2.1l-4.65 1.8q-.5.2-.925-.112T3 19.75V5.7q0-.325.188-.575T3.7 4.75L9 3l6 2.1l4.65-1.8q.5-.2.925.113T21 4.25v14.05q0 .325-.187.575t-.513.375zm-1-2.45V6.85l-4-1.4v11.7z"/></svg>
                 </div>
-                <h3>Live Map Unavailable</h3>
-                <p id="livemap-empty-desc">Install Squaremap and start the server to explore your world live in the browser.</p>
+                <h3>實時地圖不可用</h3>
+                <p id="livemap-empty-desc">安裝方格地圖並啟動伺服器，以在瀏覽器中實時探索你的世界。</p>
               </div>
-              <iframe id="livemap-frame" class="livemap-frame hidden" title="Squaremap Live Map"></iframe>
+              <iframe id="livemap-frame" class="livemap-frame hidden" title="方塊地圖 Live 地圖"></iframe>
             </div>
           </div>
         </section>
@@ -626,24 +626,24 @@
         <!-- Tab 6: Management (Network & JVM | Backups | Automation) -->
         <section id="tab-management" class="tab-panel">
           <div class="subtab-toolbar">
-            <div class="m3-segmented-row" role="tablist" aria-label="Management sections">
-              <button type="button" class="m3-segmented-btn active" data-parent-tab="management" data-subtab="settings">Network &amp; JVM</button>
-              <button type="button" class="m3-segmented-btn" data-parent-tab="management" data-subtab="backups">Backups</button>
-              <button type="button" class="m3-segmented-btn" data-parent-tab="management" data-subtab="automation">Automation</button>
+            <div class="m3-segmented-row" role="tablist" aria-label="管理區段">
+              <button type="button" class="m3-segmented-btn active" data-parent-tab="management" data-subtab="settings">網路 &amp; JVM</button>
+              <button type="button" class="m3-segmented-btn" data-parent-tab="management" data-subtab="backups">備份</button>
+              <button type="button" class="m3-segmented-btn" data-parent-tab="management" data-subtab="automation">自動化</button>
             </div>
           </div>
 
           <div id="subtab-settings" class="subtab-panel active">
             <form id="settings-form" class="settings-layout">
               <div class="panel-card">
-                <h3>Server Runtime &amp; Configuration</h3>
+                <h3>伺服器運行時 &amp; 配置</h3>
                 <div class="form-grid">
                   <div class="form-group">
-                    <label for="set-name">Server Name</label>
+                    <label for="set-name">伺服器名稱</label>
                     <input type="text" id="set-name" required>
                   </div>
                   <div class="form-group">
-                    <label for="set-java">Java Version</label>
+                    <label for="set-java">Java 版本</label>
                     <select id="set-java">
                       <option value="8">Java 8</option>
                       <option value="17">Java 17</option>
@@ -652,34 +652,34 @@
                     </select>
                   </div>
                   <div class="form-group">
-                    <label for="set-port">Server Port</label>
+                    <label for="set-port">伺服器連接埠</label>
                     <input type="number" id="set-port" min="1" max="65535" required>
                   </div>
                   <div class="form-group span-2">
                     <div class="ram-slider-header">
-                      <label for="set-ram">Allocated RAM</label>
+                      <label for="set-ram">分配記憶體</label>
                       <span id="set-ram-display" class="ram-slider-value">2.0 GB (2048 MB)</span>
                     </div>
                     <input type="range" id="set-ram" class="ram-range" min="512" max="4096" step="256" value="2048">
                     <div class="ram-slider-meta">
                       <span id="set-ram-min">512 MB</span>
-                      <span id="set-ram-device-hint">Device RAM: detecting...</span>
-                      <span id="set-ram-max">4.0 GB max</span>
+                      <span id="set-ram-device-hint">設備 RAM: 檢測中...</span>
+                      <span id="set-ram-max">最多 4.0 GB</span>
                     </div>
                   </div>
                 </div>
                 <div class="form-group">
-                  <label for="set-jvm-args">JVM Arguments</label>
+                  <label for="set-jvm-args">JVM 引數</label>
                   <input type="text" id="set-jvm-args" class="mono">
                 </div>
                 <div class="toggle-row">
                   <label class="checkbox-label">
                     <input type="checkbox" id="set-autostart">
-                    <span>Auto-start when app launches</span>
+                    <span>啟動時自動開始</span>
                   </label>
                   <label class="checkbox-label">
                     <input type="checkbox" id="set-eula">
-                    <span>Minecraft EULA accepted</span>
+                    <span>Minecraft EULA 已接受</span>
                   </label>
                 </div>
               </div>
@@ -692,85 +692,85 @@
                     <input type="text" id="prop-motd">
                   </div>
                   <div class="form-group">
-                    <label for="prop-max-players">Max Players</label>
+                    <label for="prop-max-players">最大玩家數</label>
                     <input type="number" id="prop-max-players" min="1" max="1000">
                   </div>
                   <div class="form-group">
-                    <label for="prop-gamemode">Gamemode</label>
+                    <label for="prop-gamemode">遊戲模式</label>
                     <select id="prop-gamemode">
-                      <option value="survival">Survival</option>
-                      <option value="creative">Creative</option>
-                      <option value="adventure">Adventure</option>
-                      <option value="spectator">Spectator</option>
+                      <option value="survival">生存</option>
+                      <option value="creative">創造</option>
+                      <option value="adventure">冒險</option>
+                      <option value="spectator">旁觀者</option>
                     </select>
                   </div>
                   <div class="form-group">
-                    <label for="prop-difficulty">Difficulty</label>
+                    <label for="prop-difficulty">難度</label>
                     <select id="prop-difficulty">
-                      <option value="peaceful">Peaceful</option>
-                      <option value="easy">Easy</option>
-                      <option value="normal">Normal</option>
-                      <option value="hard">Hard</option>
+                      <option value="peaceful">和平</option>
+                      <option value="easy">簡單</option>
+                      <option value="normal">普通</option>
+                      <option value="hard">困難</option>
                     </select>
                   </div>
                   <div class="form-group">
-                    <label for="prop-view-distance">View Distance</label>
+                    <label for="prop-view-distance">視距設定</label>
                     <input type="number" id="prop-view-distance" min="2" max="32">
                   </div>
                   <div class="form-group">
-                    <label for="prop-sim-distance">Simulation Distance</label>
+                    <label for="prop-sim-distance">模擬距離</label>
                     <input type="number" id="prop-sim-distance" min="2" max="32">
                   </div>
                   <div class="form-group">
-                    <label for="prop-level-name">World Name</label>
+                    <label for="prop-level-name">世界名稱</label>
                     <input type="text" id="prop-level-name">
                   </div>
                   <div class="form-group">
-                    <label for="prop-level-seed">World Seed</label>
+                    <label for="prop-level-seed">世界種子</label>
                     <input type="text" id="prop-level-seed">
                   </div>
                 </div>
 
                 <div class="checkbox-grid">
-                  <label class="checkbox-label"><input type="checkbox" id="prop-pvp"><span>PvP Enabled</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-hardcore"><span>Hardcore Mode</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-online-mode"><span>Online Mode (Auth)</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-whitelist"><span>Whitelist Enabled</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-enforce-whitelist"><span>Enforce Whitelist</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-cmd-block"><span>Command Blocks</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-spawn-monsters"><span>Spawn Monsters</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-spawn-animals"><span>Spawn Animals</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-spawn-npcs"><span>Spawn Villagers/NPCs</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-allow-flight"><span>Allow Flight</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-allow-nether"><span>Allow Nether</span></label>
-                  <label class="checkbox-label"><input type="checkbox" id="prop-force-gamemode"><span>Force Gamemode</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-pvp"><span>PvP 開啟</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-hardcore"><span>硬體模式</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-online-mode"><span>線上模式 (認證)</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-whitelist"><span>白名單開啟</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-enforce-whitelist"><span>強制白名單</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-cmd-block"><span>命令方塊</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-spawn-monsters"><span>生成怪物</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-spawn-animals"><span>生成動物</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-spawn-npcs"><span>生成村民/NPC</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-allow-flight"><span>允許飛行</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-allow-nether"><span>允許地獄</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="prop-force-gamemode"><span>強制遊戲模式</span></label>
                 </div>
               </div>
 
               <div class="settings-footer">
-                <button type="button" id="delete-server-btn" class="btn btn-danger">Delete Server</button>
-                <button type="submit" class="btn btn-primary">Save Settings</button>
+                <button type="button" id="delete-server-btn" class="btn btn-danger">刪除伺服器</button>
+                <button type="submit" class="btn btn-primary">儲存設定</button>
               </div>
             </form>
 
             <div class="panel-card" style="margin-top: 14px;">
               <div class="files-toolbar">
-                <h3 style="margin:0;">Software Version &amp; Build Updates</h3>
+                <h3 style="margin:0;">軟體版本 &amp; 更新補丁</h3>
                 <span id="upgrade-current-label" class="player-sub"></span>
               </div>
-              <p id="upgrade-build-status" class="player-sub">Checking latest server build...</p>
+              <p id="upgrade-build-status" class="player-sub">檢查最新伺服器版本...</p>
               <div class="inline-form" style="margin-top:8px;">
                 <select id="upgrade-version-select" style="flex:1;min-width:160px;"></select>
                 <label class="checkbox-label" style="white-space:nowrap;">
                   <input type="checkbox" id="upgrade-create-backup" checked>
-                  <span>Pre-upgrade backup</span>
+                  <span>備份上架</span>
                 </label>
-                <button type="button" id="upgrade-latest-build-btn" class="btn btn-secondary btn-sm">Update Latest Build</button>
-                <button type="button" id="upgrade-server-btn" class="btn btn-primary btn-sm">Upgrade Version</button>
+                <button type="button" id="upgrade-latest-build-btn" class="btn btn-secondary btn-sm">更新至最新版本</button>
+                <button type="button" id="upgrade-server-btn" class="btn btn-primary btn-sm">升級版本</button>
               </div>
               <div id="upgrade-progress-box" class="progress-box hidden" style="margin-top:10px;">
                 <div class="progress-text-row">
-                  <span id="upgrade-progress-msg">Preparing upgrade...</span>
+                  <span id="upgrade-progress-msg">準備升級中...</span>
                   <span id="upgrade-progress-pct">0%</span>
                 </div>
                 <div class="progress-track"><div id="upgrade-progress-fill" class="progress-fill" style="width:0%;"></div></div>
@@ -781,98 +781,97 @@
               <div class="m3-card">
                 <div class="tunnel-accent-header">
                   <svg class="ms-icon ms-icon--tertiary" viewBox="0 0 24 24" fill="currentColor"><path d="M12 22q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22"/></svg>
-                  <h3>Public Multiplayer Tunnel</h3>
+                  <h3>公眾多媒體隧道</h3>
                 </div>
-                <p id="tunnel-status-text" class="player-sub">Disconnected</p>
+                <p id="tunnel-status-text" class="player-sub">已斷線</p>
                 <div class="form-grid">
                   <div class="form-group">
-                    <label for="net-tunnel-provider">Provider</label>
+                    <label for="net-tunnel-provider">提供者</label>
                     <select id="net-tunnel-provider">
-                      <option value="BORE">Instant Free Tunnel (bore.pub)</option>
+                      <option value="BORE">即時免費隧道 (bore.pub)</option>
                       <option value="PLAYIT">Playit.gg</option>
-                      <option value="CUSTOM_BORE">Custom Bore Relay</option>
-                      <option value="MINESERVE_CLOUD">MineServe Cloud (*.play.mineserve.app)</option>
+                      <option value="CUSTOM_BORE">自訂 Bore 隧道</option>
+                      <option value="MINESERVE_CLOUD">MineServe 雲端（*.play.mineserve.app）</option>
                     </select>
                   </div>
                   <div class="form-group hidden" data-tunnel-provider="MINESERVE_CLOUD">
-                    <label for="net-cloud-subdomain">Cloud Subdomain</label>
+                    <label for="net-cloud-subdomain">雲端子域名</label>
                     <input type="text" id="net-cloud-subdomain" placeholder="myserver">
                   </div>
                   <div class="form-group hidden" data-tunnel-provider="MINESERVE_CLOUD">
-                    <label for="net-cloud-region">Cloud Relay Region</label>
+                    <label for="net-cloud-region">雲端中繼區域</label>
                     <select id="net-cloud-region">
-                      <option value="us-east">US East</option>
-                      <option value="eu-west">EU West</option>
-                      <option value="eu-central">EU Central</option>
-                      <option value="ap-southeast">Asia Pacific</option>
+                      <option value="us-east">美國東部</option>
+                      <option value="eu-west">歐洲西部</option>
+                      <option value="eu-central">歐洲中部</option>
+                      <option value="ap-southeast">亞太地區</option>
                     </select>
                   </div>
                   <div class="form-group hidden" data-tunnel-provider="MINESERVE_CLOUD">
-                    <label for="net-cloud-domain">Cloud Domain</label>
+                    <label for="net-cloud-domain">雲端域</label>
                     <select id="net-cloud-domain">
                       <option value="play.mineserve.app">play.mineserve.app</option>
-                      <option value="playms.uk">playms.uk (Pro)</option>
+                      <option value="playms.uk">playms.uk（專業版）</option>
                     </select>
                   </div>
                 </div>
                 <div id="tunnel-cloud-unlinked-callout" class="m3-callout hidden">
-                  <div class="m3-callout-title">MineServe Cloud Account Required</div>
-                  <div class="player-sub" style="margin-bottom:8px;">Sign in or start a 7-day free trial of MineServe Plus to reserve custom *.play.mineserve.app (or Pro *.playms.uk) addresses across US, UK, EU, and Asia Pacific relays.</div>
+                  <div class="m3-callout-title">MineServe 雲端帳戶必需</div>
+                  <div class="player-sub" style="margin-bottom:8px;">登入管理您的雲端地址。</div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" id="tunnel-open-cloud-modal-btn" class="btn btn-primary btn-sm">Sign In / Setup MineServe Cloud</button>
-                    <a href="https://cloud.mineserve.app" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Sign Up / 7-Day Free Trial ↗</a>
+                    <button type="button" id="tunnel-open-cloud-modal-btn" class="btn btn-primary btn-sm">登入 / 設置 MineServe 雲端</button>
                   </div>
                 </div>
                 <div class="form-grid">
                   <div class="form-group hidden" data-tunnel-provider="CUSTOM_BORE">
-                    <label for="net-bore-host">Custom Relay Host</label>
+                    <label for="net-bore-host">自定義中繼伺服器主機</label>
                     <input type="text" id="net-bore-host" value="bore.pub">
                   </div>
                   <div class="form-group hidden" data-tunnel-provider="CUSTOM_BORE">
-                    <label for="net-bore-port">Custom Relay Port</label>
+                    <label for="net-bore-port">自定義中繼端口</label>
                     <input type="number" id="net-bore-port" value="7835">
                   </div>
                   <div class="form-group hidden" data-tunnel-provider="PLAYIT">
-                    <label for="net-playit-secret">Playit Secret (optional)</label>
-                    <input type="password" id="net-playit-secret" placeholder="Leave blank to keep existing">
+                    <label for="net-playit-secret">Playit 秘密 (可選)</label>
+                    <input type="password" id="net-playit-secret" placeholder="留空以保留現有">
                   </div>
                 </div>
-                <label class="checkbox-label" style="margin-bottom:10px;"><input type="checkbox" id="net-tunnel-autostart"><span>Auto-start tunnel with server</span></label>
+                <label class="checkbox-label" style="margin-bottom:10px;"><input type="checkbox" id="net-tunnel-autostart"><span>啟用與伺服器同起的隧道</span></label>
                 <div class="player-actions">
-                  <button type="button" id="tunnel-start-btn" class="btn btn-primary btn-sm">Start Tunnel</button>
-                  <button type="button" id="tunnel-stop-btn" class="btn btn-danger btn-sm">Stop Tunnel</button>
-                  <button type="button" id="tunnel-save-btn" class="btn btn-secondary btn-sm">Save</button>
+                  <button type="button" id="tunnel-start-btn" class="btn btn-primary btn-sm">啟動隧道</button>
+                  <button type="button" id="tunnel-stop-btn" class="btn btn-danger btn-sm">停止隧道</button>
+                  <button type="button" id="tunnel-save-btn" class="btn btn-secondary btn-sm">儲存</button>
                 </div>
               </div>
 
               <div class="m3-card">
-                <h3>Router Port Forwarding (UPnP / NAT-PMP)</h3>
-                <p id="pf-status-text" class="player-sub">Idle</p>
+                <h3>路由器端口映射（UPnP / NAT-PMP）</h3>
+                <p id="pf-status-text" class="player-sub">閒置</p>
                 <div class="form-grid">
                   <div class="form-group">
-                    <label for="net-pf-protocol">Protocol</label>
+                    <label for="net-pf-protocol">協議</label>
                     <select id="net-pf-protocol">
                       <option value="BOTH">TCP + UDP</option>
-                      <option value="TCP">TCP Only</option>
-                      <option value="UDP">UDP Only</option>
+                      <option value="TCP">TCP 唯一</option>
+                      <option value="UDP">UDP 唯一</option>
                     </select>
                   </div>
                   <div class="form-group">
-                    <label for="net-pf-lease">Lease Duration (sec, 0=perm)</label>
+                    <label for="net-pf-lease">租賃時間 (秒，0=永久)</label>
                     <input type="number" id="net-pf-lease" min="0" value="0">
                   </div>
                 </div>
-                <label class="checkbox-label" style="margin-bottom:10px;"><input type="checkbox" id="net-pf-auto"><span>Auto-forward port on start</span></label>
+                <label class="checkbox-label" style="margin-bottom:10px;"><input type="checkbox" id="net-pf-auto"><span>啟用開機時自動映射端口</span></label>
                 <div class="player-actions">
-                  <button type="button" id="pf-start-btn" class="btn btn-primary btn-sm">Map Port</button>
-                  <button type="button" id="pf-stop-btn" class="btn btn-danger btn-sm">Release Port</button>
-                  <button type="button" id="pf-save-btn" class="btn btn-secondary btn-sm">Save</button>
+                  <button type="button" id="pf-start-btn" class="btn btn-primary btn-sm">映射端口</button>
+                  <button type="button" id="pf-stop-btn" class="btn btn-danger btn-sm">釋放端口</button>
+                  <button type="button" id="pf-save-btn" class="btn btn-secondary btn-sm">儲存</button>
                 </div>
               </div>
 
               <div class="m3-card">
-                <h3 id="proxy-card-title">Proxy Network &amp; Loopback Binding</h3>
-                <p class="player-sub" id="proxy-card-desc">Configure Velocity/BungeeCord backend routes or bind this server to 127.0.0.1.</p>
+                <h3 id="proxy-card-title">代理網路 &amp; 地址回環綁定</h3>
+                <p class="player-sub" id="proxy-card-desc">配置 Velocity/BungeeCord 後端路由或將此伺服器綁定至 127.0.0.1。</p>
                 <div id="proxy-card-body"></div>
               </div>
             </div>
@@ -880,13 +879,13 @@
 
           <div id="subtab-backups" class="subtab-panel">
             <div class="m3-settings-group">
-              <h4 class="m3-settings-group-title">Local Snapshots</h4>
+              <h4 class="m3-settings-group-title">本地快照</h4>
               <div class="m3-card">
                 <div class="files-toolbar">
-                  <h3 style="margin:0;">Server Backups</h3>
+                  <h3 style="margin:0;">伺服器備份</h3>
                   <div class="player-actions">
-                    <button type="button" id="backup-world-btn" class="btn btn-primary btn-sm">+ World Backup</button>
-                    <button type="button" id="backup-full-btn" class="btn btn-secondary btn-sm">+ Full Backup</button>
+                    <button type="button" id="backup-world-btn" class="btn btn-primary btn-sm">+ 世界備份</button>
+                    <button type="button" id="backup-full-btn" class="btn btn-secondary btn-sm">+ 全部備份</button>
                   </div>
                 </div>
                 <div id="backups-list" class="m3-table" style="max-height:42vh;overflow-y:auto;"></div>
@@ -894,19 +893,18 @@
             </div>
 
             <div class="m3-settings-group" style="margin-top:14px;">
-              <h4 class="m3-settings-group-title">MineServe Cloud Snapshots</h4>
+              <h4 class="m3-settings-group-title">MineServe 雲端快照</h4>
               <div class="m3-card">
                 <div class="files-toolbar">
-                  <h3 style="margin:0;">Encrypted R2 Snapshots</h3>
-                  <button type="button" id="cloud-backups-refresh-btn" class="btn btn-secondary btn-sm">Refresh Cloud</button>
+                  <h3 style="margin:0;">加密 R2 快照</h3>
+                  <button type="button" id="cloud-backups-refresh-btn" class="btn btn-secondary btn-sm">刷新雲端</button>
                 </div>
-                <p id="cloud-backups-status" class="player-sub">Remote encrypted snapshots stored in MineServe Cloud (R2).</p>
+                <p id="cloud-backups-status" class="player-sub">遠程加密快照儲存在 MineServe Cloud (R2)。</p>
                 <div id="backups-cloud-unlinked-callout" class="m3-callout hidden">
-                  <div class="m3-callout-title">Get Started with Encrypted Cloud Backups</div>
-                  <div class="player-sub" style="margin-bottom:8px;">Sign in to MineServe Cloud or start a 7-day free trial to sync world backups off-device to encrypted Cloudflare R2 storage (10 GB on Plus, 50 GB on Pro).</div>
+                  <div class="m3-callout-title">開始使用加密雲端備份</div>
+                  <div class="player-sub" style="margin-bottom:8px;">登入同步世界備份</div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                    <button type="button" id="backups-open-cloud-modal-btn" class="btn btn-primary btn-sm">Sign In / Setup MineServe Cloud</button>
-                    <a href="https://cloud.mineserve.app" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Sign Up / 7-Day Free Trial ↗</a>
+                    <button type="button" id="backups-open-cloud-modal-btn" class="btn btn-primary btn-sm">登入 / 設置 MineServe 雲端</button>
                   </div>
                 </div>
                 <div id="cloud-backups-list" class="m3-table" style="max-height:38vh;overflow-y:auto;"></div>
@@ -917,70 +915,70 @@
           <div id="subtab-automation" class="subtab-panel">
             <div class="settings-layout">
               <div class="m3-settings-group">
-                <h4 class="m3-settings-group-title">Power &amp; Standby</h4>
+                <h4 class="m3-settings-group-title">電源 &amp; 運行中</h4>
                 <div class="m3-card">
                   <form id="automation-power-form">
                     <div class="form-grid">
-                      <label class="checkbox-label"><input type="checkbox" id="auto-idle-sleep"><span>Idle Auto-Shutdown</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="auto-idle-sleep"><span>空閒自動關機</span></label>
                       <div class="form-group">
-                        <label for="auto-idle-mins">Idle Timeout (Minutes)</label>
+                        <label for="auto-idle-mins">空閒超時（分鐘）</label>
                         <input type="number" id="auto-idle-mins" min="1" max="240" value="10">
                       </div>
-                      <label class="checkbox-label"><input type="checkbox" id="auto-wake-ping"><span>Auto-Wake on Ping</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="auto-wake-ping"><span>Ping 時間啟動</span></label>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-sm">Save Power Settings</button>
+                    <button type="submit" class="btn btn-primary btn-sm">儲存電力設定</button>
                   </form>
                 </div>
               </div>
 
               <div class="m3-settings-group">
-                <h4 class="m3-settings-group-title">Scheduled Tasks</h4>
+                <h4 class="m3-settings-group-title">排程任務</h4>
                 <div class="m3-card">
                   <form id="automation-task-form" class="inline-form">
-                    <input type="text" id="task-name" placeholder="Task name (e.g. Nightly Backup)" required>
+                    <input type="text" id="task-name" placeholder="任務名稱（例如：每日備份）" required>
                     <select id="task-type">
-                      <option value="WORLD_BACKUP">World Backup</option>
-                      <option value="FULL_BACKUP">Full Backup</option>
-                      <option value="RESTART_SERVER">Restart Server</option>
-                      <option value="BROADCAST_MESSAGE">Broadcast</option>
-                      <option value="CUSTOM_COMMAND">Command</option>
+                      <option value="WORLD_BACKUP">世界備份</option>
+                      <option value="FULL_BACKUP">完整備份</option>
+                      <option value="RESTART_SERVER">重新啟動伺服器</option>
+                      <option value="BROADCAST_MESSAGE">廣播</option>
+                      <option value="CUSTOM_COMMAND">指令</option>
                     </select>
                     <select id="task-freq">
-                      <option value="INTERVAL">Every N Minutes</option>
-                      <option value="DAILY_TIME">Daily Time</option>
+                      <option value="INTERVAL">每 N 分鐘</option>
+                      <option value="DAILY_TIME">每日時間</option>
                     </select>
-                    <input type="number" id="task-interval" min="1" value="360" placeholder="Minutes" style="max-width:110px;">
-                    <input type="text" id="task-cmd" placeholder="Command / message (optional)">
-                    <button type="submit" class="btn btn-primary btn-sm">+ Add Task</button>
+                    <input type="number" id="task-interval" min="1" value="360" placeholder="分鐘" style="max-width:110px;">
+                    <input type="text" id="task-cmd" placeholder="指令 / 詞訊（可選）">
+                    <button type="submit" class="btn btn-primary btn-sm">+ 新增任務</button>
                   </form>
                   <div id="automation-tasks-list" class="m3-table"></div>
                 </div>
               </div>
 
               <div class="m3-settings-group">
-                <h4 class="m3-settings-group-title">Discord Webhook &amp; Event Bridge</h4>
+                <h4 class="m3-settings-group-title">Discord Webhook &amp; 運行事件橋梁</h4>
                 <div class="m3-card">
-                  <p class="player-sub" style="margin-top:0;">Broadcast server startup, shutdown, crashes, player join/leave, and backup events to a Discord channel with zero plugins.</p>
+                  <p class="player-sub" style="margin-top:0;">將伺服器啟動、關機、異常退出、玩家加入/離開以及備份事件，無需外掛地廣播至 Discord 頻道。</p>
                   <form id="discord-webhook-form">
                     <div class="toggle-row" style="margin-bottom:10px;">
-                      <label class="checkbox-label"><input type="checkbox" id="discord-enabled"><span>Enable Discord Webhook Bridge</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="discord-enabled"><span>開啟 Discord Webhook 橋梁</span></label>
                     </div>
                     <div class="form-group" style="margin-bottom:10px;">
-                      <label for="discord-url">Discord Webhook URL</label>
+                      <label for="discord-url">Discord Webhook 網址</label>
                       <input type="url" id="discord-url" placeholder="https://discord.com/api/webhooks/...">
                     </div>
                     <div class="toggle-row" style="margin-bottom:12px;">
-                      <label class="checkbox-label"><input type="checkbox" id="discord-start" checked><span>Server Online</span></label>
-                      <label class="checkbox-label"><input type="checkbox" id="discord-stop" checked><span>Server Offline</span></label>
-                      <label class="checkbox-label"><input type="checkbox" id="discord-crash" checked><span>Crash / Unexpected Exit</span></label>
-                      <label class="checkbox-label"><input type="checkbox" id="discord-join" checked><span>Player Join</span></label>
-                      <label class="checkbox-label"><input type="checkbox" id="discord-leave" checked><span>Player Leave</span></label>
-                      <label class="checkbox-label"><input type="checkbox" id="discord-backup" checked><span>Backup Completed</span></label>
-                      <label class="checkbox-label"><input type="checkbox" id="discord-skins" checked><span>Player Avatar Skins</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="discord-start" checked><span>伺服器已連線</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="discord-stop" checked><span>伺服器已關閉</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="discord-crash" checked><span>異常退出 / 非預期終止</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="discord-join" checked><span>玩家加入</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="discord-leave" checked><span>玩家離開</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="discord-backup" checked><span>備份完成</span></label>
+                      <label class="checkbox-label"><input type="checkbox" id="discord-skins" checked><span>玩家頭像皮膚</span></label>
                     </div>
                     <div class="player-actions">
-                      <button type="submit" class="btn btn-primary btn-sm">Save Webhook Settings</button>
-                      <button type="button" id="discord-test-btn" class="btn btn-secondary btn-sm">Test Webhook</button>
+                      <button type="submit" class="btn btn-primary btn-sm">儲存 webhook 設置</button>
+                      <button type="button" id="discord-test-btn" class="btn btn-secondary btn-sm">測試 webhook</button>
                     </div>
                   </form>
                 </div>
@@ -995,43 +993,43 @@
   <!-- Create Server 2-Step Wizard Modal -->
   <dialog id="create-modal" class="m3-dialog-native m3-dialog--md">
     <div class="modal-header">
-      <h3>Create New Minecraft Server</h3>
-      <button id="close-create-modal" class="btn-icon" type="button" aria-label="Close">
+      <h3>建立新 Minecraft 伺服器</h3>
+      <button id="close-create-modal" class="btn-icon" type="button" aria-label="關閉">
         <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
     </div>
 
     <div class="wizard-steps-indicator">
-      <span id="create-step-ind-1" class="wizard-step-pill active">1. Software &amp; Version</span>
-      <span id="create-step-ind-2" class="wizard-step-pill">2. Configuration &amp; EULA</span>
+      <span id="create-step-ind-1" class="wizard-step-pill active">1. 軟體 &amp; 版本</span>
+      <span id="create-step-ind-2" class="wizard-step-pill">2. 配置 &amp; EULA</span>
     </div>
 
     <form id="create-server-form">
       <div id="create-step-1">
-        <label style="display:block;font-size:12px;font-weight:600;color:var(--md-sys-color-on-surface-variant);margin-bottom:8px;">Server Software</label>
+        <label style="display:block;font-size:12px;font-weight:600;color:var(--md-sys-color-on-surface-variant);margin-bottom:8px;">伺服器軟體</label>
         <div id="create-software-grid" class="software-cards-grid"></div>
         <select id="create-type" class="hidden"></select>
 
         <div class="form-group">
-          <label for="create-version">Minecraft Version</label>
+          <label for="create-version">Minecraft 版本</label>
           <div id="create-quick-versions" class="quick-version-chips"></div>
           <select id="create-version" required></select>
         </div>
 
         <div class="modal-footer">
-          <button type="button" id="cancel-create-btn" class="btn btn-ghost">Cancel</button>
-          <button type="button" id="create-next-btn" class="btn btn-primary">Next: Configure Server</button>
+          <button type="button" id="cancel-create-btn" class="btn btn-ghost">取消</button>
+          <button type="button" id="create-next-btn" class="btn btn-primary">下一步：設定伺服器</button>
         </div>
       </div>
 
       <div id="create-step-2" class="hidden">
         <div class="form-grid">
           <div class="form-group">
-            <label for="create-name">Server Name</label>
-            <input type="text" id="create-name" placeholder="My Survival World" required>
+            <label for="create-name">伺服器名稱</label>
+            <input type="text" id="create-name" placeholder="我的生存世界" required>
           </div>
           <div class="form-group">
-            <label for="create-port">Port</label>
+            <label for="create-port">連接埠</label>
             <input type="number" id="create-port" min="1" max="65535" value="25565" required>
           </div>
           <div class="form-group span-2">
@@ -1040,26 +1038,26 @@
           </div>
           <div class="form-group span-2">
             <div class="ram-slider-header">
-              <label for="create-ram">RAM Allocation</label>
+              <label for="create-ram">RAM 分配</label>
               <span id="create-ram-display" class="ram-slider-value">2.0 GB (2048 MB)</span>
             </div>
             <input type="range" id="create-ram" class="ram-range" min="512" max="4096" step="256" value="2048">
             <div class="ram-slider-meta">
               <span id="create-ram-min">512 MB</span>
-              <span id="create-ram-device-hint">Device RAM: detecting...</span>
-              <span id="create-ram-max">4.0 GB max</span>
+              <span id="create-ram-device-hint">設備 RAM: 檢測中...</span>
+              <span id="create-ram-max">最多 4.0 GB</span>
             </div>
           </div>
         </div>
 
         <label class="checkbox-label eula-box">
           <input type="checkbox" id="create-eula">
-          <span>I agree to the <a href="https://www.minecraft.net/en-us/eula" target="_blank" rel="noopener noreferrer">Minecraft EULA</a></span>
+          <span>我同意 <a href="https://www.minecraft.net/en-us/eula" target="_blank" rel="noopener noreferrer">Minecraft 使用者授權合約</a></span>
         </label>
 
         <div id="create-progress-box" class="progress-box hidden">
           <div class="progress-text-row">
-            <span id="create-progress-msg">Preparing...</span>
+            <span id="create-progress-msg">準備中…</span>
             <span id="create-progress-pct">0%</span>
           </div>
           <div class="progress-track">
@@ -1070,8 +1068,8 @@
         <div id="create-error" class="error-banner hidden"></div>
 
         <div class="modal-footer">
-          <button type="button" id="create-back-btn" class="btn btn-secondary">Back</button>
-          <button type="submit" id="submit-create-btn" class="btn btn-primary">Create &amp; Download</button>
+          <button type="button" id="create-back-btn" class="btn btn-secondary">返回</button>
+          <button type="submit" id="submit-create-btn" class="btn btn-primary">建立 &amp; 下載</button>
         </div>
       </div>
     </form>
@@ -1082,91 +1080,35 @@
     <div class="modal-header">
       <div style="display:flex;align-items:center;gap:10px;">
         <svg class="ms-icon ms-icon--tertiary" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 20q-2.275 0-3.887-1.575T1 14.575q0-1.95 1.175-3.475T5.25 9.15q.625-2.3 2.5-3.725T12 4q2.925 0 4.963 2.038T19 11q1.725.2 2.863 1.488T23 15.5q0 1.875-1.312 3.188T18.5 20z"/></svg>
-        <h3 style="margin:0;">MineServe Cloud</h3>
-        <span id="cloud-tier-badge" class="status-badge RUNNING">OPTIONAL ADD-ON</span>
+        <h3 style="margin:0;">MineServe 雲端</h3>
+        <span id="cloud-tier-badge" class="status-badge RUNNING">未登入</span>
       </div>
-      <button id="close-cloud-modal" class="btn-icon" type="button" aria-label="Close">
+      <button id="close-cloud-modal" class="btn-icon" type="button" aria-label="關閉">
         <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
     </div>
     <div style="display:flex;flex-direction:column;gap:14px;max-height:76vh;overflow-y:auto;padding-right:4px;">
       <div class="m3-card">
         <div class="files-toolbar">
-          <h3 style="margin:0;">MineServe Cloud Account</h3>
+          <h3 style="margin:0;">MineServe 雲端帳號</h3>
           <div style="display:flex;gap:8px;align-items:center;">
-            <button type="button" id="cloud-refresh-btn" class="btn btn-secondary btn-sm">Refresh Profile</button>
-            <a href="https://cloud.mineserve.app" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Open Cloud Portal ↗</a>
-            <button type="button" id="cloud-logout-btn" class="btn btn-danger btn-sm hidden">Sign Out</button>
+            <button type="button" id="cloud-refresh-btn" class="btn btn-secondary btn-sm">重新整理帳號資訊</button>
+            <button type="button" id="cloud-logout-btn" class="btn btn-danger btn-sm hidden">登出</button>
           </div>
         </div>
-        <div id="cloud-status-summary" class="player-sub" style="margin-top:8px;">Loading cloud account...</div>
+        <div id="cloud-status-summary" class="player-sub" style="margin-top:8px;">載入雲端帳號中…</div>
         <div id="cloud-signin-box" class="hidden" style="margin-top:12px;display:flex;flex-direction:column;gap:10px;padding-top:10px;border-top:1px solid var(--md-sys-color-outline-variant-divider);">
-          <div style="font-size:13px;font-weight:600;color:var(--md-sys-color-on-surface);">Sign In with Email Verification Code</div>
-          <div class="player-sub">Already have a MineServe Cloud account or started your 7-day free trial at <a href="https://cloud.mineserve.app" target="_blank" rel="noopener" style="color:var(--md-sys-color-primary);">cloud.mineserve.app</a>? Enter your email below to link this host:</div>
+          <div style="font-size:13px;font-weight:600;color:var(--md-sys-color-on-surface);">使用電子郵件驗證碼登入</div>
+          <div class="player-sub">輸入 MineServe 雲端帳號的電子郵件地址。</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <input type="email" id="cloud-otp-email" placeholder="you@example.com" style="flex:1;min-width:220px;" />
-            <button type="button" id="cloud-otp-request-btn" class="btn btn-primary btn-sm">Send 6-Digit Code</button>
+            <button type="button" id="cloud-otp-request-btn" class="btn btn-primary btn-sm">傳送 6 位數驗證碼</button>
           </div>
           <div id="cloud-otp-verify-row" class="hidden" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <input type="text" id="cloud-otp-code" placeholder="Enter 6-digit email code" maxlength="6" style="flex:1;min-width:160px;" />
-            <button type="button" id="cloud-otp-verify-btn" class="btn btn-primary btn-sm">Verify &amp; Sign In</button>
+            <input type="text" id="cloud-otp-code" placeholder="輸入電子郵件中的 6 位數驗證碼" maxlength="6" style="flex:1;min-width:160px;" />
+            <button type="button" id="cloud-otp-verify-btn" class="btn btn-primary btn-sm">驗證 &amp; 登入</button>
           </div>
         </div>
-      </div>
-
-      <div class="players-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
-        <div class="m3-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h3 style="margin:0;">Free Forever</h3>
-            <span class="role-badge VIEWER">LOCAL</span>
-          </div>
-          <div style="font-size:18px;font-weight:800;color:var(--md-sys-color-primary);margin:6px 0 2px;">£0 / month</div>
-          <div class="player-sub" style="margin-bottom:8px;">Everything local in MineServe</div>
-          <ul style="margin:0;padding-left:18px;font-size:12px;color:var(--md-sys-color-on-surface-variant);line-height:1.6;">
-            <li>Unlimited Java &amp; Bedrock servers</li>
-            <li>Built-in Bore, Playit.gg &amp; router UPnP</li>
-            <li>Local Wi-Fi Web Admin &amp; Live Map</li>
-            <li>Local backups &amp; self-hosted WebDAV</li>
-          </ul>
-        </div>
-
-        <div class="m3-card panel-card--featured">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h3 style="margin:0;">MineServe Plus</h3>
-            <span class="status-badge RUNNING">7-DAY FREE TRIAL</span>
-          </div>
-          <div style="font-size:18px;font-weight:800;color:var(--md-sys-color-primary);margin:6px 0 2px;">£2.99 / mo <span style="font-size:12px;font-weight:500;color:var(--md-sys-color-on-surface-variant);">or £29.99 / yr</span></div>
-          <div class="player-sub" style="margin-bottom:8px;">7 days free for new subscribers</div>
-          <ul style="margin:0;padding-left:18px;font-size:12px;color:var(--md-sys-color-on-surface-variant);line-height:1.6;">
-            <li>1 custom <code>*.play.mineserve.app</code> address</li>
-            <li>Remote HTTPS Web Admin &amp; Live Map access</li>
-            <li>10 GB encrypted Cloudflare R2 backups</li>
-            <li>Multi-region low-latency relays (US, UK, EU, AP)</li>
-          </ul>
-        </div>
-
-        <div class="m3-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h3 style="margin:0;">MineServe Pro</h3>
-            <span class="role-badge OWNER">CREATORS</span>
-          </div>
-          <div style="font-size:18px;font-weight:800;color:var(--md-sys-color-primary);margin:6px 0 2px;">£6.99 / mo <span style="font-size:12px;font-weight:500;color:var(--md-sys-color-on-surface-variant);">or £69.99 / yr</span></div>
-          <div class="player-sub" style="margin-bottom:8px;">For communities &amp; multi-server hosts</div>
-          <ul style="margin:0;padding-left:18px;font-size:12px;color:var(--md-sys-color-on-surface-variant);line-height:1.6;">
-            <li>Up to 3 custom addresses</li>
-            <li>Short <code>*.playms.uk</code> addresses or custom domain</li>
-            <li>50 GB encrypted Cloudflare R2 backups</li>
-            <li>Simultaneous Java TCP + Bedrock UDP relays</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="m3-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <div>
-          <div style="font-size:14px;font-weight:700;color:var(--md-sys-color-on-surface);">Ready to try MineServe Plus or manage your plan?</div>
-          <div class="player-sub">MineServe is 100% free and GPL-3.0 open source. Optional Cloud plans fund ongoing development.</div>
-        </div>
-        <a href="https://cloud.mineserve.app" target="_blank" rel="noopener" class="btn btn-primary">Start 7-Day Free Trial in Browser Portal ↗</a>
       </div>
     </div>
   </dialog>
@@ -1174,24 +1116,24 @@
   <!-- App Settings & Host Tools Modal -->
   <dialog id="host-tools-modal" class="m3-dialog-native m3-dialog--lg">
     <div class="modal-header">
-      <h3>App Settings &amp; Host Diagnostics</h3>
+      <h3>應用程式設定 &amp; 主機診斷</h3>
       <div style="display:flex;align-items:center;gap:8px;">
         <button type="button" id="open-about-modal-btn" class="btn btn-secondary btn-sm">
           <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M11 17h2v-6h-2zm1-8q.425 0 .713-.288T13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9m0 13q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22"/></svg>
-          <span>About &amp; Credits</span>
+          <span>關於 &amp; 致謝</span>
         </button>
-        <button id="close-host-tools-modal" class="btn-icon" type="button" aria-label="Close">
+        <button id="close-host-tools-modal" class="btn-icon" type="button" aria-label="關閉">
           <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
         </button>
       </div>
     </div>
 
     <div class="subtab-toolbar">
-      <div class="m3-segmented-row" role="tablist" aria-label="App Settings sections">
-        <button type="button" class="m3-segmented-btn active" data-host-tab="appearance">Appearance &amp; Host</button>
-        <button type="button" class="m3-segmented-btn" data-host-tab="java">Java Runtimes</button>
-        <button type="button" class="m3-segmented-btn" data-host-tab="diagnostics">Diagnostics</button>
-        <button type="button" class="m3-segmented-btn" data-host-tab="updates">Updates</button>
+      <div class="m3-segmented-row" role="tablist" aria-label="應用程式設定分頁">
+        <button type="button" class="m3-segmented-btn active" data-host-tab="appearance">外觀 &amp; 主機</button>
+        <button type="button" class="m3-segmented-btn" data-host-tab="java">Java 執行環境</button>
+        <button type="button" class="m3-segmented-btn" data-host-tab="diagnostics">診斷</button>
+        <button type="button" class="m3-segmented-btn" data-host-tab="updates">更新</button>
       </div>
     </div>
 
@@ -1199,52 +1141,52 @@
       <div id="host-pane-appearance" class="subtab-panel active">
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div class="m3-settings-group">
-            <h4 class="m3-settings-group-title">Appearance &amp; Display</h4>
+            <h4 class="m3-settings-group-title">外觀 &amp; 顯示</h4>
             <div class="m3-card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
                 <div>
-                  <h3 style="margin:0;">Color Scheme</h3>
-                  <div class="player-sub" style="margin-top:4px;">Switch between Obsidian Dark, Slate Light, or follow your browser system theme.</div>
+                  <h3 style="margin:0;">配色方案</h3>
+                  <div class="player-sub" style="margin-top:4px;">選擇黑曜石深色、石板淺色，或跟隨瀏覽器的系統主題。</div>
                 </div>
                 <div class="theme-pill-group" style="min-width:220px;">
-                  <button type="button" class="theme-pill-btn active" data-theme-choice="dark">Dark</button>
-                  <button type="button" class="theme-pill-btn" data-theme-choice="light">Light</button>
-                  <button type="button" class="theme-pill-btn" data-theme-choice="system">System</button>
+                  <button type="button" class="theme-pill-btn active" data-theme-choice="dark">深色</button>
+                  <button type="button" class="theme-pill-btn" data-theme-choice="light">淺色</button>
+                  <button type="button" class="theme-pill-btn" data-theme-choice="system">跟隨系統</button>
                 </div>
               </div>
             </div>
           </div>
 
           <div id="host-dirs-group" class="m3-settings-group hidden">
-            <h4 class="m3-settings-group-title">Host Directories</h4>
+            <h4 class="m3-settings-group-title">主機目錄</h4>
             <div class="m3-card">
               <div class="form-grid">
                 <div class="form-group span-2">
-                  <label for="host-dir-servers">Servers Directory</label>
+                  <label for="host-dir-servers">伺服器目錄</label>
                   <input type="text" id="host-dir-servers" class="mono" placeholder="/home/user/.local/share/mineserve/servers">
                 </div>
                 <div class="form-group span-2">
-                  <label for="host-dir-runtimes">Portable Java Runtimes Directory</label>
+                  <label for="host-dir-runtimes">可攜式 Java 執行環境目錄</label>
                   <input type="text" id="host-dir-runtimes" class="mono" placeholder="/home/user/.local/share/mineserve/runtimes/java">
                 </div>
               </div>
-              <p class="player-sub" style="margin:0 0 10px;">Existing server files and Java runtimes are not moved automatically when changing paths. Stop all running servers first.</p>
+              <p class="player-sub" style="margin:0 0 10px;">變更路徑時，現有伺服器檔案和 Java 執行環境仍會留在原目錄。請先停止所有執行中的伺服器。</p>
               <div style="display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;">
-                <button type="button" id="host-dirs-reset-btn" class="btn btn-secondary btn-sm">Reset Defaults</button>
-                <button type="button" id="host-dirs-save-btn" class="btn btn-primary btn-sm">Save Directories</button>
+                <button type="button" id="host-dirs-reset-btn" class="btn btn-secondary btn-sm">還原預設值</button>
+                <button type="button" id="host-dirs-save-btn" class="btn btn-primary btn-sm">儲存目錄設定</button>
               </div>
             </div>
           </div>
 
           <div id="safeguards-card" class="m3-settings-group">
-            <h4 class="m3-settings-group-title">Battery &amp; Thermal Safeguards</h4>
+            <h4 class="m3-settings-group-title">電量 &amp; 溫度保護</h4>
             <div class="m3-card">
               <div class="form-grid">
                 <div class="form-group">
-                  <label class="checkbox-label"><input type="checkbox" id="sg-battery-enabled"><span>Low Battery Auto-Stop (when unplugged)</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="sg-battery-enabled"><span>低電量時自動停服（未接電源時）</span></label>
                 </div>
                 <div class="form-group">
-                  <label for="sg-battery-pct">Minimum Battery (%)</label>
+                  <label for="sg-battery-pct">最低電量（%）</label>
                   <select id="sg-battery-pct">
                     <option value="10">10%</option>
                     <option value="15">15%</option>
@@ -1252,10 +1194,10 @@
                   </select>
                 </div>
                 <div class="form-group">
-                  <label class="checkbox-label"><input type="checkbox" id="sg-thermal-enabled"><span>Thermal Auto-Stop</span></label>
+                  <label class="checkbox-label"><input type="checkbox" id="sg-thermal-enabled"><span>熱門自動停止</span></label>
                 </div>
                 <div class="form-group">
-                  <label for="sg-thermal-c">Max Battery Temp (°C)</label>
+                  <label for="sg-thermal-c">最大電池溫度（°C）</label>
                   <select id="sg-thermal-c">
                     <option value="42">42°C</option>
                     <option value="45">45°C</option>
@@ -1264,7 +1206,7 @@
                 </div>
               </div>
               <div style="display:flex;justify-content:flex-end;margin-top:8px;">
-                <button type="button" id="sg-save-btn" class="btn btn-primary btn-sm">Save Safeguards</button>
+                <button type="button" id="sg-save-btn" class="btn btn-primary btn-sm">儲存安全設置</button>
               </div>
             </div>
           </div>
@@ -1274,10 +1216,10 @@
       <div id="host-pane-java" class="subtab-panel">
         <div class="m3-card">
           <div class="files-toolbar">
-            <h3 style="margin:0;">Java Runtime Manager (OpenJDK)</h3>
-            <button type="button" id="java-refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+            <h3 style="margin:0;">Java 運行管理器 (OpenJDK)</h3>
+            <button type="button" id="java-refresh-btn" class="btn btn-secondary btn-sm">重新整理</button>
           </div>
-          <p class="player-sub" id="java-manager-status" style="margin-top:6px;">Checking installed Java runtimes...</p>
+          <p class="player-sub" id="java-manager-status" style="margin-top:6px;">檢查已安裝的 Java 程式...</p>
           <div id="java-runtimes-list" class="m3-table" style="margin-top:8px;"></div>
         </div>
       </div>
@@ -1285,16 +1227,16 @@
       <div id="host-pane-diagnostics" class="subtab-panel">
         <div class="m3-card">
           <div class="files-toolbar">
-            <h3 style="margin:0;">Diagnostics &amp; Error Logs</h3>
+            <h3 style="margin:0;">診斷 &amp; 錯誤日誌</h3>
             <div class="player-actions">
               <select id="diag-filter-mode" style="width:auto;">
-                <option value="MINESERVE_TAGS">MineServe Tags</option>
-                <option value="ERRORS_ONLY">Errors &amp; Crashes</option>
-                <option value="ALL_APP_LOGS">All App Logs</option>
+                <option value="MINESERVE_TAGS">MineServe 標籤</option>
+                <option value="ERRORS_ONLY">錯誤 &amp; 崩潰</option>
+                <option value="ALL_APP_LOGS">所有應用程式日誌</option>
               </select>
-              <button type="button" id="diag-logcat-btn" class="btn btn-secondary btn-sm">Capture Logs</button>
-              <button type="button" id="diag-selftest-btn" class="btn btn-secondary btn-sm">Run Self-Test</button>
-              <button type="button" id="diag-bundle-btn" class="btn btn-primary btn-sm">Download .zip</button>
+              <button type="button" id="diag-logcat-btn" class="btn btn-secondary btn-sm">捕獲日誌</button>
+              <button type="button" id="diag-selftest-btn" class="btn btn-secondary btn-sm">執行自行測試</button>
+              <button type="button" id="diag-bundle-btn" class="btn btn-primary btn-sm">下載 .zip</button>
             </div>
           </div>
           <div id="diag-selftest-list" class="m3-table" style="margin-top:8px;"></div>
@@ -1306,18 +1248,18 @@
         <div class="m3-card">
           <div class="files-toolbar">
             <div>
-              <h3 style="margin:0;">App Updates &amp; Releases</h3>
-              <div id="web-update-status" class="player-sub" style="margin-top:4px;">Check GitHub Releases for new MineServe versions.</div>
+              <h3 style="margin:0;">應用程式更新 &amp; 發佈版本</h3>
+              <div id="web-update-status" class="player-sub" style="margin-top:4px;">檢查 GitHub 發佈版以取得新 MineServe 版本。</div>
             </div>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-              <button type="button" id="open-whatsnew-from-settings-btn" class="btn btn-secondary btn-sm">What's New in v1.8</button>
-              <button type="button" id="web-update-check-btn" class="btn btn-primary btn-sm">Check for Updates</button>
-              <a id="web-update-link-btn" href="https://github.com/devwithzachary/MineServe/releases" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Releases ↗</a>
+              <button type="button" id="open-whatsnew-from-settings-btn" class="btn btn-secondary btn-sm">v1.8 新功能介紹</button>
+              <button type="button" id="web-update-check-btn" class="btn btn-primary btn-sm">檢查更新</button>
+              <a id="web-update-link-btn" href="https://github.com/devwithzachary/MineServe/releases" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub 發佈 ↗</a>
             </div>
           </div>
           <label class="checkbox-label" style="margin-top:10px;">
             <input type="checkbox" id="settings-whatsnew-autoshow" checked>
-            <span>Automatically show "What's New" guide after major updates</span>
+            <span>重大更新後自動顯示「最新動態」指南</span>
           </label>
           <pre id="web-update-notes" class="console-output hidden" style="max-height:180px;margin-top:10px;font-size:11px;white-space:pre-wrap;"></pre>
         </div>
@@ -1330,9 +1272,9 @@
     <div class="modal-header">
       <div style="display:flex;align-items:center;gap:10px;">
         <img src="/logo.png" alt="MineServe" style="width:28px;height:28px;border-radius:6px;">
-        <h3 style="margin:0;">About MineServe &amp; Credits</h3>
+        <h3 style="margin:0;">關於 MineServe &amp; 訊息</h3>
       </div>
-      <button id="close-about-modal" class="btn-icon" type="button" aria-label="Close">
+      <button id="close-about-modal" class="btn-icon" type="button" aria-label="關閉">
         <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
     </div>
@@ -1346,30 +1288,28 @@
               <span id="about-platform-badge" class="role-badge OWNER">LINUX</span>
               <span class="role-badge VIEWER">GPL-3.0</span>
             </div>
-            <div class="player-sub" style="margin-top:4px;">Open-Source Minecraft Java, Modded, Proxy &amp; Bedrock Server Manager</div>
+            <div class="player-sub" style="margin-top:4px;">開源 Minecraft 伺服器管理工具，支援 Java 版、模組、代理 &amp; 基岩版</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <a id="about-link-website" href="https://mineserve.app" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Website ↗</a>
+            <a id="about-link-website" href="https://mineserve.app" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">網站 ↗</a>
             <a id="about-link-github" href="https://github.com/devwithzachary/MineServe" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub ↗</a>
-            <a id="about-link-issues" href="https://github.com/devwithzachary/MineServe/issues" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Report Issue ↗</a>
+            <a id="about-link-issues" href="https://github.com/devwithzachary/MineServe/issues" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">提交問題 ↗</a>
             <a id="about-link-discord" href="https://discord.gg/QdT9yCrKmV" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Discord ↗</a>
-            <a id="about-link-patreon" href="https://patreon.com/devwithzachary" target="_blank" rel="noopener" class="btn btn-danger btn-sm hidden">Patreon ↗</a>
-            <a id="about-link-bmac" href="https://www.buymeacoffee.com/devwithzachary" target="_blank" rel="noopener" class="btn btn-secondary btn-sm hidden">Buy Me a Coffee ↗</a>
           </div>
         </div>
       </div>
 
       <div class="files-toolbar" style="margin-bottom:0;">
-        <div class="m3-segmented-row" role="tablist" aria-label="About sections">
-          <button type="button" id="about-tab-changelog-btn" class="m3-segmented-btn active" data-about-tab="changelog">Changelog</button>
-          <button type="button" id="about-tab-supporters-btn" class="m3-segmented-btn" data-about-tab="supporters">Supporters</button>
-          <button type="button" id="about-tab-credits-btn" class="m3-segmented-btn" data-about-tab="credits">Open-Source Credits</button>
+        <div class="m3-segmented-row" role="tablist" aria-label="關於頁面">
+          <button type="button" id="about-tab-changelog-btn" class="m3-segmented-btn active" data-about-tab="changelog">變更記錄</button>
+          <button type="button" id="about-tab-supporters-btn" class="m3-segmented-btn" data-about-tab="supporters">支持者</button>
+          <button type="button" id="about-tab-credits-btn" class="m3-segmented-btn" data-about-tab="credits">開源致謝</button>
         </div>
-        <button type="button" id="open-whatsnew-from-about-btn" class="btn btn-secondary btn-sm">View What's New Guide</button>
+        <button type="button" id="open-whatsnew-from-about-btn" class="btn btn-secondary btn-sm">查看最新動態指南</button>
       </div>
 
       <div id="about-changelog-section" class="m3-card">
-        <h3 style="margin-top:0;">Platform Release History</h3>
+        <h3 style="margin-top:0;">平臺發佈歷史</h3>
         <div id="about-changelog-list" style="display:flex;flex-direction:column;gap:12px;"></div>
       </div>
 
@@ -1377,22 +1317,22 @@
         <div class="m3-card">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
             <svg class="ms-icon ms-icon--error" viewBox="0 0 24 24" fill="currentColor"><path d="m12 21l-1.45-1.3q-2.525-2.275-4.175-3.925T3.75 12.812T2.388 10.4T2 8.15Q2 5.8 3.575 4.225T7.5 2.65q1.3 0 2.475.55T12 4.75q.85-1 2.025-1.55t2.475-.55q2.35 0 3.925 1.575T22 8.15q0 1.15-.387 2.25t-1.363 2.412t-2.625 2.963T13.45 19.7z"/></svg>
-            <h3 style="margin:0;">Project Supporters</h3>
+            <h3 style="margin:0;">項目支持者</h3>
           </div>
-          <p class="player-sub" style="margin:0;">Huge thank you to everyone supporting MineServe's free, open-source development on Patreon and Buy Me a Coffee.</p>
+          <p class="player-sub" style="margin:0;">感謝 MineServe 的支持者們。</p>
         </div>
         <div id="about-supporters-list" class="m3-table"></div>
       </div>
 
       <div id="about-credits-section" class="m3-card hidden">
         <div class="files-toolbar" style="margin-bottom:10px;">
-          <h3 style="margin:0;">Software &amp; Open-Source Credits</h3>
+          <h3 style="margin:0;">軟體 &amp; 開源致謝</h3>
           <div id="about-credits-filters" style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="m3-filter-chip active" data-credit-cat="ALL">All</button>
-            <button type="button" class="m3-filter-chip" data-credit-cat="SERVERS">Server Software</button>
-            <button type="button" class="m3-filter-chip" data-credit-cat="SYSTEM">Runtime &amp; System</button>
-            <button type="button" class="m3-filter-chip" data-credit-cat="TUNNELING">Tunneling</button>
-            <button type="button" class="m3-filter-chip" data-credit-cat="LIBRARIES">APIs &amp; Libraries</button>
+            <button type="button" class="m3-filter-chip active" data-credit-cat="ALL">全部</button>
+            <button type="button" class="m3-filter-chip" data-credit-cat="SERVERS">伺服器軟體</button>
+            <button type="button" class="m3-filter-chip" data-credit-cat="SYSTEM">運行環境 &amp; 系統</button>
+            <button type="button" class="m3-filter-chip" data-credit-cat="TUNNELING">隧道</button>
+            <button type="button" class="m3-filter-chip" data-credit-cat="LIBRARIES">API &amp; 程式庫</button>
           </div>
         </div>
         <div id="about-credits-list" class="m3-table"></div>
@@ -1405,23 +1345,23 @@
     <div class="modal-header">
       <div style="display:flex;align-items:center;gap:10px;">
         <img src="/logo.png" alt="MineServe" style="width:28px;height:28px;border-radius:6px;">
-        <h3 id="whatsnew-title" style="margin:0;">What's New in MineServe 1.8</h3>
+        <h3 id="whatsnew-title" style="margin:0;">MineServe 1.8 更新內容</h3>
         <span id="whatsnew-version-badge" class="status-badge RUNNING">v1.8</span>
       </div>
-      <button id="close-whatsnew-modal" class="btn-icon" type="button" aria-label="Close">
+      <button id="close-whatsnew-modal" class="btn-icon" type="button" aria-label="關閉">
         <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
     </div>
     <div style="display:flex;flex-direction:column;gap:12px;max-height:70vh;overflow-y:auto;padding-right:4px;">
-      <p id="whatsnew-subtitle" class="player-sub" style="margin:0;">Explore the biggest new features added in this update, ordered by impact, with quick steps on where to find them.</p>
+      <p id="whatsnew-subtitle" class="player-sub" style="margin:0;">探索本更新新增的最重要功能，依影響程度排序，並附有快速指引。</p>
       <div id="whatsnew-features-list" style="display:flex;flex-direction:column;gap:12px;"></div>
     </div>
     <div class="modal-footer" style="justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--md-sys-color-outline-variant-divider);">
       <label class="checkbox-label" style="margin:0;">
         <input type="checkbox" id="whatsnew-never-show-chk">
-        <span>Don't show automatically on future updates</span>
+        <span>未來更新時不顯示</span>
       </label>
-      <button type="button" id="whatsnew-got-it-btn" class="btn btn-primary">Got It, Let's Go!</button>
+      <button type="button" id="whatsnew-got-it-btn" class="btn btn-primary">已知，開始!</button>
     </div>
   </dialog>
 
@@ -1429,13 +1369,13 @@
   <dialog id="users-modal" class="m3-dialog-native m3-dialog--xl">
     <div class="modal-header">
       <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
-        <h3>Users &amp; Audit</h3>
-        <div class="m3-segmented-row" role="tablist" aria-label="Users and Audit sections">
-          <button type="button" id="users-subtab-btn" class="m3-segmented-btn active" data-users-tab="users">Users &amp; Sessions</button>
-          <button type="button" id="audit-subtab-btn" class="m3-segmented-btn" data-users-tab="audit">Audit Log</button>
+        <h3>使用者 &amp; 稽核</h3>
+        <div class="m3-segmented-row" role="tablist" aria-label="使用者與審計區塊">
+          <button type="button" id="users-subtab-btn" class="m3-segmented-btn active" data-users-tab="users">使用者 &amp; 會話</button>
+          <button type="button" id="audit-subtab-btn" class="m3-segmented-btn" data-users-tab="audit">審計日誌</button>
         </div>
       </div>
-      <button id="close-users-modal-btn" class="btn-icon" type="button" aria-label="Close">
+      <button id="close-users-modal-btn" class="btn-icon" type="button" aria-label="關閉">
         <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
     </div>
@@ -1443,57 +1383,57 @@
     <div id="users-tab-users" style="max-height:74vh;overflow-y:auto;padding-right:4px;">
       <div id="users-owner-section">
         <div class="m3-card" style="margin-bottom:14px;">
-          <h3>Add User Account</h3>
+          <h3>新增使用者帳戶</h3>
           <form id="create-user-form">
             <div class="form-grid">
               <div class="form-group">
-                <label for="new-user-name">Username</label>
+                <label for="new-user-name">使用者名稱</label>
                 <input type="text" id="new-user-name" placeholder="alex_mod" required>
               </div>
               <div class="form-group">
-                <label for="new-user-pass">Password (min 6 chars)</label>
+                <label for="new-user-pass">密碼（至少6個字元）</label>
                 <div class="password-field-wrap">
                   <input type="password" id="new-user-pass" required>
-                  <button type="button" class="password-toggle-btn" data-toggle-password="new-user-pass" aria-label="Show password">
+                  <button type="button" class="password-toggle-btn" data-toggle-password="new-user-pass" aria-label="顯示密碼">
                     <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16q1.875 0 3.188-1.312T16.5 11.5t-1.312-3.187T12 7T8.813 8.313T7.5 11.5t1.313 3.188T12 16m0-1.8q-1.125 0-1.912-.788T9.3 11.5t.788-1.912T12 8.8t1.913.788t.787 1.912t-.787 1.913T12 14.2m0 4.8q-3.65 0-6.65-2.037T1 11.5q1.35-3.425 4.35-5.462T12 4t6.65 2.038T23 11.5q-1.35 3.425-4.35 5.463T12 19"/></svg>
                   </button>
                 </div>
               </div>
               <div class="form-group">
-                <label for="new-user-role">Role</label>
+                <label for="new-user-role">角色</label>
                 <select id="new-user-role">
-                  <option value="VIEWER">Viewer (Read-Only)</option>
-                  <option value="MODERATOR" selected>Moderator (Control, Console, Players, Backups)</option>
-                  <option value="ADMIN">Admin (Full Server Management)</option>
-                  <option value="OWNER">Owner (Full Host &amp; User Control)</option>
+                  <option value="VIEWER">觀眾 (僅讀取)</option>
+                  <option value="MODERATOR" selected>管理員 (控制台、玩家、備份)</option>
+                  <option value="ADMIN">行政人員 (全面伺服器管理)</option>
+                  <option value="OWNER">所有者 (全權限控制 &amp; 使用者)</option>
                 </select>
               </div>
             </div>
             <div id="new-user-restrict-wrap">
               <label class="checkbox-label" style="margin-bottom:8px;">
                 <input type="checkbox" id="new-user-restrict">
-                <span>Restrict access to specific servers only</span>
+                <span>限制特定伺服器的訪問</span>
               </label>
               <div id="new-user-servers-box" class="checkbox-grid hidden" style="margin-bottom:10px;"></div>
             </div>
             <div style="display:flex;justify-content:flex-end;margin-top:10px;">
-              <button type="submit" class="btn btn-primary btn-sm">+ Create User</button>
+              <button type="submit" class="btn btn-primary btn-sm">+ 創建使用者</button>
             </div>
           </form>
         </div>
 
         <div class="m3-card" style="margin-bottom:14px;">
           <div class="files-toolbar">
-            <h3 style="margin:0;">Panel Users</h3>
-            <button type="button" id="users-refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+            <h3 style="margin:0;">面板使用者</h3>
+            <button type="button" id="users-refresh-btn" class="btn btn-secondary btn-sm">重新整理</button>
           </div>
           <div id="users-list" class="m3-table" style="margin-top:8px;"></div>
         </div>
 
         <div class="m3-card">
           <div class="files-toolbar">
-            <h3 style="margin:0;">Active Sessions</h3>
-            <button type="button" id="sessions-refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+            <h3 style="margin:0;">活躍會話</h3>
+            <button type="button" id="sessions-refresh-btn" class="btn btn-secondary btn-sm">重新整理</button>
           </div>
           <div id="sessions-list" class="m3-table" style="margin-top:8px;"></div>
         </div>
@@ -1502,42 +1442,42 @@
 
     <div id="users-tab-audit" class="hidden" style="display:flex;flex-direction:column;height:72vh;">
       <div class="files-toolbar" style="margin-bottom:10px;">
-        <div id="audit-summary-line" class="server-meta-line">Loading audit events...</div>
+        <div id="audit-summary-line" class="server-meta-line">載入審計事件...</div>
         <div class="player-actions">
-          <button type="button" id="audit-export-csv-btn" class="btn btn-secondary btn-sm">Export CSV</button>
-          <button type="button" id="audit-refresh-btn" class="btn btn-primary btn-sm">Refresh</button>
+          <button type="button" id="audit-export-csv-btn" class="btn btn-secondary btn-sm">匯出 CSV</button>
+          <button type="button" id="audit-refresh-btn" class="btn btn-primary btn-sm">重新整理</button>
         </div>
       </div>
       <div class="audit-filters-bar">
-        <input type="search" id="audit-search-input" placeholder="Search user, action, target, command, or IP..." style="flex:2;min-width:220px;">
+        <input type="search" id="audit-search-input" placeholder="搜尋使用者、動作、目標、指令或 IP..." style="flex:2;min-width:220px;">
         <select id="audit-category-filter" style="flex:1;min-width:170px;">
-          <option value="ALL">All Categories</option>
-          <option value="AUTH">Auth (Login / Logout / Password)</option>
-          <option value="SERVER">Server Lifecycle</option>
-          <option value="CONSOLE">Console Commands</option>
-          <option value="FILES">Files &amp; Uploads</option>
-          <option value="PLAYERS">Players</option>
-          <option value="SETTINGS">Settings &amp; Safeguards</option>
-          <option value="USERS">Users &amp; Sessions</option>
+          <option value="ALL">所有類別</option>
+          <option value="AUTH">驗證 (登入 / 登出 / 密碼)</option>
+          <option value="SERVER">伺服器生命週期</option>
+          <option value="CONSOLE">控制台指令</option>
+          <option value="FILES">檔案 &amp; 上傳</option>
+          <option value="PLAYERS">玩家</option>
+          <option value="SETTINGS">設定 &amp; 安全措施</option>
+          <option value="USERS">使用者 &amp; 會話</option>
         </select>
         <select id="audit-user-filter" style="flex:1;min-width:140px;">
-          <option value="ALL">All Users</option>
+          <option value="ALL">所有使用者</option>
         </select>
         <select id="audit-limit-select" style="width:120px;flex:none;">
-          <option value="100">Last 100</option>
-          <option value="250" selected>Last 250</option>
-          <option value="500">Last 500</option>
+          <option value="100">最近100筆</option>
+          <option value="250" selected>最近250筆</option>
+          <option value="500">最近500筆</option>
         </select>
       </div>
       <div class="audit-table-wrap">
         <table class="audit-table">
           <thead>
             <tr>
-              <th>Time</th>
-              <th>User</th>
-              <th>Action</th>
-              <th>Target</th>
-              <th>Details</th>
+              <th>時間</th>
+              <th>使用者</th>
+              <th>動作</th>
+              <th>目標</th>
+              <th>詳細資訊</th>
               <th>IP</th>
             </tr>
           </thead>
@@ -1550,64 +1490,64 @@
   <!-- Import Existing Server (.zip) Modal -->
   <dialog id="import-server-modal" class="m3-dialog-native m3-dialog--md">
     <div class="modal-header">
-      <h3>Import Existing Server (.zip)</h3>
-      <button id="close-import-server-modal" class="btn-icon" type="button" aria-label="Close">
+      <h3>匯入已有的伺服器 (.zip)</h3>
+      <button id="close-import-server-modal" class="btn-icon" type="button" aria-label="關閉">
         <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
     </div>
     <form id="import-server-form">
       <div class="form-grid">
         <div class="form-group">
-          <label for="import-srv-name">Server Name</label>
-          <input type="text" id="import-srv-name" placeholder="Imported SMP" required>
+          <label for="import-srv-name">伺服器名稱</label>
+          <input type="text" id="import-srv-name" placeholder="已匯入的SMP" required>
         </div>
         <div class="form-group">
-          <label for="import-srv-type">Server Software</label>
+          <label for="import-srv-type">伺服器軟體</label>
           <select id="import-srv-type">
             <option value="PAPER" selected>Paper</option>
             <option value="PURPUR">Purpur</option>
             <option value="FOLIA">Folia</option>
-            <option value="VANILLA">Vanilla</option>
+            <option value="VANILLA">原版</option>
             <option value="FABRIC">Fabric</option>
             <option value="FORGE">Forge</option>
             <option value="NEOFORGE">NeoForge</option>
-            <option value="VELOCITY">Velocity Proxy</option>
-            <option value="BUNGEECORD">BungeeCord Proxy</option>
-            <option value="BEDROCK_BDS">Bedrock Dedicated Server</option>
+            <option value="VELOCITY">Velocity 代理伺服器</option>
+            <option value="BUNGEECORD">BungeeCord 代理伺服器</option>
+            <option value="BEDROCK_BDS">Bedrock 獨立伺服器</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="import-srv-version">Minecraft Version Label</label>
+          <label for="import-srv-version">Minecraft 版本標籤</label>
           <input type="text" id="import-srv-version" value="1.21.4" required>
         </div>
         <div class="form-group">
-          <label for="import-srv-port">Port</label>
+          <label for="import-srv-port">連接埠</label>
           <input type="number" id="import-srv-port" min="1" max="65535" value="25565" required>
         </div>
         <div class="form-group span-2">
           <div class="ram-slider-header">
-            <label for="import-srv-ram">RAM Allocation</label>
+            <label for="import-srv-ram">RAM 分配</label>
             <span id="import-srv-ram-display" class="ram-slider-value">2.0 GB (2048 MB)</span>
           </div>
           <input type="range" id="import-srv-ram" class="ram-range" min="512" max="4096" step="256" value="2048">
           <div class="ram-slider-meta">
             <span id="import-srv-ram-min">512 MB</span>
-            <span id="import-srv-ram-device-hint">Device RAM: detecting...</span>
-            <span id="import-srv-ram-max">4.0 GB max</span>
+            <span id="import-srv-ram-device-hint">設備 RAM: 檢測中...</span>
+            <span id="import-srv-ram-max">最多 4.0 GB</span>
           </div>
         </div>
         <div class="form-group span-2">
-          <label for="import-srv-file">Server Archive (.zip)</label>
+          <label for="import-srv-file">伺服器存檔 (.zip)</label>
           <input type="file" id="import-srv-file" accept=".zip" required>
         </div>
       </div>
       <label class="checkbox-label eula-box">
         <input type="checkbox" id="import-srv-eula">
-        <span>I agree to the <a href="https://www.minecraft.net/en-us/eula" target="_blank" rel="noopener noreferrer">Minecraft EULA</a></span>
+        <span>我同意 <a href="https://www.minecraft.net/en-us/eula" target="_blank" rel="noopener noreferrer">Minecraft 使用者授權合約</a></span>
       </label>
       <div id="import-progress-box" class="progress-box hidden">
         <div class="progress-text-row">
-          <span id="import-progress-msg">Uploading archive...</span>
+          <span id="import-progress-msg">上傳存檔中...</span>
           <span id="import-progress-pct" class="mono">0%</span>
         </div>
         <div class="progress-track">
@@ -1615,8 +1555,8 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" id="cancel-import-server-btn" class="btn btn-ghost">Cancel</button>
-        <button type="submit" id="import-srv-submit-btn" class="btn btn-primary">Upload &amp; Import</button>
+        <button type="button" id="cancel-import-server-btn" class="btn btn-ghost">取消</button>
+        <button type="submit" id="import-srv-submit-btn" class="btn btn-primary">上傳 &amp; 儲存</button>
       </div>
     </form>
   </dialog>
@@ -1624,33 +1564,33 @@
   <!-- Change Password Modal -->
   <dialog id="password-modal" class="m3-dialog-native m3-dialog--sm">
     <div class="modal-header">
-      <h3>Change Password</h3>
-      <button id="close-password-modal-btn" class="btn-icon" type="button" aria-label="Close">
+      <h3>變更密碼</h3>
+      <button id="close-password-modal-btn" class="btn-icon" type="button" aria-label="關閉">
         <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
     </div>
     <form id="change-password-form">
       <div class="form-group">
-        <label for="pw-current">Current Password</label>
+        <label for="pw-current">目前密碼</label>
         <div class="password-field-wrap">
           <input type="password" id="pw-current" required>
-          <button type="button" class="password-toggle-btn" data-toggle-password="pw-current" aria-label="Show password">
+          <button type="button" class="password-toggle-btn" data-toggle-password="pw-current" aria-label="顯示密碼">
             <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16q1.875 0 3.188-1.312T16.5 11.5t-1.312-3.187T12 7T8.813 8.313T7.5 11.5t1.313 3.188T12 16m0-1.8q-1.125 0-1.912-.788T9.3 11.5t.788-1.912T12 8.8t1.913.788t.787 1.912t-.787 1.913T12 14.2m0 4.8q-3.65 0-6.65-2.037T1 11.5q1.35-3.425 4.35-5.462T12 4t6.65 2.038T23 11.5q-1.35 3.425-4.35 5.463T12 19"/></svg>
           </button>
         </div>
       </div>
       <div class="form-group">
-        <label for="pw-new">New Password (min 6 chars)</label>
+        <label for="pw-new">新密碼 (至少6個字元)</label>
         <div class="password-field-wrap">
           <input type="password" id="pw-new" required>
-          <button type="button" class="password-toggle-btn" data-toggle-password="pw-new" aria-label="Show password">
+          <button type="button" class="password-toggle-btn" data-toggle-password="pw-new" aria-label="顯示密碼">
             <svg class="ms-icon ms-icon--sm" viewBox="0 0 24 24" fill="currentColor"><path d="M12 16q1.875 0 3.188-1.312T16.5 11.5t-1.312-3.187T12 7T8.813 8.313T7.5 11.5t1.313 3.188T12 16m0-1.8q-1.125 0-1.912-.788T9.3 11.5t.788-1.912T12 8.8t1.913.788t.787 1.912t-.787 1.913T12 14.2m0 4.8q-3.65 0-6.65-2.037T1 11.5q1.35-3.425 4.35-5.462T12 4t6.65 2.038T23 11.5q-1.35 3.425-4.35 5.463T12 19"/></svg>
           </button>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" id="cancel-password-modal-btn" class="btn btn-ghost">Cancel</button>
-        <button type="submit" class="btn btn-primary">Update Password</button>
+        <button type="button" id="cancel-password-modal-btn" class="btn btn-ghost">取消</button>
+        <button type="submit" class="btn btn-primary">更新密碼</button>
       </div>
     </form>
   </dialog>
@@ -1658,34 +1598,34 @@
   <!-- Session Expiry Modal -->
   <dialog id="session-expired-modal" class="m3-dialog-native m3-dialog--sm">
     <div class="modal-header">
-      <h3>Session Expired</h3>
+      <h3>會話已過期</h3>
     </div>
-    <p class="player-sub" style="margin:0 0 16px;">Your Web Admin session has expired or was revoked. Sign in again to continue managing your servers.</p>
+    <p class="player-sub" style="margin:0 0 16px;">您的 Web 管理員會話已到期或已被取消。請重新登入以繼續管理伺服器。</p>
     <div class="modal-footer">
-      <button type="button" id="session-expired-signin-btn" class="btn btn-primary">Sign In Again</button>
+      <button type="button" id="session-expired-signin-btn" class="btn btn-primary">重新登入</button>
     </div>
   </dialog>
 
   <!-- Reusable M3 Confirmation Dialog -->
   <dialog id="m3-confirm-dialog" class="m3-dialog-native m3-dialog--sm">
     <div class="modal-header">
-      <h3 id="m3-confirm-title">Confirm Action</h3>
-      <button id="m3-confirm-close-btn" class="btn-icon" type="button" aria-label="Close">
+      <h3 id="m3-confirm-title">確認操作</h3>
+      <button id="m3-confirm-close-btn" class="btn-icon" type="button" aria-label="關閉">
         <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
     </div>
     <p id="m3-confirm-message" class="player-sub" style="margin:0 0 16px;line-height:1.5;"></p>
     <div class="modal-footer">
-      <button type="button" id="m3-confirm-cancel-btn" class="btn btn-ghost">Cancel</button>
-      <button type="button" id="m3-confirm-ok-btn" class="btn btn-primary">Confirm</button>
+      <button type="button" id="m3-confirm-cancel-btn" class="btn btn-ghost">取消</button>
+      <button type="button" id="m3-confirm-ok-btn" class="btn btn-primary">確認</button>
     </div>
   </dialog>
 
   <!-- Reusable M3 Prompt Dialog -->
   <dialog id="m3-prompt-dialog" class="m3-dialog-native m3-dialog--sm">
     <div class="modal-header">
-      <h3 id="m3-prompt-title">Enter Value</h3>
-      <button id="m3-prompt-close-btn" class="btn-icon" type="button" aria-label="Close">
+      <h3 id="m3-prompt-title">輸入值</h3>
+      <button id="m3-prompt-close-btn" class="btn-icon" type="button" aria-label="關閉">
         <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
       </button>
     </div>
@@ -1695,8 +1635,8 @@
         <input type="text" id="m3-prompt-input" required>
       </div>
       <div class="modal-footer">
-        <button type="button" id="m3-prompt-cancel-btn" class="btn btn-ghost">Cancel</button>
-        <button type="submit" id="m3-prompt-ok-btn" class="btn btn-primary">Save</button>
+        <button type="button" id="m3-prompt-cancel-btn" class="btn btn-ghost">取消</button>
+        <button type="submit" id="m3-prompt-ok-btn" class="btn btn-primary">儲存</button>
       </div>
     </form>
   </dialog>

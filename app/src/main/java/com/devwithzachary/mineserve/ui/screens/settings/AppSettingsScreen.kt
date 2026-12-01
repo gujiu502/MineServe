@@ -19,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BatteryAlert
 import androidx.compose.material.icons.rounded.BugReport
@@ -98,7 +97,6 @@ fun AppSettingsScreen(
     webAdminLocalUrl: String? = null,
     onRemoteAdminClick: (() -> Unit)? = null,
     cloudState: CloudAccountState = CloudAccountState(),
-    onOpenCloudPortal: () -> Unit = {},
     onRefreshCloud: () -> Unit = {},
     onSignOutCloud: () -> Unit = {},
     onOpenCloudPage: (() -> Unit)? = null,
@@ -160,7 +158,7 @@ fun AppSettingsScreen(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             // 1. Appearance & Theme
-            MineServeSettingsGroup(title = "Appearance & Theme") {
+            MineServeSettingsGroup(title = "視覺與主題") {
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -176,16 +174,16 @@ fun AppSettingsScreen(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "Color Scheme",
+                            text = "配色方案",
                             style = MaterialTheme.typography.bodyLarge,
                             color = colorScheme.onSurface
                         )
                     }
 
                     val themeOptions = listOf(
-                        ThemeMode.ObsidianDark to "Dark",
-                        ThemeMode.SlateLight to "Light",
-                        ThemeMode.System to "System"
+                        ThemeMode.ObsidianDark to "深色",
+                        ThemeMode.SlateLight to "淺色",
+                        ThemeMode.System to "跟隨系統"
                     )
                     SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
                         themeOptions.forEachIndexed { index, (mode, label) ->
@@ -210,8 +208,8 @@ fun AppSettingsScreen(
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.4f))
                     MineServePreferenceRow(
-                        title = "Use Wallpaper Dynamic Colors",
-                        subtitle = "Adapt theme accents to your wallpaper on Android 12+ (MineServe Obsidian is default).",
+                        title = "使用動態桌布顏色",
+                        subtitle = "根據您的桌布在 Android 12+ 上調整主題色調（MineServe Obsidian 為預設）。",
                         checked = useDynamicColor,
                         onCheckedChange = onDynamicColorChange
                     )
@@ -221,7 +219,6 @@ fun AppSettingsScreen(
             // 2. MineServe Cloud Account
             MineServeCloudCard(
                 cloudState = cloudState,
-                onOpenCloudPortal = onOpenCloudPortal,
                 onRefreshCloud = onRefreshCloud,
                 onSignOutCloud = onSignOutCloud,
                 onOpenCloudPage = onOpenCloudPage
@@ -245,13 +242,13 @@ fun AppSettingsScreen(
             )
 
             // 6. Remote Admin & Diagnostics
-            MineServeSettingsGroup(title = "Remote Access & Diagnostics") {
+            MineServeSettingsGroup(title = "遠端存取 & 設備診斷") {
                 MineServePreferenceRow(
-                    title = "Web Remote Admin",
+                    title = "網頁遠端管理",
                     subtitle = if (webAdminEnabled && webAdminLocalUrl != null) {
-                        "Active at $webAdminLocalUrl"
+                        "正在運行於 $webAdminLocalUrl"
                     } else {
-                        "Access console terminals, files, and telemetry from a browser"
+                        "透過瀏覽器訪問控制台、檔案與通訊資料，並取得測量資訊"
                     },
                     icon = Icons.Rounded.Dns,
                     onClick = { onRemoteAdminClick?.invoke() },
@@ -261,7 +258,7 @@ fun AppSettingsScreen(
                             color = if (webAdminEnabled) colorScheme.primaryContainer else colorScheme.surfaceContainerHighest
                         ) {
                             Text(
-                                text = if (webAdminEnabled) "Running" else "Stopped",
+                                text = if (webAdminEnabled) "執行中" else "已停止",
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 color = if (webAdminEnabled) colorScheme.onPrimaryContainer else colorScheme.onSurfaceVariant,
@@ -274,8 +271,8 @@ fun AppSettingsScreen(
                 if (onOpenDiagnostics != null) {
                     HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.4f))
                     MineServePreferenceRow(
-                        title = "Diagnostics & Logcat",
-                        subtitle = "Capture redacted logs, run tunnel & DNS tests, and export a bundle",
+                        title = "診斷與 Logcat",
+                        subtitle = "截取紅acted日誌，執行隧道與DNS測試，並匯出打包檔",
                         icon = Icons.Rounded.BugReport,
                         onClick = onOpenDiagnostics
                     )
@@ -307,8 +304,8 @@ fun AppSettingsScreen(
                 HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.4f))
 
                 MineServePreferenceRow(
-                    title = "Low Battery Auto-Stop",
-                    subtitle = "Stop servers when unplugged at or below ${safeguardConfig.minBatteryPercent}%",
+                    title = "低電池自動關機",
+                    subtitle = "斷電時若電壓低於 ${safeguardConfig.minBatteryPercent}% 則停止伺服器",
                     checked = safeguardConfig.batteryAutoStopEnabled,
                     onCheckedChange = { enabled ->
                         safeguardConfig = safeguardConfig.copy(batteryAutoStopEnabled = enabled)
@@ -340,8 +337,8 @@ fun AppSettingsScreen(
                 HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.4f))
 
                 MineServePreferenceRow(
-                    title = "Thermal Auto-Stop",
-                    subtitle = "Stop servers when battery reaches ${safeguardConfig.maxBatteryTempC}°C",
+                    title = "熱門自動停止",
+                    subtitle = "當電池溫度降至 ${safeguardConfig.maxBatteryTempC}°C 時停止伺服器",
                     checked = safeguardConfig.thermalAutoStopEnabled,
                     onCheckedChange = { enabled ->
                         safeguardConfig = safeguardConfig.copy(thermalAutoStopEnabled = enabled)
@@ -372,10 +369,10 @@ fun AppSettingsScreen(
             }
 
             // 8. App Updates & Releases
-            MineServeSettingsGroup(title = "App Updates & Releases") {
+            MineServeSettingsGroup(title = "應用程式更新與發佈") {
                 MineServePreferenceRow(
-                    title = "Show What's New After Updates",
-                    subtitle = "Open the What's New feature guide when launching a new major (1.x) update.",
+                    title = "更新後顯示最新內容",
+                    subtitle = "啟用新版本（1.x）更新時開啟「What's New」功能指引",
                     checked = isShowWhatsNewOnUpdateEnabled,
                     onCheckedChange = onToggleShowWhatsNewOnUpdate,
                     icon = Icons.Rounded.AutoAwesome
@@ -384,7 +381,7 @@ fun AppSettingsScreen(
                 if (onOpenWhatsNew != null) {
                     HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.4f))
                     MineServePreferenceRow(
-                        title = "Review What's New in ${CURRENT_WHATS_NEW_RELEASE.displayVersion}",
+                        title = "審查 ${CURRENT_WHATS_NEW_RELEASE.displayVersion}",
                         icon = Icons.Rounded.AutoAwesome,
                         onClick = onOpenWhatsNew
                     )
@@ -393,8 +390,8 @@ fun AppSettingsScreen(
                 if (!BuildConfig.IS_PLAY_STORE) {
                     HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.4f))
                     MineServePreferenceRow(
-                        title = "Check for GitHub Releases",
-                        subtitle = "Notify when new updates are published to GitHub.",
+                        title = "檢查 GitHub 新發布",
+                        subtitle = "當新更新上傳至 GitHub 時通知",
                         checked = isCheckGitHubUpdatesEnabled,
                         onCheckedChange = onToggleCheckGitHubUpdates,
                         icon = Icons.Rounded.Update
@@ -410,12 +407,12 @@ fun AppSettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = "Release Channel",
+                                text = "發佈通道",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = colorScheme.onSurfaceVariant
                             )
                             Text(
-                                text = updateCheckStatusMessage ?: "Installed: v${BuildConfig.VERSION_NAME}",
+                                text = updateCheckStatusMessage ?: "已安裝：v${BuildConfig.VERSION_NAME}",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontFamily = monoFont,
                                 fontWeight = FontWeight.SemiBold,
@@ -439,11 +436,11 @@ fun AppSettingsScreen(
                                     strokeWidth = 2.dp
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Checking...", style = MaterialTheme.typography.labelMedium)
+                                Text("正在檢查...", style = MaterialTheme.typography.labelMedium)
                             } else {
                                 Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Check Now", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                                Text("立即檢視", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -455,7 +452,7 @@ fun AppSettingsScreen(
                 if (onAboutClick != null) {
                     MineServePreferenceRow(
                         title = stringResource(R.string.app_name),
-                        subtitle = "Version ${BuildConfig.VERSION_NAME} - About & Changelog",
+                        subtitle = "版本 ${BuildConfig.VERSION_NAME} - 關於與變更日誌",
                         icon = Icons.Rounded.Info,
                         onClick = onAboutClick
                     )
@@ -465,8 +462,8 @@ fun AppSettingsScreen(
                         HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.4f))
                     }
                     MineServePreferenceRow(
-                        title = "Credits & Open-Source Licenses",
-                        subtitle = "Third-party libraries, contributors, and GPL-3.0",
+                        title = "感謝與開放源碼授權",
+                        subtitle = "第三方庫、貢獻者及 GPL-3.0",
                         icon = Icons.Rounded.Favorite,
                         onClick = onCreditsClick
                     )
@@ -479,7 +476,6 @@ fun AppSettingsScreen(
 @Composable
 private fun MineServeCloudCard(
     cloudState: CloudAccountState,
-    onOpenCloudPortal: () -> Unit,
     onRefreshCloud: () -> Unit,
     onSignOutCloud: () -> Unit,
     onOpenCloudPage: (() -> Unit)? = null
@@ -494,7 +490,7 @@ private fun MineServeCloudCard(
     val colorScheme = MaterialTheme.colorScheme
     val profile = cloudState.profile
 
-    MineServeSettingsGroup(title = "MineServe Cloud") {
+    MineServeSettingsGroup(title = "MineServe 雲端") {
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -515,7 +511,7 @@ private fun MineServeCloudCard(
                         modifier = Modifier.size(22.dp)
                     )
                     Text(
-                        text = if (cloudState.isLinked && profile != null) profile.email else "Cloud Sync & Tunnels",
+                        text = if (cloudState.isLinked && profile != null) profile.email else "MineServe 雲端帳號",
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.SemiBold,
                         color = colorScheme.onSurface
@@ -539,55 +535,13 @@ private fun MineServeCloudCard(
             }
 
             if (!cloudState.isLinked) {
-                Text(
-                    text = if (BuildConfig.IS_PLAY_STORE) {
-                        "Sign in with an existing MineServe Cloud account to sync custom *.play.mineserve.app addresses, remote Web Admin access, and encrypted off-device backups."
-                    } else {
-                        "Optional cloud account for custom *.play.mineserve.app addresses, remote Web Admin access, and encrypted off-device backups."
-                    },
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colorScheme.onSurfaceVariant
-                )
-                if (BuildConfig.IS_PLAY_STORE) {
+                if (onOpenCloudPage != null) {
                     FilledTonalButton(
-                        onClick = { onOpenCloudPage?.invoke() },
-                        colors = ButtonDefaults.filledTonalButtonColors(
-                            containerColor = colorScheme.primaryContainer,
-                            contentColor = colorScheme.onPrimaryContainer
-                        ),
+                        onClick = onOpenCloudPage,
                         shape = ShapeDefaults.Small,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Sign In", fontWeight = FontWeight.Bold)
-                    }
-                } else {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                        if (onOpenCloudPage != null) {
-                            FilledTonalButton(
-                                onClick = onOpenCloudPage,
-                                shape = ShapeDefaults.Small,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text("Plans & Details")
-                            }
-                        }
-                        FilledTonalButton(
-                            onClick = onOpenCloudPortal,
-                            colors = ButtonDefaults.filledTonalButtonColors(
-                                containerColor = colorScheme.primaryContainer,
-                                contentColor = colorScheme.onPrimaryContainer
-                            ),
-                            shape = ShapeDefaults.Small,
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                contentDescription = null,
-                                modifier = Modifier.size(16.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("Link Account", fontWeight = FontWeight.Bold)
-                        }
+                        Text("登入", fontWeight = FontWeight.Bold)
                     }
                 }
             } else {
@@ -595,12 +549,12 @@ private fun MineServeCloudCard(
                     val usedMb = profile.storageUsedBytes / (1024.0 * 1024.0)
                     val quotaGb = profile.storageQuotaBytes / (1024L * 1024L * 1024L)
                     MineServeTableMonoText(
-                        text = "Storage: ${String.format(Locale.US, "%.1f", usedMb)} MB / $quotaGb GB | Addresses: ${profile.activeSubdomains.size}/${profile.maxSubdomains}",
+                        text = "儲存: ${String.format(Locale.US, "%.1f", usedMb)} MB / $quotaGb GB | 地址: ${profile.activeSubdomains.size}/${profile.maxSubdomains}",
                         color = colorScheme.onSurfaceVariant
                     )
                 } else {
                     Text(
-                        text = "Account linked. Tap Refresh to sync profile.",
+                        text = "帳戶已連接。點擊刷新以同步個人資料。",
                         style = MaterialTheme.typography.bodySmall,
                         color = colorScheme.onSurfaceVariant
                     )
@@ -618,33 +572,13 @@ private fun MineServeCloudCard(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    if (BuildConfig.IS_PLAY_STORE) {
-                        if (onOpenCloudPage != null) {
-                            FilledTonalButton(
-                                onClick = onOpenCloudPage,
-                                shape = ShapeDefaults.Small,
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Text("Account Details", fontWeight = FontWeight.SemiBold, maxLines = 1)
-                            }
-                        }
-                    } else {
+                    if (onOpenCloudPage != null) {
                         FilledTonalButton(
-                            onClick = onOpenCloudPortal,
-                            colors = ButtonDefaults.filledTonalButtonColors(
-                                containerColor = colorScheme.primaryContainer,
-                                contentColor = colorScheme.onPrimaryContainer
-                            ),
+                            onClick = onOpenCloudPage,
                             shape = ShapeDefaults.Small,
                             modifier = Modifier.weight(1f)
                         ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                contentDescription = null,
-                                modifier = Modifier.size(15.dp)
-                            )
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text("Open Portal", fontWeight = FontWeight.SemiBold, maxLines = 1)
+                            Text("帳戶資訊", fontWeight = FontWeight.SemiBold, maxLines = 1)
                         }
                     }
 
@@ -657,7 +591,7 @@ private fun MineServeCloudCard(
                         shape = ShapeDefaults.Small,
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Sign Out", maxLines = 1)
+                        Text("登出", maxLines = 1)
                     }
                 }
             }

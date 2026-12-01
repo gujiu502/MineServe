@@ -1,6 +1,5 @@
 package com.devwithzachary.mineserve.ui.screens.dashboard
 
-import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -19,7 +17,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.Dns
@@ -30,14 +27,12 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.ShapeDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -50,13 +45,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.devwithzachary.mineserve.BuildConfig
 import com.devwithzachary.mineserve.R
 import com.devwithzachary.mineserve.designsystem.assets.MineServeBrandAssets
-import com.devwithzachary.mineserve.designsystem.components.MineServeCard
 import com.devwithzachary.mineserve.model.MinecraftServer
 import com.devwithzachary.mineserve.model.ServerMetrics
 import com.devwithzachary.mineserve.model.ServerStatus
@@ -82,17 +74,13 @@ fun DashboardScreen(
     onAboutClick: () -> Unit,
     onCreditsClick: () -> Unit,
     webAdminEnabled: Boolean = false,
+    webAdminPort: Int? = null,
     onRemoteAdminClick: (() -> Unit)? = null,
     isCloudLinked: Boolean = false,
     onCloudClick: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     val colorScheme = MaterialTheme.colorScheme
-    val uiPrefs = remember { context.getSharedPreferences("mineserve_ui_prefs", Context.MODE_PRIVATE) }
-    var cloudIntroDismissed by remember {
-        mutableStateOf(uiPrefs.getBoolean("dismissed_cloud_intro_1_7_0", false))
-    }
     var overflowExpanded by remember { mutableStateOf(false) }
 
     val listState = rememberLazyListState()
@@ -147,7 +135,7 @@ fun DashboardScreen(
                         IconButton(onClick = { overflowExpanded = true }) {
                             Icon(
                                 imageVector = Icons.Rounded.MoreVert,
-                                contentDescription = "More options"
+                                contentDescription = "更多選項"
                             )
                         }
                         DropdownMenu(
@@ -159,7 +147,7 @@ fun DashboardScreen(
                                 DropdownMenuItem(
                                     text = {
                                         Text(
-                                            text = if (isCloudLinked) "MineServe Cloud (Linked)" else "MineServe Cloud",
+                                            text = if (isCloudLinked) "MineServe Cloud (已連結)" else "MineServe 雲端",
                                             color = colorScheme.onSurface
                                         )
                                     },
@@ -180,7 +168,7 @@ fun DashboardScreen(
                                 DropdownMenuItem(
                                     text = {
                                         Text(
-                                            text = if (webAdminEnabled) "Web Remote Admin (On)" else "Web Remote Admin",
+                                            text = if (webAdminEnabled) "網頁遠端管理（已啟用）" else "網頁遠端管理",
                                             color = colorScheme.onSurface
                                         )
                                     },
@@ -219,7 +207,7 @@ fun DashboardScreen(
                             DropdownMenuItem(
                                 text = {
                                     Text(
-                                        text = "About",
+                                        text = "關於",
                                         color = colorScheme.onSurface
                                     )
                                 },
@@ -285,6 +273,10 @@ fun DashboardScreen(
                     NotificationPermissionCard(showOnlyWhenNeeded = true)
                 }
 
+                item {
+                    DashboardLanAddress(webAdminPort)
+                }
+
                 if (servers.isNotEmpty()) {
                     item {
                         DashboardMetricsHeader(
@@ -292,75 +284,6 @@ fun DashboardScreen(
                             runningCount = runningCount,
                             totalRamAllocatedMb = displayActiveRamMb
                         )
-                    }
-                }
-
-                if (!BuildConfig.IS_PLAY_STORE && onCloudClick != null && !isCloudLinked && !cloudIntroDismissed) {
-                    item {
-                        MineServeCard(
-                            modifier = Modifier.fillMaxWidth(),
-                            shape = ShapeDefaults.Large,
-                            containerColor = colorScheme.surfaceContainerHigh,
-                            contentPadding = PaddingValues(16.dp)
-                        ) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                    modifier = Modifier.weight(1f)
-                                ) {
-                                    Surface(
-                                        shape = ShapeDefaults.Small,
-                                        color = colorScheme.tertiaryContainer,
-                                        contentColor = colorScheme.onTertiaryContainer,
-                                        border = null
-                                    ) {
-                                        Text(
-                                            text = "NEW",
-                                            style = MaterialTheme.typography.labelSmall,
-                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
-                                        )
-                                    }
-                                    Text(
-                                        text = "Optional MineServe Cloud",
-                                        style = MaterialTheme.typography.titleSmall,
-                                        color = colorScheme.onSurface
-                                    )
-                                }
-                                IconButton(
-                                    onClick = {
-                                        cloudIntroDismissed = true
-                                        uiPrefs.edit().putBoolean("dismissed_cloud_intro_1_7_0", true).apply()
-                                    },
-                                    modifier = Modifier.size(28.dp)
-                                ) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Close,
-                                        contentDescription = "Dismiss",
-                                        tint = colorScheme.onSurfaceVariant,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                }
-                            }
-                            Spacer(modifier = Modifier.height(6.dp))
-                            val cloudPricing = remember { com.devwithzachary.mineserve.cloud.CloudPricing.current() }
-                            Text(
-                                text = "Keep hosting free on your phone - add a custom *.play.mineserve.app address, remote browser Web Admin, and encrypted cloud backups. Try Plus free for 7 days (then ${cloudPricing.plusMonthly}/mo; Pro ${cloudPricing.proMonthly}/mo).",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = colorScheme.onSurfaceVariant
-                            )
-                            Spacer(modifier = Modifier.height(10.dp))
-                            FilledTonalButton(
-                                onClick = onCloudClick,
-                                shape = ShapeDefaults.Medium
-                            ) {
-                                Text("Try Plus Free (7 Days)")
-                            }
-                        }
                     }
                 }
 

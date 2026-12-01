@@ -662,7 +662,7 @@ internal class WebAdminExtendedHandlers(
             for (i in 0 until targetIds.length()) {
                 val tid = targetIds.optString(i, "")
                 if (accessibleServerIds != null && !accessibleServerIds.contains(tid)) {
-                    return WebApiResult(403, "Forbidden", JSONObject().put("error", "Access denied to backend server $tid"))
+                    return WebApiResult(403, "Forbidden", JSONObject().put("error", "無法取得後端伺服器 $tid"))
                 }
                 val backend = allServers.firstOrNull { it.id == tid && !it.type.isProxy } ?: continue
                 routes.add(
@@ -1042,7 +1042,7 @@ internal class WebAdminExtendedHandlers(
         val logs = DiagnosticManager.captureLogcat(mode, 600)
         val checks = DiagnosticManager.runNetworkSelfTest(context)
         val zipFile = DiagnosticManager.exportDiagnosticBundle(context, logs, checks)
-            ?: return Pair(null, WebApiResult(500, "Internal Server Error", JSONObject().put("error", "Failed to export diagnostic bundle.")))
+            ?: return Pair(null, WebApiResult(500, "Internal Server Error", JSONObject().put("error", "無法匯出診斷bundle。")))
         return Pair(zipFile, null)
     }
 
@@ -1066,7 +1066,7 @@ internal class WebAdminExtendedHandlers(
                 ok(JSONObject().put("backups", arr))
             },
             onFailure = { err ->
-                WebApiResult(400, "Bad Request", JSONObject().put("error", err.message ?: "Failed to list cloud backups"))
+                WebApiResult(400, "Bad Request", JSONObject().put("error", err.message ?: "無法列出雲端備份"))
             }
         )
     }
@@ -1105,7 +1105,7 @@ internal class WebAdminExtendedHandlers(
                 onSuccess = { downloaded ->
                     val okRestore = backupRepository.restoreBackup(serverDir, downloaded)
                     if (okRestore) {
-                        ok(JSONObject().put("success", true).put("message", "Cloud snapshot restored."))
+                        ok(JSONObject().put("success", true).put("message", "雲端快照已恢復。"))
                     } else {
                         badRequest("Failed to extract cloud snapshot.")
                     }

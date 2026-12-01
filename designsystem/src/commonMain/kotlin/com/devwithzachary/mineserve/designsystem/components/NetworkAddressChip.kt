@@ -64,7 +64,7 @@ fun NetworkAddressChip(
             onCopied(address)
             if (snackbarHostState != null) {
                 scope.launch {
-                    snackbarHostState.showSnackbar("Copied $address")
+                    snackbarHostState.showSnackbar("複製 $address")
                 }
             }
         },
@@ -83,7 +83,7 @@ fun NetworkAddressChip(
             ) {
                 Icon(
                     imageVector = leadingIcon,
-                    contentDescription = if (isPublicTunnel) "Public tunnel address" else "Local LAN address",
+                    contentDescription = if (isPublicTunnel) "公開隧道地址" else "本地局域網路地址",
                     modifier = Modifier.size(15.dp)
                 )
                 Text(
@@ -100,7 +100,7 @@ fun NetworkAddressChip(
                 )
                 Icon(
                     imageVector = Icons.Rounded.ContentCopy,
-                    contentDescription = "Copy address",
+                    contentDescription = "複製地址",
                     modifier = Modifier.size(14.dp)
                 )
             }

@@ -4,10 +4,10 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class UserRole(val displayName: String, val level: Int) {
-    OWNER("Owner", 100),
-    ADMIN("Admin", 75),
-    MODERATOR("Moderator", 50),
-    VIEWER("Viewer", 10);
+    OWNER("擁有者", 100),
+    ADMIN("管理員", 75),
+    MODERATOR("版主", 50),
+    VIEWER("檢視者", 10);
 
     companion object {
         fun fromString(raw: String?): UserRole {

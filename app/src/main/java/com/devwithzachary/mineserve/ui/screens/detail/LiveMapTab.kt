@@ -144,7 +144,7 @@ fun LiveMapTab(
                                     modifier = Modifier.size(14.dp)
                                 )
                                 Text(
-                                    text = "Squaremap (2D)",
+                                    text = "方塊地圖 (2D)",
                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.SemiBold
@@ -171,7 +171,7 @@ fun LiveMapTab(
                                 )
                                 Icon(
                                     imageVector = Icons.Rounded.Settings,
-                                    contentDescription = "Edit Port",
+                                    contentDescription = "修改端口",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(12.dp)
                                 )
@@ -179,7 +179,7 @@ fun LiveMapTab(
                         }
                     } else {
                         Text(
-                            text = "Live World Map",
+                            text = "即時世界地圖",
                             color = MaterialTheme.colorScheme.onSurface,
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold
@@ -203,7 +203,7 @@ fun LiveMapTab(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Refresh,
-                                    contentDescription = "Reload",
+                                    contentDescription = "重載",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -218,7 +218,7 @@ fun LiveMapTab(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.OpenInBrowser,
-                                    contentDescription = "Open in Browser",
+                                    contentDescription = "在瀏覽器中開啟",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -243,7 +243,7 @@ fun LiveMapTab(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Delete,
-                                contentDescription = "Uninstall Squaremap",
+                                contentDescription = "移除 Squaremap",
                                 tint = MaterialTheme.colorScheme.error,
                                 modifier = Modifier.size(18.dp)
                             )
@@ -271,11 +271,11 @@ fun LiveMapTab(
                                 if (ok) {
                                     Toast.makeText(
                                         context,
-                                        "Squaremap installed! Start your server to launch the live map.",
+                                        "Squaremap 已安裝！開始伺服器以啟動活躍地圖。",
                                         Toast.LENGTH_LONG
                                     ).show()
                                 } else {
-                                    Toast.makeText(context, "Failed to download Squaremap.", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(context, "下載 Squaremap 失敗。", Toast.LENGTH_SHORT).show()
                                 }
                             }
                         }
@@ -311,7 +311,7 @@ fun LiveMapTab(
                                         modifier = Modifier.size(36.dp)
                                     )
                                     Text(
-                                        text = "Live Squaremap WebView Preview",
+                                        text = "Squaremap Web 地圖預覽",
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface
@@ -354,7 +354,7 @@ fun LiveMapTab(
                                         ) {
                                             if (request?.isForMainFrame == true) {
                                                 isWebViewLoading = false
-                                                webViewError = error?.description?.toString() ?: "Cannot connect to web map"
+                                                webViewError = error?.description?.toString() ?: "無法連接至 web 地圖"
                                             }
                                         }
                                     }
@@ -405,13 +405,13 @@ fun LiveMapTab(
                                         modifier = Modifier.size(32.dp)
                                     )
                                     Text(
-                                        text = "Connecting to Squaremap...",
+                                        text = "正在連接到 Squaremap...",
                                         style = MaterialTheme.typography.titleSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onSurface
                                     )
                                     Text(
-                                        text = "The Minecraft web map server may still be initializing tiles on port ${mapState.port}. Please wait a moment and tap Retry.",
+                                        text = "Minecraft 網頁地圖伺服器可能仍在初始化 ${mapState.port} 端口的瓦片。請稍等，並點擊重試。",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -429,7 +429,7 @@ fun LiveMapTab(
                                     ) {
                                         Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Retry Connection", fontWeight = FontWeight.Bold)
+                                        Text("重新連接", fontWeight = FontWeight.Bold)
                                     }
                                 }
                             }
@@ -464,10 +464,10 @@ fun LiveMapTab(
                     webViewRef?.stopLoading()
                     webViewRef = null
                     refreshState()
-                    Toast.makeText(context, "Squaremap uninstalled.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "Squaremap 已卸載。", Toast.LENGTH_SHORT).show()
                 } else {
                     refreshState()
-                    Toast.makeText(context, "Failed to uninstall Squaremap.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "無法卸載 Squaremap。", Toast.LENGTH_SHORT).show()
                 }
             }
         )

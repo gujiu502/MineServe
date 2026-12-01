@@ -114,7 +114,7 @@ fun BanPlayerDialog(
         confirmLabel = stringResource(R.string.players_ban),
         onConfirm = {
             if (username.isNotBlank()) {
-                onConfirm(username.trim(), reason.trim().ifBlank { "Banned by an operator." })
+                onConfirm(username.trim(), reason.trim().ifBlank { "已由管理員封鎖。" })
             }
         },
         dismissLabel = stringResource(R.string.players_dialog_cancel_btn),
@@ -158,7 +158,7 @@ fun BanIpDialog(
         confirmLabel = stringResource(R.string.players_ban),
         onConfirm = {
             if (ip.isNotBlank()) {
-                onConfirm(ip.trim(), reason.trim().ifBlank { "Banned by an operator." })
+                onConfirm(ip.trim(), reason.trim().ifBlank { "已由管理員封鎖。" })
             }
         },
         dismissLabel = stringResource(R.string.players_dialog_cancel_btn),

@@ -82,7 +82,7 @@ fun DiagnosticsScreen(
     val monoFont = LocalMineServeMonoFontFamily.current
 
     var filterMode by remember { mutableStateOf(LogFilterMode.MINESERVE_TAGS) }
-    var logText by remember { mutableStateOf(initialLogText ?: "Tap 'Refresh' to read buffered app & engine logs.") }
+    var logText by remember { mutableStateOf(initialLogText ?: "點擊「刷新」以讀取緩衝應用程式與引擎日誌。") }
     var isCapturingLogs by remember { mutableStateOf(false) }
 
     var networkResults by remember { mutableStateOf<List<DiagnosticCheckResult>>(emptyList()) }
@@ -104,14 +104,14 @@ fun DiagnosticsScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Diagnostics & Logcat",
+                        text = "診斷與 Logcat",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "返回")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -146,7 +146,7 @@ fun DiagnosticsScreen(
                             modifier = Modifier.size(22.dp)
                         )
                         Text(
-                            text = "Tunnel & Network Self-Test",
+                            text = "隧道與網路自我測試",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -154,7 +154,7 @@ fun DiagnosticsScreen(
                     }
 
                     Text(
-                        text = "Tests DNS resolution, Bore/Playit reachability, MineServe Cloud API health, and local UPnP gateway discovery.",
+                        text = "測試 DNS 解析、Bore/Playit 可達性、MineServe Cloud API 健康狀況，以及本地 UPnP 網路閘道器發現。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -182,11 +182,11 @@ fun DiagnosticsScreen(
                                 strokeWidth = 2.dp
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Running Self-Test...", fontWeight = FontWeight.Bold)
+                            Text("執行自檢測...", fontWeight = FontWeight.Bold)
                         } else {
                             Icon(Icons.Rounded.NetworkCheck, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Run Network Self-Test", fontWeight = FontWeight.Bold)
+                            Text("執行網路自檢測", fontWeight = FontWeight.Bold)
                         }
                     }
 
@@ -244,7 +244,7 @@ fun DiagnosticsScreen(
                                 modifier = Modifier.size(22.dp)
                             )
                             Text(
-                                text = "App Logcat Capture",
+                                text = "記錄日誌 (Logcat)",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -262,14 +262,14 @@ fun DiagnosticsScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Refresh,
-                                contentDescription = "Refresh Logs",
+                                contentDescription = "刷新日誌",
                                 tint = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
 
                     Text(
-                        text = "Tokens, passwords, webhook URLs, and public IPs are automatically redacted before display and export.",
+                        text = "令牌、密碼、Webhook URL 和公開 IP 均在顯示與導出前自動隱藏。",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -299,7 +299,7 @@ fun DiagnosticsScreen(
                             .heightIn(min = 160.dp, max = 280.dp)
                     ) {
                         Text(
-                            text = if (isCapturingLogs) "Capturing logcat..." else logText,
+                            text = if (isCapturingLogs) "正在捕獲 logcat..." else logText,
                             fontFamily = monoFont,
                             fontSize = 10.sp,
                             lineHeight = 14.sp,
@@ -323,10 +323,10 @@ fun DiagnosticsScreen(
                                         if (intent != null) {
                                             context.startActivity(Intent.createChooser(intent, "Share Diagnostics Bundle"))
                                         } else {
-                                            Toast.makeText(context, "Unable to open share sheet", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "無法開啟分享菜單", Toast.LENGTH_SHORT).show()
                                         }
                                     } else {
-                                        Toast.makeText(context, "Failed to create diagnostic bundle", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, "無法建立診斷打包檔", Toast.LENGTH_SHORT).show()
                                     }
                                 }
                             },
@@ -340,7 +340,7 @@ fun DiagnosticsScreen(
                         ) {
                             Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Share .zip", fontWeight = FontWeight.Bold)
+                            Text("分享 .zip", fontWeight = FontWeight.Bold)
                         }
 
                         FilledTonalButton(
@@ -352,7 +352,7 @@ fun DiagnosticsScreen(
                                     isExporting = false
                                     Toast.makeText(
                                         context,
-                                        if (savedPath != null) "Saved to $savedPath" else "Failed to save bundle",
+                                        if (savedPath != null) "已儲存至 $savedPath" else "無法保存打包檔",
                                         Toast.LENGTH_LONG
                                     ).show()
                                 }
@@ -367,7 +367,7 @@ fun DiagnosticsScreen(
                         ) {
                             Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Save .zip")
+                            Text("儲存為 .zip")
                         }
                     }
                 }

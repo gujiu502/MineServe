@@ -354,7 +354,7 @@ fun PlayerQuickActionsSection(
     }
 
     if (showKickConfirm) {
-        val reason = kickReason.trim().ifBlank { "Kicked by an operator" }
+        val reason = kickReason.trim().ifBlank { "已由管理員踢出" }
         MineServeDialog(
             onDismissRequest = { showKickConfirm = false },
             title = "${stringResource(R.string.player_action_kick)} ${target.username}?",
@@ -376,7 +376,7 @@ fun PlayerQuickActionsSection(
     }
 
     if (showBanConfirm) {
-        val reason = banReason.trim().ifBlank { "Banned by an operator" }
+        val reason = banReason.trim().ifBlank { "由操作員禁止" }
         MineServeDialog(
             onDismissRequest = { showBanConfirm = false },
             title = "${stringResource(R.string.player_action_ban)} ${target.username}?",

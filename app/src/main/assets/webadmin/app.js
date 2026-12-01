@@ -31,6 +31,21 @@
   };
 
   const $ = (id) => document.getElementById(id);
+  const serverStatusLabels = Object.freeze({
+    STOPPED: "已停止",
+    STARTING: "啟動中",
+    RUNNING: "執行中",
+    STOPPING: "停止中",
+    ERROR: "錯誤",
+    STANDBY: "待機"
+  });
+
+  const userRoleLabels = Object.freeze({
+    OWNER: "擁有者",
+    ADMIN: "管理員",
+    MODERATOR: "版主",
+    VIEWER: "檢視者"
+  });
 
   function getCssToken(name, fallback = "") {
     const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -145,7 +160,7 @@
     }
   }
 
-  function showConfirmDialog({ title = "Confirm Action", message = "", confirmText = "Confirm", destructive = false } = {}) {
+  function showConfirmDialog({ title = "確認操作", message = "", confirmText = "確認", destructive = false } = {}) {
     return new Promise((resolve) => {
       const dlg = $("m3-confirm-dialog");
       if (!dlg) { resolve(false); return; }
@@ -180,7 +195,7 @@
     });
   }
 
-  function showPromptDialog({ title = "Enter Value", message = "", placeholder = "", defaultValue = "", inputType = "text", confirmText = "Save" } = {}) {
+  function showPromptDialog({ title = "輸入值", message = "", placeholder = "", defaultValue = "", inputType = "text", confirmText = "儲存" } = {}) {
     return new Promise((resolve) => {
       const dlg = $("m3-prompt-dialog");
       const form = $("m3-prompt-form");
@@ -239,10 +254,10 @@
       } else {
         showLogin();
       }
-      throw new Error(data.error || "Session expired");
+      throw new Error(data.error || "會話已過期");
     }
     if (!res.ok) {
-      throw new Error(data.error || `Request failed (${res.status})`);
+      throw new Error(data.error || `請求失敗 (${res.status})`);
     }
     return data;
   }
@@ -279,7 +294,7 @@
     }
     const mspt = msptNum.toFixed(1);
     $("metric-tps").textContent = isRunning && typeof m.tps === "number" ? `${tps} / ${mspt}ms` : "-- / --";
-    $("metric-players").textContent = `${onlinePlayers} Online`;
+    $("metric-players").textContent = `${onlinePlayers} 位玩家在線`;
 
     const setBar = (id, pct, warnAt, errAt) => {
       const bar = $(id);
@@ -374,7 +389,7 @@
         $("current-user-avatar").textContent = uname.charAt(0).toUpperCase();
       }
       const roleEl = $("current-user-role");
-      roleEl.textContent = u.roleLabel || u.role || "User";
+      roleEl.textContent = u.roleLabel || userRoleLabels[u.role] || "使用者";
       roleEl.className = `role-badge ${u.role || "VIEWER"}`;
     }
     const canManageHost = hasPerm("MANAGE_HOST");
@@ -512,11 +527,11 @@
 
     if (display) display.textContent = formatRamValue(snapped);
     if (minEl) minEl.textContent = formatRamShort(min);
-    if (maxEl) maxEl.textContent = `${formatRamShort(max)} max`;
+    if (maxEl) maxEl.textContent = `上限 ${formatRamShort(max)}`;
     if (hintEl) {
       hintEl.textContent = bounds.totalMb
-        ? `Device Total: ${formatRamShort(bounds.totalMb)}`
-        : "Device-aware allocation";
+        ? `設備總數: ${formatRamShort(bounds.totalMb)}`
+        : "裝置感知分配";
     }
   }
 
@@ -548,7 +563,7 @@
         configureRamSlider("set-ram", parseInt($("set-ram")?.value, 10) || state.deviceRam.defaultMb);
       }
     } catch (_) {
-      $("system-info").textContent = "Host connected";
+      $("system-info").textContent = "已連線至主機";
     }
   }
 
@@ -574,7 +589,7 @@
   function renderServerList() {
     const container = $("server-list");
     if (state.servers.length === 0) {
-      container.innerHTML = `<div class="player-sub" style="padding: 8px;">No servers yet.</div>`;
+      container.innerHTML = `<div class="player-sub" style="padding: 8px;">目前沒有伺服器。</div>`;
       return;
     }
     container.innerHTML = state.servers.map((s) => `
@@ -582,7 +597,7 @@
         <span class="dot ${escapeHtml(s.status)}"></span>
         <div class="server-item-text">
           <div class="server-item-name">${escapeHtml(s.name)}</div>
-          <div class="server-item-sub">${escapeHtml(s.type)} ${escapeHtml(s.version)} :${s.port}</div>
+          <div class="server-item-sub">${escapeHtml(s.typeLabel || s.type)} ${escapeHtml(s.version)} :${s.port}</div>
         </div>
       </div>
     `).join("");
@@ -600,10 +615,10 @@
     const server = state.servers.find((s) => s.id === state.selectedServerId);
     if (!server) return;
     $("active-server-name").textContent = server.name;
-    $("active-server-meta").textContent = `${server.type} ${server.version} / Port ${server.port} / ${server.allocatedRamMb} MB`;
+    $("active-server-meta").textContent = `${server.typeLabel || server.type} ${server.version} / 連接埠 ${server.port} / ${server.allocatedRamMb} MB`;
     const badge = $("active-server-badge");
     badge.classList.remove("hidden");
-    badge.textContent = server.status;
+    badge.textContent = serverStatusLabels[server.status] || "未知狀態";
     badge.className = `status-badge ${server.status}`;
 
     const running = server.status === "RUNNING" || server.status === "STARTING";
@@ -617,7 +632,7 @@
     if (!text) return;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(() => {
-        showToast(`Copied ${label}: ${text}`);
+        showToast(`複製 ${label}: ${text}`);
       }).catch(() => {
         fallbackCopyText(text, label);
       });
@@ -635,9 +650,9 @@
     ta.select();
     try {
       document.execCommand("copy");
-      showToast(`Copied ${label}: ${text}`);
+      showToast(`複製 ${label}: ${text}`);
     } catch (_) {
-      showToast("Unable to copy to clipboard", "error");
+      showToast("無法複製至剪貼板", "error");
     }
     document.body.removeChild(ta);
   }
@@ -666,33 +681,33 @@
 
     if (publicAddress) {
       pubBtn.className = "m3-chip m3-chip--tertiary net-chip-btn";
-      badge.textContent = `${activeMethod || "Tunnel"}:`;
+      badge.textContent = `${activeMethod || "通道"}:`;
       if (net.tunnelAddress && net.directAddress && net.tunnelAddress !== net.directAddress) {
-        note.textContent = `UPnP also mapped: ${net.directAddress}`;
+        note.textContent = `UPnP 也映射了: ${net.directAddress}`;
       } else {
         note.textContent = "";
       }
     } else if (tunnelStatus === "connecting") {
       pubBtn.className = "m3-chip m3-chip--warning net-chip-btn";
-      badge.textContent = `${net.tunnelProviderLabel || "Tunnel"}: Connecting`;
-      note.textContent = net.tunnelMessage || "Establishing public tunnel...";
+      badge.textContent = `${net.tunnelProviderLabel || "通道"}: Connecting`;
+      note.textContent = net.tunnelMessage || "建立公開隧道...";
     } else if (pfStatus === "discovering") {
       pubBtn.className = "m3-chip m3-chip--warning net-chip-btn";
-      badge.textContent = "UPnP / NAT-PMP: Mapping";
-      note.textContent = net.portForwardMessage || "Mapping router port...";
+      badge.textContent = "UPnP / NAT-PMP: 映射";
+      note.textContent = net.portForwardMessage || "映射路由器端口...";
     } else if (tunnelStatus === "error") {
       pubBtn.className = "m3-chip m3-chip--error net-chip-btn";
-      badge.textContent = `${net.tunnelProviderLabel || "Tunnel"}: Error`;
-      note.textContent = net.tunnelMessage || "Tunnel connection failed";
+      badge.textContent = `${net.tunnelProviderLabel || "通道"}: Error`;
+      note.textContent = net.tunnelMessage || "隧道連接失敗";
     } else if (pfStatus === "failed") {
       pubBtn.className = "m3-chip m3-chip--error net-chip-btn";
-      badge.textContent = "Port Forward: Failed";
-      note.textContent = net.portForwardMessage || "Router mapping failed";
+      badge.textContent = "端口前向：失敗";
+      note.textContent = net.portForwardMessage || "路由器映射失敗";
     } else {
       pubBtn.className = "m3-chip m3-chip--neutral net-chip-btn";
-      badge.textContent = "Tunnel Off";
+      badge.textContent = "隧道關閉";
       if (net.firewallWarning) {
-        note.textContent = `Firewall warning: ${net.firewallWarning}`;
+        note.textContent = `防火牆警告: ${net.firewallWarning}`;
       } else {
         note.textContent = "";
       }
@@ -718,7 +733,7 @@
 
     if (!serverId) {
       disconnectServerStream();
-      $("active-server-name").textContent = "Select a Server";
+      $("active-server-name").textContent = "選取伺服器";
       $("active-server-meta").textContent = "";
       $("active-server-badge")?.classList.add("hidden");
       $("connection-strip")?.classList.add("hidden");
@@ -789,13 +804,13 @@
     if (!out) return;
     const countEl = $("console-line-count");
     if (countEl) {
-      countEl.textContent = `Live Server Console (${lines.length} lines)`;
+      countEl.textContent = `Live Server 控制台 (${lines.length} 行)`;
     }
     let nextText = lines.join("\n");
     if (!nextText.trim()) {
       const srv = state.servers.find((s) => s.id === state.selectedServerId);
       if (srv && srv.status === "STOPPED") {
-        nextText = "Server is ready. Click Start above to launch it.";
+        nextText = "伺服器已就緒，請按上方「啟動」。";
       }
     }
     if (out.textContent === nextText) return;
@@ -833,7 +848,7 @@
       const list = $("files-list");
       const files = data.files || [];
       if (files.length === 0) {
-        list.innerHTML = `<div class="player-sub" style="padding: 16px;">Empty directory - drag &amp; drop files here to upload</div>`;
+        list.innerHTML = `<div class="player-sub" style="padding: 16px;">空目錄 - 將 &amp; 拖至此處上傳</div>`;
         return;
       }
       const iconFolder = `<svg class="ms-icon ms-icon--sm ms-icon--primary" viewBox="0 0 24 24" fill="currentColor"><path d="M4 20q-.825 0-1.412-.587T2 18V6q0-.825.588-1.412T4 4h6l2 2h8q.825 0 1.413.588T22 8v10q0 .825-.587 1.413T20 20z"/></svg>`;
@@ -853,11 +868,11 @@
             <span>${escapeHtml(f.name)}</span>
           </button>
           <div class="file-meta">
-            <span>${f.isDirectory ? "Folder" : formatSize(f.sizeBytes)}</span>
-            ${!f.isDirectory ? `<a class="btn-icon" href="/api/servers/${encodeURIComponent(state.selectedServerId)}/files/download?path=${encodeURIComponent(f.relativePath)}" download title="Download">${iconDownload}</a>` : ""}
-            ${isZip ? `<button type="button" class="btn-icon file-unzip-btn" data-path="${escapeHtml(f.relativePath)}" title="Unzip Archive">${iconExtract}</button>` : ""}
-            <button type="button" class="btn-icon file-rename-btn" data-path="${escapeHtml(f.relativePath)}" data-name="${escapeHtml(f.name)}" title="Rename">${iconEdit}</button>
-            <button type="button" class="btn-icon file-del-btn" data-path="${escapeHtml(f.relativePath)}" title="Delete">${iconDelete}</button>
+            <span>${f.isDirectory ? "資料夾" : formatSize(f.sizeBytes)}</span>
+            ${!f.isDirectory ? `<a class="btn-icon" href="/api/servers/${encodeURIComponent(state.selectedServerId)}/files/download?path=${encodeURIComponent(f.relativePath)}" download title="下載">${iconDownload}</a>` : ""}
+            ${isZip ? `<button type="button" class="btn-icon file-unzip-btn" data-path="${escapeHtml(f.relativePath)}" title="解壓檔案">${iconExtract}</button>` : ""}
+            <button type="button" class="btn-icon file-rename-btn" data-path="${escapeHtml(f.relativePath)}" data-name="${escapeHtml(f.name)}" title="重新命名">${iconEdit}</button>
+            <button type="button" class="btn-icon file-del-btn" data-path="${escapeHtml(f.relativePath)}" title="刪除">${iconDelete}</button>
           </div>
         </div>
       `;
@@ -871,7 +886,7 @@
           } else if (btn.dataset.editable === "true") {
             openFileEditor(rel);
           } else {
-            showToast("Binary or large file cannot be edited in browser (use Download)", "error");
+            showToast("二進位或大文件無法在瀏覽器中編輯（請下載）", "error");
           }
         });
       });
@@ -881,10 +896,10 @@
           const rel = btn.dataset.path;
           const oldName = btn.dataset.name;
           const newName = await showPromptDialog({
-            title: "Rename Item",
-            message: `Rename "${oldName}" to:`,
+            title: "重命名項目",
+            message: `將 "${oldName}" 更名為:`,
             defaultValue: oldName,
-            confirmText: "Rename"
+            confirmText: "重新命名"
           });
           if (!newName || newName.trim() === oldName) return;
           try {
@@ -892,7 +907,7 @@
               method: "POST",
               body: JSON.stringify({ path: rel, newName: newName.trim() })
             });
-            showToast("Renamed");
+            showToast("已更名");
             loadFiles(state.currentPath);
           } catch (e) {
             showToast(e.message, "error");
@@ -904,9 +919,9 @@
         btn.addEventListener("click", async () => {
           const rel = btn.dataset.path;
           const ok = await showConfirmDialog({
-            title: "Extract Archive",
-            message: `Extract "${rel}" into the current folder?`,
-            confirmText: "Extract"
+            title: "解壓檔案",
+            message: `將 "${rel}" 解壓至當前目錄?`,
+            confirmText: "解壓"
           });
           if (!ok) return;
           try {
@@ -914,7 +929,7 @@
               method: "POST",
               body: JSON.stringify({ path: rel, deleteZipAfter: false })
             });
-            showToast(`Extracted ${res.extractedCount || 0} file(s)`);
+            showToast(`已提取 ${res.extractedCount || 0} 檔案`);
             loadFiles(state.currentPath);
           } catch (e) {
             showToast(e.message, "error");
@@ -926,9 +941,9 @@
         btn.addEventListener("click", async () => {
           const rel = btn.dataset.path;
           const ok = await showConfirmDialog({
-            title: "Delete File",
-            message: `Permanently delete "${rel}"?`,
-            confirmText: "Delete",
+            title: "刪除檔案",
+            message: `永久刪除 "${rel}"?`,
+            confirmText: "刪除",
             destructive: true
           });
           if (!ok) return;
@@ -937,7 +952,7 @@
               method: "POST",
               body: JSON.stringify({ path: rel })
             });
-            showToast("Deleted");
+            showToast("已刪除");
             if (state.editingFile === rel) {
               closeFileEditor();
             }
@@ -1054,14 +1069,14 @@
     if (filter === "online") {
       rows = online.map((name) => ({
         title: name,
-        sub: opSet.has(String(name).toLowerCase()) ? "Online - Operator" : "Online Player",
+        sub: opSet.has(String(name).toLowerCase()) ? "Online - Operator" : "線上玩家",
         isOp: opSet.has(String(name).toLowerCase()),
         kind: "online"
       }));
     } else if (filter === "ops") {
       rows = ops.map((op) => ({
         title: op.name,
-        sub: `OP Level ${op.level || 4}${op.uuid ? ` | ${op.uuid}` : ""}`,
+        sub: `OP 級別 ${op.level || 4}${op.uuid ? ` | ${op.uuid}` : ""}`,
         isOp: true,
         kind: "ops"
       }));
@@ -1075,14 +1090,14 @@
     } else if (filter === "banned") {
       rows = banned.map((b) => ({
         title: b.name,
-        sub: `${b.reason || "Banned"}${b.uuid ? ` | ${b.uuid}` : ""}`,
+        sub: `${b.reason || "已封鎖"}${b.uuid ? ` | ${b.uuid}` : ""}`,
         isOp: false,
         kind: "banned"
       }));
     } else if (filter === "bannedIps") {
       rows = bannedIps.map((b) => ({
         title: b.ip,
-        sub: b.reason || "Banned IP",
+        sub: b.reason || "封鎖 IP",
         isOp: false,
         kind: "bannedIps"
       }));
@@ -1093,7 +1108,7 @@
     }
 
     if (rows.length === 0) {
-      table.innerHTML = `<div class="empty-state" style="padding:28px 16px;"><h3>No Matching Entries</h3><p style="margin-bottom:0;">Players in this category will appear here.</p></div>`;
+      table.innerHTML = `<div class="empty-state" style="padding:28px 16px;"><h3>無匹配記錄</h3><p style="margin-bottom:0;">此類別的玩家將在此顯示。</p></div>`;
       return;
     }
 
@@ -1103,19 +1118,19 @@
       if (r.kind === "online") {
         actionsHtml = `
           ${r.isOp
-            ? `<button type="button" class="btn btn-secondary btn-sm roster-deop-btn" data-name="${escapeHtml(r.title)}">De-OP</button>`
-            : `<button type="button" class="btn btn-secondary btn-sm roster-op-btn" data-name="${escapeHtml(r.title)}">OP</button>`}
-          <button type="button" class="btn btn-ghost btn-sm roster-kick-btn" data-name="${escapeHtml(r.title)}">Kick</button>
-          <button type="button" class="btn btn-danger btn-sm roster-ban-btn" data-name="${escapeHtml(r.title)}">Ban</button>
+            ? `<button type="button" class="btn btn-secondary btn-sm roster-deop-btn" data-name="${escapeHtml(r.title)}">移除管理員</button>`
+            : `<button type="button" class="btn btn-secondary btn-sm roster-op-btn" data-name="${escapeHtml(r.title)}">設為管理員</button>`}
+          <button type="button" class="btn btn-ghost btn-sm roster-kick-btn" data-name="${escapeHtml(r.title)}">踢出</button>
+          <button type="button" class="btn btn-danger btn-sm roster-ban-btn" data-name="${escapeHtml(r.title)}">封鎖</button>
         `;
       } else if (r.kind === "ops") {
-        actionsHtml = `<button type="button" class="btn btn-ghost btn-sm roster-deop-btn" data-name="${escapeHtml(r.title)}">De-OP</button>`;
+        actionsHtml = `<button type="button" class="btn btn-ghost btn-sm roster-deop-btn" data-name="${escapeHtml(r.title)}">移除管理員</button>`;
       } else if (r.kind === "whitelist") {
-        actionsHtml = `<button type="button" class="btn btn-ghost btn-sm roster-wl-rm-btn" data-name="${escapeHtml(r.title)}">Remove</button>`;
+        actionsHtml = `<button type="button" class="btn btn-ghost btn-sm roster-wl-rm-btn" data-name="${escapeHtml(r.title)}">移除</button>`;
       } else if (r.kind === "banned") {
-        actionsHtml = `<button type="button" class="btn btn-secondary btn-sm roster-pardon-btn" data-name="${escapeHtml(r.title)}">Pardon</button>`;
+        actionsHtml = `<button type="button" class="btn btn-secondary btn-sm roster-pardon-btn" data-name="${escapeHtml(r.title)}">釋放</button>`;
       } else if (r.kind === "bannedIps") {
-        actionsHtml = `<button type="button" class="btn btn-secondary btn-sm roster-pardonip-btn" data-ip="${escapeHtml(r.title)}">Pardon IP</button>`;
+        actionsHtml = `<button type="button" class="btn btn-secondary btn-sm roster-pardonip-btn" data-ip="${escapeHtml(r.title)}">請恕 IP</button>`;
       }
       return `
         <div class="m3-table-row">
@@ -1139,7 +1154,7 @@
     });
     table.querySelectorAll(".roster-deop-btn").forEach((b) => {
       b.addEventListener("click", async () => {
-        const ok = await showConfirmDialog({ title: "Remove Operator", message: `Remove OP status from ${b.dataset.name}?`, confirmText: "De-OP" });
+        const ok = await showConfirmDialog({ title: "移除操作員", message: `從 ${b.dataset.name} 移除操作員狀態?`, confirmText: "De-OP" });
         if (ok) playerListAction("ops", { action: "remove", name: b.dataset.name });
       });
     });
@@ -1148,14 +1163,14 @@
     });
     table.querySelectorAll(".roster-kick-btn").forEach((b) => {
       b.addEventListener("click", async () => {
-        const ok = await showConfirmDialog({ title: "Kick Player", message: `Kick ${b.dataset.name} from the server?`, confirmText: "Kick", destructive: true });
-        if (ok) playerListAction("kick", { name: b.dataset.name, reason: "Kicked via Web Admin" });
+        const ok = await showConfirmDialog({ title: "踢出玩家", message: `踢出 ${b.dataset.name} 於伺服器?`, confirmText: "踢出", destructive: true });
+        if (ok) playerListAction("kick", { name: b.dataset.name, reason: "透過網頁管理員踢出" });
       });
     });
     table.querySelectorAll(".roster-ban-btn").forEach((b) => {
       b.addEventListener("click", async () => {
-        const ok = await showConfirmDialog({ title: "Ban Player", message: `Permanently ban ${b.dataset.name} from this server?`, confirmText: "Ban", destructive: true });
-        if (ok) playerListAction("ban", { action: "add", name: b.dataset.name, reason: "Banned via Web Admin" });
+        const ok = await showConfirmDialog({ title: "禁止玩家", message: `永久封鎖 ${b.dataset.name} 於此伺服器?`, confirmText: "封鎖", destructive: true });
+        if (ok) playerListAction("ban", { action: "add", name: b.dataset.name, reason: "透過網頁管理員封鎖" });
       });
     });
     table.querySelectorAll(".roster-pardon-btn").forEach((b) => {
@@ -1173,7 +1188,7 @@
         method: "POST",
         body: JSON.stringify(payload)
       });
-      showToast("Player list updated");
+      showToast("玩家清單已更新");
       await loadPlayers();
     } catch (e) {
       showToast(e.message, "error");
@@ -1308,12 +1323,12 @@
     const warningColor = getCssToken("--md-sys-color-warning");
 
     if (hist.length === 0) {
-      if (summaryEl) summaryEl.textContent = "Waiting for running server samples...";
-      if (memSummaryEl) memSummaryEl.textContent = "Waiting for running server samples...";
+      if (summaryEl) summaryEl.textContent = "等待運行伺服器樣本...";
+      if (memSummaryEl) memSummaryEl.textContent = "等待運行伺服器樣本...";
     } else {
       const latest = hist[hist.length - 1];
       if (summaryEl) {
-        summaryEl.textContent = `${hist.length} samples | CPU ${latest.cpu.toFixed(1)}% | TPS ${latest.tps.toFixed(1)} | MSPT ${latest.mspt.toFixed(1)} ms`;
+        summaryEl.textContent = `${hist.length} 樣本 | CPU ${latest.cpu.toFixed(1)}% | TPS ${latest.tps.toFixed(1)} | MSPT ${latest.mspt.toFixed(1)} ms`;
       }
       if (memSummaryEl) {
         memSummaryEl.textContent = `${latest.ramUsed} / ${latest.ramMax} MB (${latest.ramPct.toFixed(0)}%)`;
@@ -1348,8 +1363,8 @@
       $("perf-disk").textContent = formatSize(p.serverStorageBytes || 0);
       $("perf-free-disk").textContent = `${((p.freeDeviceStorageBytes || 0) / (1024 * 1024 * 1024)).toFixed(1)} GB`;
       $("perf-aikar-status").textContent = p.aikarApplied
-        ? "Aikar's G1GC flags are active on this server."
-        : "Using default JVM flags. Apply Aikar's preset for lower GC pauses.";
+        ? "Aikar's G1GC 標誌在該伺服器已啟用。"
+        : "使用預設JVM旗標。應用Aikar的設定以降低GC停頓時間。";
 
       if (p.status === "RUNNING") {
         recordPerfSample(state.selectedServerId, cpu, ramUsed, ramMax, tps, mspt);
@@ -1370,7 +1385,7 @@
       const list = $("automation-tasks-list");
       const tasks = a.scheduledTasks || [];
       if (tasks.length === 0) {
-        list.innerHTML = `<div class="player-sub" style="padding:14px;">No scheduled tasks configured.</div>`;
+        list.innerHTML = `<div class="player-sub" style="padding:14px;">尚未配置任何計劃任務。</div>`;
         return;
       }
       list.innerHTML = tasks.map((t) => `
@@ -1380,8 +1395,8 @@
             <div class="player-sub mono" style="margin-top:2px;">${escapeHtml(t.frequencyDescription)}</div>
           </div>
           <div class="player-actions">
-            <button class="btn btn-secondary btn-sm task-toggle-btn" data-id="${escapeHtml(t.id)}">${t.enabled ? "Disable" : "Enable"}</button>
-            <button class="btn btn-danger btn-sm task-del-btn" data-id="${escapeHtml(t.id)}">Delete</button>
+            <button class="btn btn-secondary btn-sm task-toggle-btn" data-id="${escapeHtml(t.id)}">${t.enabled ? "停用" : "啟用"}</button>
+            <button class="btn btn-danger btn-sm task-del-btn" data-id="${escapeHtml(t.id)}">刪除</button>
           </div>
         </div>
       `).join("");
@@ -1421,25 +1436,25 @@
     try {
       const w = await apiFetch(`/api/servers/${state.selectedServerId}/world`);
       $("world-level-name").textContent = w.levelName || "world";
-      $("world-totals").textContent = `Total Size: ${formatSize(w.totalSizeBytes || 0)} · Estimated Chunks: ${w.totalEstimatedChunks || 0}`;
+      $("world-totals").textContent = `總大小：${formatSize(w.totalSizeBytes || 0)} · 預估塊數量：${w.totalEstimatedChunks || 0}`;
       const list = $("world-dimensions-list");
       list.innerHTML = (w.dimensions || []).map((d) => `
         <div class="m3-card" style="background:var(--md-sys-color-surface-container-low);display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
           <div>
             <div style="font-size:15px;font-weight:700;">${escapeHtml(d.displayName)}</div>
             <div class="dimension-size">${d.exists ? formatSize(d.sizeBytes) : "0 B"}</div>
-            <div class="player-sub mono">${d.exists ? `${d.regionFileCount} regions | ${d.estimatedChunks} chunks` : "Not generated yet"}</div>
+            <div class="player-sub mono">${d.exists ? `${d.regionFileCount} 塊 | ${d.estimatedChunks} 塊` : "尚未生成"}</div>
           </div>
-          <button class="btn btn-danger btn-sm btn-full dim-reset-btn" data-dim="${escapeHtml(d.type)}" ${d.exists ? "" : "disabled"}>Reset ${escapeHtml(d.displayName)}</button>
+          <button class="btn btn-danger btn-sm btn-full dim-reset-btn" data-dim="${escapeHtml(d.type)}" ${d.exists ? "" : "disabled"}>重置 ${escapeHtml(d.displayName)}</button>
         </div>
       `).join("");
 
       list.querySelectorAll(".dim-reset-btn").forEach((b) => {
         b.addEventListener("click", async () => {
           const ok = await showConfirmDialog({
-            title: "Reset Dimension",
-            message: `Reset ${b.dataset.dim}? A world backup will be created automatically first.`,
-            confirmText: "Reset Dimension",
+            title: "重置地層",
+            message: `重置 ${b.dataset.dim}? 首先將世界備份自動建立。`,
+            confirmText: "重置地層",
             destructive: true
           });
           if (!ok) return;
@@ -1447,7 +1462,7 @@
             await apiFetch(`/api/servers/${state.selectedServerId}/world/reset`, {
               method: "POST", body: JSON.stringify({ dimension: b.dataset.dim, createBackup: true })
             });
-            showToast("Dimension reset complete");
+            showToast("地層重置完成");
             loadWorld();
           } catch (err) {
             showToast(err.message, "error");
@@ -1465,7 +1480,7 @@
     if (!state.selectedServerId) return;
     try {
       const p = await apiFetch(`/api/servers/${state.selectedServerId}/world/pregen`);
-      $("pregen-status-text").textContent = p.isRunning ? `${p.statusMessage} (${p.percent}%)` : (p.statusMessage || "Idle");
+      $("pregen-status-text").textContent = p.isRunning ? `${p.statusMessage} (${p.percent}%)` : (p.statusMessage || "閒置");
       $("pregen-start-btn").classList.toggle("hidden", !!p.isRunning);
       $("pregen-stop-btn").classList.toggle("hidden", !p.isRunning);
     } catch (_) {}
@@ -1478,7 +1493,7 @@
       const data = await apiFetch(`/api/servers/${state.selectedServerId}/world/regions`);
       const regions = data.regions || [];
       if (regions.length === 0) {
-        list.innerHTML = `<div class="player-sub" style="padding:14px;">No .mca region files found.</div>`;
+        list.innerHTML = `<div class="player-sub" style="padding:14px;">未找到.mca區域檔案。</div>`;
         return;
       }
       list.innerHTML = regions.map((r) => `
@@ -1487,15 +1502,15 @@
             <div class="mono"><strong>${escapeHtml(r.fileName)}</strong></div>
             <div class="player-sub mono">${escapeHtml(r.dimensionName)} | ${r.chunkCount}/1024 chunks | ${formatSize(r.sizeBytes)}</div>
           </div>
-          <button class="btn btn-danger btn-sm region-del-btn" data-dim="${escapeHtml(r.dimension)}" data-file="${escapeHtml(r.fileName)}">Delete</button>
+          <button class="btn btn-danger btn-sm region-del-btn" data-dim="${escapeHtml(r.dimension)}" data-file="${escapeHtml(r.fileName)}">刪除</button>
         </div>
       `).join("");
       list.querySelectorAll(".region-del-btn").forEach((b) => {
         b.addEventListener("click", async () => {
           const ok = await showConfirmDialog({
-            title: "Delete Region File",
-            message: `Delete ${b.dataset.file}? Stop the server first.`,
-            confirmText: "Delete",
+            title: "刪除區域檔案",
+            message: `刪除 ${b.dataset.file}? 首先停止伺服器。`,
+            confirmText: "刪除",
             destructive: true
           });
           if (!ok) return;
@@ -1503,7 +1518,7 @@
             await apiFetch(`/api/servers/${state.selectedServerId}/world/regions/delete`, {
               method: "POST", body: JSON.stringify({ dimension: b.dataset.dim, fileName: b.dataset.file })
             });
-            showToast(`Deleted ${b.dataset.file}`);
+            showToast(`已刪除 ${b.dataset.file}`);
             loadWorld();
           } catch (err) {
             showToast(err.message, "error");
@@ -1543,8 +1558,8 @@
 
       if (!m.installed) {
         const msg = m.supportsPluginsOrMods
-          ? "Squaremap is not installed on this server."
-          : "This server software does not support Squaremap.";
+          ? "此伺服器上未安裝Squaremap。"
+          : "此伺服器軟體不支援Squaremap。";
         $("livemap-status-text").textContent = msg;
         if (emptyDesc) emptyDesc.textContent = msg;
         emptyBox?.classList.remove("hidden");
@@ -1553,11 +1568,11 @@
         frame.src = "about:blank";
       } else if (m.portConflict) {
         const suggested = m.suggestedPort || 8081;
-        $("livemap-status-text").textContent = `Port conflict: Squaremap is on port ${m.port}, which is used by Web Admin.`;
+        $("livemap-status-text").textContent = `端口衝突：Squaremap正在使用端口${m.port}，該端口被Web Admin使用。`;
         emptyBox?.classList.add("hidden");
         conflictBanner.innerHTML = `
-          <span>Squaremap cannot run on port ${m.port} while the Web Admin panel is using it. Switch Squaremap to port ${suggested} and restart the Minecraft server.</span>
-          <button type="button" id="livemap-fix-port-btn" class="btn btn-primary btn-sm">Switch to Port ${suggested}</button>
+          <span>Squaremap無法在端口${m.port}運行，而Web Admin面板正使用它。請將Squaremap更換至端口${suggested}並重新啟動Minecraft伺服器。</span>
+          <button type="button" id="livemap-fix-port-btn" class="btn btn-primary btn-sm">切換至端口 ${suggested}</button>
         `;
         conflictBanner.classList.remove("hidden");
         $("livemap-fix-port-btn").addEventListener("click", async () => {
@@ -1577,7 +1592,7 @@
         conflictBanner.classList.add("hidden");
         emptyBox?.classList.add("hidden");
         const mapUrl = `${window.location.protocol}//${window.location.hostname}:${m.port}`;
-        $("livemap-status-text").textContent = `${m.pluginName} active at ${mapUrl}`;
+        $("livemap-status-text").textContent = `${m.pluginName} 正在運作於 ${mapUrl}`;
         openBtn.onclick = () => window.open(mapUrl, "_blank", "noopener");
         if (frame.src !== mapUrl) frame.src = mapUrl;
         frame.classList.remove("hidden");
@@ -1594,7 +1609,7 @@
         method: "POST",
         body: JSON.stringify({ port: Number(port) })
       });
-      showToast(`Squaremap port set to ${port}. Restart the server to apply.`);
+      showToast(`已設定Squaremap端口為 ${port}。請重啟伺服器以應用變更。`);
       loadLiveMap();
     } catch (err) {
       showToast(err.message, "error");
@@ -1641,14 +1656,14 @@
 
       if (ts.status === "connected") {
         $("tunnel-status-text").textContent = ts.panelUrl
-          ? `Connected: ${ts.fullAddress} | Panel: ${ts.panelUrl}`
-          : `Connected: ${ts.fullAddress}`;
+          ? `已連線：${ts.fullAddress}｜管理網頁：${ts.panelUrl}`
+          : `已連線：${ts.fullAddress}`;
       } else if (ts.status === "connecting") {
-        $("tunnel-status-text").textContent = ts.claimUrl ? `Connecting (Claim: ${ts.claimUrl})` : (ts.message || "Connecting...");
+        $("tunnel-status-text").textContent = ts.claimUrl ? `連接中 (請求：${ts.claimUrl})` : (ts.message || "連接...");
       } else if (ts.status === "error") {
-        $("tunnel-status-text").textContent = `Error: ${ts.errorMessage}`;
+        $("tunnel-status-text").textContent = `錯誤：${ts.errorMessage}`;
       } else {
-        $("tunnel-status-text").textContent = "Disconnected";
+        $("tunnel-status-text").textContent = "已斷線";
       }
 
       const pc = n.portForwardConfig || {};
@@ -1660,13 +1675,13 @@
       }
 
       if (ps.status === "mapped") {
-        $("pf-status-text").textContent = `Mapped: ${ps.directAddress} (${ps.gatewayName})`;
+        $("pf-status-text").textContent = `已映射：${ps.directAddress} (${ps.gatewayName})`;
       } else if (ps.status === "discovering") {
-        $("pf-status-text").textContent = ps.message || "Discovering router...";
+        $("pf-status-text").textContent = ps.message || "正在搜尋路由器...";
       } else if (ps.status === "failed") {
-        $("pf-status-text").textContent = `Failed: ${ps.reason}`;
+        $("pf-status-text").textContent = `失敗：${ps.reason}`;
       } else {
-        $("pf-status-text").textContent = n.localIp ? `Idle (Local IP: ${n.localIp})` : "Idle";
+        $("pf-status-text").textContent = n.localIp ? `閒置 (本地IP: ${n.localIp})` : "閒置";
       }
     } catch (_) {}
   }
@@ -1694,23 +1709,23 @@
       const p = await apiFetch(`/api/servers/${state.selectedServerId}/proxy`);
       const body = $("proxy-card-body");
       if (p.isProxy) {
-        $("proxy-card-title").textContent = "Proxy Network & Linked Servers";
-        $("proxy-card-desc").textContent = `Link backend servers to ${p.proxyType}. Applying writes velocity.toml / config.yml.`;
+        $("proxy-card-title").textContent = "代理網路 & 相關伺服器";
+        $("proxy-card-desc").textContent = `連結後端伺服器至 ${p.proxyType}。應用寫入 velocity.toml / config.yml。`;
         const list = p.candidates || [];
         const rows = list.length === 0
-          ? `<div class="player-sub" style="margin-bottom:10px;">No backend servers found on this device.</div>`
+          ? `<div class="player-sub" style="margin-bottom:10px;">此設備上未找到任何後端伺服器。</div>`
           : list.map((c) => `
               <label class="checkbox-label" style="display:flex;margin-bottom:6px;">
                 <input type="checkbox" class="proxy-route-chk" value="${escapeHtml(c.id)}" ${c.linked ? "checked" : ""}>
-                <span>${escapeHtml(c.name)} (${escapeHtml(c.type)} · 127.0.0.1:${c.port} · alias: ${escapeHtml(c.alias)})</span>
+                <span>${escapeHtml(c.name)} (${escapeHtml(c.type)} · 127.0.0.1:${c.port} · 別名：${escapeHtml(c.alias)})</span>
               </label>
             `).join("");
         body.innerHTML = `
-          <label class="checkbox-label" style="margin-bottom:10px;"><input type="checkbox" id="proxy-online-mode" ${p.onlineMode ? "checked" : ""}><span>Proxy Online Mode (Mojang Auth)</span></label>
+          <label class="checkbox-label" style="margin-bottom:10px;"><input type="checkbox" id="proxy-online-mode" ${p.onlineMode ? "checked" : ""}><span>代理線上模式 (Mojang認證)</span></label>
           <div style="margin-bottom:10px;">${rows}</div>
           <div class="player-actions">
-            <button type="button" id="proxy-apply-btn" class="btn btn-primary btn-sm">Apply Proxy Config</button>
-            <button type="button" id="proxy-bind-btn" class="btn btn-secondary btn-sm">Apply &amp; Bind Backends to 127.0.0.1</button>
+            <button type="button" id="proxy-apply-btn" class="btn btn-primary btn-sm">應用代理設定</button>
+            <button type="button" id="proxy-bind-btn" class="btn btn-secondary btn-sm">將 &amp; 的後端伺服器連接到127.0.0.1</button>
           </div>
         `;
         const saveProxy = async (bindLoopback) => {
@@ -1723,16 +1738,16 @@
               bindBackendsLoopback: bindLoopback
             })
           });
-          showToast(bindLoopback ? "Proxy config applied and backends bound to 127.0.0.1" : "Proxy config applied");
+          showToast(bindLoopback ? "已應用代理設定，並成功將後端伺服器綁定至127.0.0.1" : "代理設定已應用");
         };
         $("proxy-apply-btn").addEventListener("click", () => saveProxy(false).catch((e) => showToast(e.message, "error")));
         $("proxy-bind-btn").addEventListener("click", () => saveProxy(true).catch((e) => showToast(e.message, "error")));
       } else {
-        $("proxy-card-title").textContent = "Internal Loopback Binding (Proxy Backend)";
-        $("proxy-card-desc").textContent = "Bind server-ip to 127.0.0.1 and set online-mode=false so only Velocity or BungeeCord can reach this server.";
+        $("proxy-card-title").textContent = "內部迴路網路綁定（代理後端）";
+        $("proxy-card-desc").textContent = "將伺服器IP地址綁定至127.0.0.1，並設置online-mode=false，使僅Velocity或BungeeCord可連接此伺服器。";
         body.innerHTML = `
-          <label class="checkbox-label" style="margin-bottom:10px;"><input type="checkbox" id="backend-loopback-chk" ${p.loopbackOnly ? "checked" : ""}><span>Bind strictly to 127.0.0.1 (Proxy Backend Mode)</span></label>
-          <button type="button" id="backend-loopback-save" class="btn btn-primary btn-sm">Save Loopback Mode</button>
+          <label class="checkbox-label" style="margin-bottom:10px;"><input type="checkbox" id="backend-loopback-chk" ${p.loopbackOnly ? "checked" : ""}><span>嚴格綁定至127.0.0.1（代理後端模式）</span></label>
+          <button type="button" id="backend-loopback-save" class="btn btn-primary btn-sm">儲存迴路網路模式</button>
         `;
         $("backend-loopback-save").addEventListener("click", async () => {
           try {
@@ -1740,7 +1755,7 @@
               method: "POST",
               body: JSON.stringify({ loopbackOnly: $("backend-loopback-chk").checked })
             });
-            showToast("Loopback binding updated");
+            showToast("迴路網路綁定已更新");
           } catch (e) {
             showToast(e.message, "error");
           }
@@ -1756,21 +1771,21 @@
       const list = $("backups-list");
       const backups = data.backups || [];
       if (backups.length === 0) {
-        list.innerHTML = `<div class="player-sub" style="padding:14px;">No backups yet.</div>`;
+        list.innerHTML = `<div class="player-sub" style="padding:14px;">尚未備份。</div>`;
       } else {
         const canManageBackups = hasPerm("SERVER_BACKUPS_MANAGE");
         list.innerHTML = backups.map((b) => `
         <div class="m3-table-row">
           <div>
             <div class="mono"><strong>${escapeHtml(b.fileName)}</strong></div>
-            <div class="player-sub mono">${b.isWorldOnly ? "World Only" : "Full Server"} | ${formatSize(b.sizeBytes)} | ${new Date(b.timestamp).toLocaleString()}</div>
+            <div class="player-sub mono">${b.isWorldOnly ? "僅主世界" : "完整伺服器"} | ${formatSize(b.sizeBytes)} | ${new Date(b.timestamp).toLocaleString()}</div>
           </div>
           <div class="player-actions">
-            <a class="btn btn-secondary btn-sm" href="/api/servers/${state.selectedServerId}/backups/download?file=${encodeURIComponent(b.fileName)}" download>Download</a>
+            <a class="btn btn-secondary btn-sm" href="/api/servers/${state.selectedServerId}/backups/download?file=${encodeURIComponent(b.fileName)}" download>下載</a>
             ${canManageBackups ? `
-              <button class="btn btn-secondary btn-sm backup-cloud-upload-btn" data-file="${escapeHtml(b.fileName)}">Cloud Sync</button>
-              <button class="btn btn-ghost btn-sm backup-restore-btn" data-file="${escapeHtml(b.fileName)}">Restore</button>
-              <button class="btn btn-danger btn-sm backup-del-btn" data-file="${escapeHtml(b.fileName)}">Delete</button>
+              <button class="btn btn-secondary btn-sm backup-cloud-upload-btn" data-file="${escapeHtml(b.fileName)}">雲同步</button>
+              <button class="btn btn-ghost btn-sm backup-restore-btn" data-file="${escapeHtml(b.fileName)}">還原</button>
+              <button class="btn btn-danger btn-sm backup-del-btn" data-file="${escapeHtml(b.fileName)}">刪除</button>
             ` : ""}
           </div>
         </div>
@@ -1779,18 +1794,18 @@
         list.querySelectorAll(".backup-cloud-upload-btn").forEach((b) => {
           b.addEventListener("click", async () => {
             b.disabled = true;
-            b.textContent = "Uploading...";
+            b.textContent = "上傳中…";
             try {
               await apiFetch(`/api/servers/${state.selectedServerId}/backups/cloud/upload`, {
                 method: "POST", body: JSON.stringify({ fileName: b.dataset.file })
               });
-              showToast("Uploaded to MineServe Cloud");
+              showToast("已上傳至MineServe雲端");
               loadCloudBackups();
             } catch (err) {
               showToast(err.message, "error");
             } finally {
               b.disabled = false;
-              b.textContent = "Cloud Sync";
+              b.textContent = "同步至雲端";
             }
           });
         });
@@ -1798,16 +1813,16 @@
         list.querySelectorAll(".backup-restore-btn").forEach((b) => {
           b.addEventListener("click", async () => {
             const ok = await showConfirmDialog({
-              title: "Restore Backup",
-              message: `Restore "${b.dataset.file}"? Stop the server first.`,
-              confirmText: "Restore"
+              title: "恢復備份",
+              message: `恢復「${b.dataset.file}」？請先停止伺服器。`,
+              confirmText: "還原"
             });
             if (!ok) return;
             try {
               await apiFetch(`/api/servers/${state.selectedServerId}/backups/restore`, {
                 method: "POST", body: JSON.stringify({ fileName: b.dataset.file })
               });
-              showToast("Backup restored");
+              showToast("備份已恢復");
             } catch (err) {
               showToast(err.message, "error");
             }
@@ -1816,9 +1831,9 @@
         list.querySelectorAll(".backup-del-btn").forEach((b) => {
           b.addEventListener("click", async () => {
             const ok = await showConfirmDialog({
-              title: "Delete Backup",
-              message: `Delete backup "${b.dataset.file}"?`,
-              confirmText: "Delete",
+              title: "刪除備份",
+              message: `刪除備份「${b.dataset.file}」？`,
+              confirmText: "刪除",
               destructive: true
             });
             if (!ok) return;
@@ -1826,7 +1841,7 @@
               await apiFetch(`/api/servers/${state.selectedServerId}/backups/delete`, {
                 method: "POST", body: JSON.stringify({ fileName: b.dataset.file })
               });
-              showToast("Backup deleted");
+              showToast("備份已刪除");
               loadBackups();
             } catch (err) {
               showToast(err.message, "error");
@@ -1850,9 +1865,9 @@
     try {
       const data = await apiFetch(`/api/servers/${state.selectedServerId}/backups/cloud`);
       const items = data.backups || [];
-      statusEl.textContent = "Remote encrypted snapshots stored in MineServe Cloud (R2).";
+      statusEl.textContent = "遠程加密快照儲存在 MineServe Cloud (R2)。";
       if (items.length === 0) {
-        list.innerHTML = `<div class="player-sub" style="padding:14px;">No cloud snapshots for this server yet.</div>`;
+        list.innerHTML = `<div class="player-sub" style="padding:14px;">此伺服器尚未有雲同步快照。</div>`;
         return;
       }
       list.innerHTML = items.map((b) => `
@@ -1862,8 +1877,8 @@
             <div class="player-sub mono">${formatSize(b.sizeBytes)} | ${b.createdAtEpochMs ? new Date(b.createdAtEpochMs).toLocaleString() : b.status}</div>
           </div>
           <div class="player-actions">
-            <button class="btn btn-secondary btn-sm cloud-restore-btn" data-id="${escapeHtml(b.backupId)}" data-file="${escapeHtml(b.fileName)}">Restore</button>
-            <button class="btn btn-danger btn-sm cloud-del-btn" data-id="${escapeHtml(b.backupId)}">Delete</button>
+            <button class="btn btn-secondary btn-sm cloud-restore-btn" data-id="${escapeHtml(b.backupId)}" data-file="${escapeHtml(b.fileName)}">還原</button>
+            <button class="btn btn-danger btn-sm cloud-del-btn" data-id="${escapeHtml(b.backupId)}">刪除</button>
           </div>
         </div>
       `).join("");
@@ -1871,23 +1886,23 @@
       list.querySelectorAll(".cloud-restore-btn").forEach((b) => {
         b.addEventListener("click", async () => {
           const ok = await showConfirmDialog({
-            title: "Restore Cloud Snapshot",
-            message: `Download and restore cloud snapshot "${b.dataset.file}"? Stop the server first.`,
-            confirmText: "Restore"
+            title: "恢復雲同步快照",
+            message: `下載並恢復雲同步快照「${b.dataset.file}」？請先停止伺服器。`,
+            confirmText: "還原"
           });
           if (!ok) return;
           b.disabled = true;
-          b.textContent = "Restoring...";
+          b.textContent = "還原中…";
           try {
             await apiFetch(`/api/servers/${state.selectedServerId}/backups/cloud/restore`, {
               method: "POST", body: JSON.stringify({ backupId: b.dataset.id, fileName: b.dataset.file })
             });
-            showToast("Cloud snapshot restored");
+            showToast("雲同步快照已恢復");
           } catch (err) {
             showToast(err.message, "error");
           } finally {
             b.disabled = false;
-            b.textContent = "Restore";
+            b.textContent = "還原";
           }
         });
       });
@@ -1895,9 +1910,9 @@
       list.querySelectorAll(".cloud-del-btn").forEach((b) => {
         b.addEventListener("click", async () => {
           const ok = await showConfirmDialog({
-            title: "Delete Cloud Snapshot",
-            message: "Delete this cloud snapshot from MineServe Cloud?",
-            confirmText: "Delete",
+            title: "刪除雲同步快照",
+            message: "從MineServe Cloud刪除此雲同步快照嗎？",
+            confirmText: "刪除",
             destructive: true
           });
           if (!ok) return;
@@ -1905,7 +1920,7 @@
             await apiFetch(`/api/servers/${state.selectedServerId}/backups/cloud/delete`, {
               method: "POST", body: JSON.stringify({ backupId: b.dataset.id })
             });
-            showToast("Cloud snapshot deleted");
+            showToast("雲同步快照已被刪除");
             loadCloudBackups();
           } catch (err) {
             showToast(err.message, "error");
@@ -1913,8 +1928,8 @@
         });
       });
     } catch (err) {
-      statusEl.textContent = err.message || "Sign in to MineServe Cloud in the Android app to view remote snapshots.";
-      list.innerHTML = `<div class="player-sub">MineServe Cloud snapshots unavailable.</div>`;
+      statusEl.textContent = err.message || "請登入MineServe Cloud在Android應用程式中查看遠端快照。";
+      list.innerHTML = `<div class="player-sub">MineServe Cloud備份不可用。</div>`;
     }
   }
 
@@ -1939,7 +1954,7 @@
       return `${p.name} ${p.fileName}`.toLowerCase().includes(q);
     });
     if (items.length === 0) {
-      list.innerHTML = `<div class="player-sub" style="padding:14px;">${q ? "No matching plugins or mods." : "No plugins or mods installed."}</div>`;
+      list.innerHTML = `<div class="player-sub" style="padding:14px;">${q ? "無匹配的模組或外掛。" : "未安裝任何模組或外掛。"}</div>`;
       return;
     }
     list.innerHTML = items.map((p) => `
@@ -1947,13 +1962,13 @@
         <div style="min-width:0;flex:1;">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <strong>${escapeHtml(p.name)}</strong>
-            <span class="m3-chip ${p.enabled ? "m3-chip--primary" : "m3-chip--neutral"}">${p.enabled ? "Enabled" : "Disabled"}</span>
+            <span class="m3-chip ${p.enabled ? "m3-chip--primary" : "m3-chip--neutral"}">${p.enabled ? "已啟用" : "已停用"}</span>
           </div>
           <div class="player-sub mono" style="margin-top:2px;word-break:break-all;">${escapeHtml(p.fileName)} | ${formatSize(p.sizeBytes)}</div>
         </div>
         <div class="player-actions">
-          <button class="btn btn-secondary btn-sm plug-toggle-btn" data-file="${escapeHtml(p.fileName)}">${p.enabled ? "Disable" : "Enable"}</button>
-          <button class="btn btn-danger btn-sm plug-del-btn" data-file="${escapeHtml(p.fileName)}">Delete</button>
+          <button class="btn btn-secondary btn-sm plug-toggle-btn" data-file="${escapeHtml(p.fileName)}">${p.enabled ? "停用" : "啟用"}</button>
+          <button class="btn btn-danger btn-sm plug-del-btn" data-file="${escapeHtml(p.fileName)}">刪除</button>
         </div>
       </div>
     `).join("");
@@ -1973,9 +1988,9 @@
     list.querySelectorAll(".plug-del-btn").forEach((b) => {
       b.addEventListener("click", async () => {
         const ok = await showConfirmDialog({
-          title: "Delete Add-on",
-          message: `Delete "${b.dataset.file}" from this server?`,
-          confirmText: "Delete",
+          title: "刪除附加模組",
+          message: `從此伺服器刪除「${b.dataset.file}」？`,
+          confirmText: "刪除",
           destructive: true
         });
         if (!ok) return;
@@ -2006,7 +2021,7 @@
     grid.innerHTML = (state.softwareTypes || []).map((t) => `
       <button type="button" class="software-tile ${t.name === selectedType ? "active" : ""}" data-sw-type="${escapeHtml(t.name)}">
         <span class="software-tile-title">${escapeHtml(t.displayName)}</span>
-        <span class="software-tile-desc">${escapeHtml(t.description || t.category || "Server Software")}</span>
+        <span class="software-tile-desc">${escapeHtml(t.description || t.category || "伺服器軟體")}</span>
       </button>
     `).join("");
     grid.querySelectorAll(".software-tile").forEach((tile) => {
@@ -2054,7 +2069,7 @@
   async function loadVersionsForType(type) {
     const sel = $("create-version");
     const quick = $("create-quick-versions");
-    sel.innerHTML = `<option value="">Loading versions...</option>`;
+    sel.innerHTML = `<option value="">載入版本...</option>`;
     if (quick) quick.innerHTML = "";
     sel.disabled = true;
     try {
@@ -2084,13 +2099,13 @@
     while (true) {
       await new Promise((r) => setTimeout(r, 700));
       const job = await apiFetch(`/api/servers/jobs/${encodeURIComponent(jobId)}`);
-      $("create-progress-msg").textContent = job.message || "Working...";
+      $("create-progress-msg").textContent = job.message || "正在運作...";
       $("create-progress-pct").textContent = `${job.progress || 0}%`;
       $("create-progress-fill").style.width = `${job.progress || 0}%`;
 
       if (job.status === "done") {
         closeDialog("create-modal");
-        showToast("Server created! Click the green Start button above to launch it.");
+        showToast("伺服器已建立！請點擊上方綠色啟動按鈕以啟動伺服器。");
         await loadServers();
         if (job.serverId) selectServer(job.serverId);
         const startBtn = $("btn-start");
@@ -2103,7 +2118,7 @@
         return;
       }
       if (job.status === "error") {
-        throw new Error(job.message || "Server creation failed");
+        throw new Error(job.message || "伺服器創建失敗");
       }
     }
   }
@@ -2123,34 +2138,35 @@
       if (c.isLinked) {
         const usedMb = ((c.storageUsedBytes || 0) / (1024 * 1024)).toFixed(1);
         const quotaGb = ((c.storageQuotaBytes || 0) / (1024 * 1024 * 1024)).toFixed(0);
-        $("cloud-status-summary").textContent = `Signed in as ${c.email || "user"} · Tier: ${c.tier} · Cloud Storage: ${usedMb} MB / ${quotaGb} GB · Active Subdomains: ${(c.activeSubdomains || []).join(", ") || "none"}`;
-        if (badge) badge.textContent = `${c.tier || "FREE"} PLAN`;
+        const tierLabel = !c.tier || c.tier === "FREE" ? "免費" : c.tier;
+        $("cloud-status-summary").textContent = `登入帳號：${c.email || "使用者"} · 方案：${tierLabel} · 雲儲存：${usedMb} MB / ${quotaGb} GB · 活躍子域名：${(c.activeSubdomains || []).join(", ") || "無"}`;
+        if (badge) badge.textContent = `${tierLabel}方案`;
         if (sidebarBadge) {
-          sidebarBadge.textContent = String(c.tier || "FREE").toUpperCase();
+          sidebarBadge.textContent = tierLabel;
           sidebarBadge.classList.remove("hidden");
         }
         signinBox?.classList.add("hidden");
         logoutBtn?.classList.remove("hidden");
       } else {
-        $("cloud-status-summary").textContent = "Your host runs Minecraft servers 100% free forever (with Bore, Playit.gg, UPnP, and local/WebDAV backups). MineServe Cloud is an optional add-on that adds custom *.play.mineserve.app addresses, remote browser Web Admin from anywhere, and encrypted Cloudflare R2 backups.";
-        if (badge) badge.textContent = "OPTIONAL ADD-ON";
+        $("cloud-status-summary").textContent = "登入以連結此伺服器至您的 MineServe Cloud 帳戶。";
+        if (badge) badge.textContent = "未登入";
         sidebarBadge?.classList.add("hidden");
         signinBox?.classList.remove("hidden");
         logoutBtn?.classList.add("hidden");
       }
       syncCloudUnlinkedCallouts();
     } catch (err) {
-      $("cloud-status-summary").textContent = err.message || "Unable to load cloud status.";
+      $("cloud-status-summary").textContent = err.message || "無法載入雲端狀態。";
     }
   }
 
   function renderWhatsNewModal(data) {
     if (!data) return;
-    if ($("whatsnew-title")) $("whatsnew-title").textContent = data.headline || "What's New in MineServe";
+    if ($("whatsnew-title")) $("whatsnew-title").textContent = data.headline || "MineServe 最新消息";
     if ($("whatsnew-version-badge")) $("whatsnew-version-badge").textContent = data.displayVersion || "v1.8";
     if ($("whatsnew-subtitle")) $("whatsnew-subtitle").textContent = data.subtitle || "";
     if ($("open-whatsnew-from-settings-btn")) {
-      $("open-whatsnew-from-settings-btn").textContent = `What's New in ${data.displayVersion || "v1.8"}`;
+      $("open-whatsnew-from-settings-btn").textContent = `MineServe 新聞 ${data.displayVersion || "v1.8"}`;
     }
     const showEnabled = data.showOnUpdateEnabled !== false;
     if ($("settings-whatsnew-autoshow")) $("settings-whatsnew-autoshow").checked = showEnabled;
@@ -2167,7 +2183,7 @@
             </div>
             <div class="player-sub" style="line-height:1.55;margin-bottom:10px;">${escapeHtml(f.summary || "")}</div>
             <div class="m3-card" style="background:var(--md-sys-color-surface-container);padding:10px 12px;">
-              <div style="font-size:11px;font-weight:700;color:var(--md-sys-color-primary);text-transform:uppercase;margin-bottom:6px;">Where to find it</div>
+              <div style="font-size:11px;font-weight:700;color:var(--md-sys-color-primary);text-transform:uppercase;margin-bottom:6px;">如何找到它</div>
               <ol style="margin:0;padding-left:18px;font-size:12px;color:var(--md-sys-color-on-surface);line-height:1.6;">
                 ${(f.stepsToFind || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
               </ol>
@@ -2291,7 +2307,7 @@
             method: "POST",
             body: JSON.stringify({ command: cmd })
           });
-          showToast(`Sent: ${cmd}`);
+          showToast(`已傳送：${cmd}`);
           setTimeout(loadConsole, 200);
         } catch (err) {
           showToast(err.message, "error");
@@ -2304,7 +2320,7 @@
       if (!state.selectedServerId) return;
       try {
         await apiFetch(`/api/servers/${state.selectedServerId}/start`, { method: "POST" });
-        showToast("Start requested");
+        showToast("啟動請求");
         loadServerDetails();
       } catch (err) {
         showToast(err.message, "error");
@@ -2314,7 +2330,7 @@
       if (!state.selectedServerId) return;
       try {
         await apiFetch(`/api/servers/${state.selectedServerId}/stop`, { method: "POST" });
-        showToast("Stop requested");
+        showToast("停止請求");
         loadServerDetails();
       } catch (err) {
         showToast(err.message, "error");
@@ -2324,7 +2340,7 @@
       if (!state.selectedServerId) return;
       try {
         await apiFetch(`/api/servers/${state.selectedServerId}/restart`, { method: "POST" });
-        showToast("Restart requested");
+        showToast("重新啟動請求");
         loadServerDetails();
       } catch (err) {
         showToast(err.message, "error");
@@ -2403,7 +2419,7 @@
           method: "POST",
           body: JSON.stringify({ path: state.editingFile, content: $("editor-textarea").value })
         });
-        showToast("File saved");
+        showToast("檔案儲存成功");
       } catch (err) {
         showToast(err.message, "error");
       }
@@ -2451,7 +2467,7 @@
             }
           })
         });
-        showToast("Settings saved");
+        showToast("設定儲存成功");
         await loadServers();
         await loadServerDetails();
       } catch (err) {
@@ -2463,15 +2479,15 @@
       if (!state.selectedServerId) return;
       const srv = state.servers.find((s) => s.id === state.selectedServerId);
       const ok = await showConfirmDialog({
-        title: "Delete Server",
-        message: `Delete server "${srv?.name || state.selectedServerId}"? This removes all world data permanently.`,
-        confirmText: "Delete Server",
+        title: "刪除伺服器",
+        message: `刪除伺服器 "${srv?.name || state.selectedServerId}"？此操作將永久清除所有世界資料。`,
+        confirmText: "刪除伺服器",
         destructive: true
       });
       if (!ok) return;
       try {
         await apiFetch(`/api/servers/${state.selectedServerId}/delete`, { method: "POST" });
-        showToast("Server deleted");
+        showToast("伺服器已刪除");
         selectServer(null);
         await loadServers();
       } catch (err) {
@@ -2486,7 +2502,7 @@
         if (!input) return;
         const show = input.type === "password";
         input.type = show ? "text" : "password";
-        btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+        btn.setAttribute("aria-label", show ? "隱藏密碼" : "顯示密碼");
       });
     });
 
@@ -2522,7 +2538,7 @@
       btn.addEventListener("click", async () => {
         const target = ($("player-quick-target")?.value || "").trim();
         if (!target) {
-          showToast("Enter a player username or IP address first", "error");
+          showToast("請先輸入玩家名稱或 IP 地址", "error");
           return;
         }
         const act = btn.dataset.playerQuick;
@@ -2530,16 +2546,16 @@
         else if (act === "deop") await playerListAction("ops", { action: "remove", name: target });
         else if (act === "whitelist") await playerListAction("whitelist", { action: "add", name: target });
         else if (act === "kick") {
-          const ok = await showConfirmDialog({ title: "Kick Player", message: `Kick ${target} from the server?`, confirmText: "Kick", destructive: true });
-          if (ok) await playerListAction("kick", { name: target, reason: "Kicked via Web Admin" });
+          const ok = await showConfirmDialog({ title: "踢出玩家", message: `踢出 ${target} 於伺服器?`, confirmText: "踢出", destructive: true });
+          if (ok) await playerListAction("kick", { name: target, reason: "透過網頁管理員踢出" });
         } else if (act === "ban") {
-          const ok = await showConfirmDialog({ title: "Ban Player", message: `Permanently ban ${target}?`, confirmText: "Ban", destructive: true });
-          if (ok) await playerListAction("ban", { action: "add", name: target, reason: "Banned via Web Admin" });
+          const ok = await showConfirmDialog({ title: "禁止玩家", message: `永久封禁 ${target}?`, confirmText: "封鎖", destructive: true });
+          if (ok) await playerListAction("ban", { action: "add", name: target, reason: "透過網頁管理員封鎖" });
         } else if (act === "pardon") {
           await playerListAction("ban", { action: "remove", name: target });
         } else if (act === "banip") {
-          const ok = await showConfirmDialog({ title: "Ban IP Address", message: `Ban IP address ${target}?`, confirmText: "Ban IP", destructive: true });
-          if (ok) await playerListAction("ban-ip", { action: "add", ip: target, reason: "Banned IP via Web Admin" });
+          const ok = await showConfirmDialog({ title: "封禁IP地址", message: `封鎖 IP 地址 ${target}?`, confirmText: "封鎖IP", destructive: true });
+          if (ok) await playerListAction("ban-ip", { action: "add", ip: target, reason: "透過 Web 管理員封鎖 IP" });
         }
         $("player-quick-target").value = "";
       });
@@ -2553,7 +2569,7 @@
     $("world-seed-copy-btn")?.addEventListener("click", () => {
       const seed = ($("world-seed-input")?.value || "").trim();
       if (!seed) {
-        showToast("World seed is random (empty)", "error");
+        showToast("世界種子為隨機（空）", "error");
         return;
       }
       copyTextToClipboard(seed, "world seed");
@@ -2578,7 +2594,7 @@
       if (!state.selectedServerId) return;
       try {
         await apiFetch(`/api/servers/${state.selectedServerId}/performance/aikar`, { method: "POST" });
-        showToast("Aikar's G1GC flags applied");
+        showToast("已應用 Aikar's G1GC 標記");
         loadPerformance();
       } catch (err) {
         showToast(err.message, "error");
@@ -2597,7 +2613,7 @@
             autoWakeOnPing: $("auto-wake-ping").checked
           })
         });
-        showToast("Automation settings saved");
+        showToast("自動化設定儲存成功");
       } catch (err) {
         showToast(err.message, "error");
       }
@@ -2619,7 +2635,7 @@
         });
         $("task-name").value = "";
         $("task-cmd").value = "";
-        showToast("Scheduled task added");
+        showToast("已新增計劃任務");
         loadAutomation();
       } catch (err) {
         showToast(err.message, "error");
@@ -2636,14 +2652,14 @@
       if (!state.selectedServerId) return;
       const btn = $("world-export-btn");
       btn.disabled = true;
-      btn.textContent = "Exporting...";
+      btn.textContent = "匯出中…";
       try {
         const res = await fetch(`/api/servers/${state.selectedServerId}/world/export`, {
           credentials: "same-origin"
         });
         if (!res.ok) {
           const errJson = await res.json().catch(() => ({}));
-          throw new Error(errJson.error || `Export failed (${res.status})`);
+          throw new Error(errJson.error || `匯出失敗 (${res.status})`);
         }
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
@@ -2654,12 +2670,12 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast("World exported!");
+        showToast("世界已匯出！");
       } catch (err) {
         showToast(err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Export World (.zip)";
+        btn.textContent = "匯出世界（.zip）";
       }
     });
 
@@ -2672,7 +2688,7 @@
       const createBackup = $("world-import-backup").checked;
       const btn = $("world-import-btn");
       btn.disabled = true;
-      btn.textContent = "Importing...";
+      btn.textContent = "匯入中…";
       try {
         const res = await fetch(`/api/servers/${state.selectedServerId}/world/import?createBackup=${createBackup}`, {
           method: "POST",
@@ -2681,15 +2697,15 @@
           body: file
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || `Import failed (${res.status})`);
-        showToast(data.message || "World imported successfully!");
+        if (!res.ok) throw new Error(data.error || `匯入失敗 (${res.status})`);
+        showToast(data.message || "世界已成功匯入！");
         fileInput.value = "";
         loadWorld();
       } catch (err) {
         showToast(err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Import World";
+        btn.textContent = "匯入世界";
       }
     });
 
@@ -2700,15 +2716,15 @@
       const pruneEnd = $("prune-end").checked;
       const createBackup = $("prune-backup").checked;
       const ok = await showConfirmDialog({
-        title: "Run Chunk Pruner",
-        message: "Delete uninhabited chunks using the selected threshold? Stop the server first.",
-        confirmText: "Run Pruner",
+        title: "運行塊體壓縮",
+        message: "使用所選閾值刪除無人居住的塊？請先停止伺服器。",
+        confirmText: "執行 Pruner",
         destructive: true
       });
       if (!ok) return;
       const btn = $("optimize-world-btn");
       btn.disabled = true;
-      btn.textContent = "Pruning...";
+      btn.textContent = "修剪中…";
       try {
         const res = await apiFetch(`/api/servers/${state.selectedServerId}/world/optimize`, {
           method: "POST",
@@ -2716,13 +2732,13 @@
         });
         const summary = `Scanned ${res.regionsScanned} regions (${res.scannedChunks || 0} chunks), pruned ${res.chunksPruned} chunks, freed ${formatSize(res.bytesSaved || 0)} (${res.percentFreed || 0}%).`;
         $("prune-last-result").textContent = summary;
-        showToast(`Pruned ${res.chunksPruned} chunks (${formatSize(res.bytesSaved || 0)} freed)`);
+        showToast(`已清理 ${res.chunksPruned} 塊 (${formatSize(res.bytesSaved || 0)} 已釋放)`);
         loadWorld();
       } catch (err) {
         showToast(err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Run Chunk Pruner";
+        btn.textContent = "修剪區塊";
       }
     });
 
@@ -2733,10 +2749,10 @@
 
     $("livemap-install-btn").addEventListener("click", async () => {
       if (!state.selectedServerId) return;
-      showToast("Installing Squaremap...");
+      showToast("正在安裝 Squaremap...");
       try {
         await apiFetch(`/api/servers/${state.selectedServerId}/livemap/install`, { method: "POST" });
-        showToast("Squaremap installed! Restart server to activate.");
+        showToast("Squaremap 已安裝！請重新啟動伺服器以啟用。");
         loadLiveMap();
       } catch (err) {
         showToast(err.message, "error");
@@ -2745,15 +2761,15 @@
     $("livemap-uninstall-btn").addEventListener("click", async () => {
       if (!state.selectedServerId) return;
       const ok = await showConfirmDialog({
-        title: "Uninstall Squaremap",
-        message: "Remove Squaremap plugin/mod from this server?",
-        confirmText: "Uninstall",
+        title: "移除 Squaremap",
+        message: "從此伺服器移除 Squaremap 外掛/模組？",
+        confirmText: "解除安裝",
         destructive: true
       });
       if (!ok) return;
       try {
         await apiFetch(`/api/servers/${state.selectedServerId}/livemap/uninstall`, { method: "POST" });
-        showToast("Squaremap removed");
+        showToast("Squaremap 已移除");
         loadLiveMap();
       } catch (err) {
         showToast(err.message, "error");
@@ -2777,7 +2793,7 @@
             cloudDomain: $("net-cloud-domain").value
           })
         });
-        showToast(action === "start" ? "Tunnel starting..." : (action === "stop" ? "Tunnel stopped" : "Tunnel settings saved"));
+        showToast(action === "start" ? "隧道正在啟動..." : (action === "stop" ? "隧道已停止" : "隧道設定已儲存"));
         setTimeout(loadNetwork, 400);
       } catch (err) {
         showToast(err.message, "error");
@@ -2800,7 +2816,7 @@
             autoForward: $("net-pf-auto").checked
           })
         });
-        showToast(action === "start" ? "Mapping router port..." : (action === "stop" ? "Port released" : "Port forwarding settings saved"));
+        showToast(action === "start" ? "映射路由器端口..." : (action === "stop" ? "端口釋放" : "端口映射設定已儲存"));
         setTimeout(loadNetwork, 400);
       } catch (err) {
         showToast(err.message, "error");
@@ -2828,7 +2844,7 @@
             includePlayerSkins: $("discord-skins").checked
           })
         });
-        showToast("Discord webhook settings saved");
+        showToast("Discord webhook 設定已儲存");
       } catch (err) {
         showToast(err.message, "error");
       }
@@ -2838,29 +2854,29 @@
       if (!state.selectedServerId) return;
       const btn = $("discord-test-btn");
       btn.disabled = true;
-      btn.textContent = "Sending...";
+      btn.textContent = "傳送中…";
       try {
         await apiFetch(`/api/servers/${state.selectedServerId}/discord/test`, {
           method: "POST",
           body: JSON.stringify({ webhookUrl: $("discord-url").value.trim() })
         });
-        showToast("Test message sent to Discord!");
+        showToast("向 Discord 發送測試訊息！");
       } catch (err) {
         showToast(err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Test Webhook";
+        btn.textContent = "測試 Webhook";
       }
     });
 
     $("backup-world-btn").addEventListener("click", async () => {
       if (!state.selectedServerId) return;
-      showToast("Creating world backup...");
+      showToast("正在建立世界備份...");
       try {
         await apiFetch(`/api/servers/${state.selectedServerId}/backups/create`, {
           method: "POST", body: JSON.stringify({ isWorldOnly: true })
         });
-        showToast("World backup created");
+        showToast("世界備份已建立");
         loadBackups();
       } catch (err) {
         showToast(err.message, "error");
@@ -2868,12 +2884,12 @@
     });
     $("backup-full-btn").addEventListener("click", async () => {
       if (!state.selectedServerId) return;
-      showToast("Creating full server backup...");
+      showToast("正在建立完整伺服器備份...");
       try {
         await apiFetch(`/api/servers/${state.selectedServerId}/backups/create`, {
           method: "POST", body: JSON.stringify({ isWorldOnly: false })
         });
-        showToast("Full backup created");
+        showToast("完整備份已建立");
         loadBackups();
       } catch (err) {
         showToast(err.message, "error");
@@ -2888,7 +2904,7 @@
       if (!file) return;
       const btn = $("plugin-upload-btn");
       btn.disabled = true;
-      btn.textContent = "Uploading...";
+      btn.textContent = "上傳中…";
       try {
         const res = await fetch(`/api/servers/${state.selectedServerId}/plugins/upload?name=${encodeURIComponent(file.name)}`, {
           method: "POST",
@@ -2897,16 +2913,16 @@
           body: file
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(data.error || `Upload failed (${res.status})`);
+        if (!res.ok) throw new Error(data.error || `上傳失敗 (${res.status})`);
         const targetFolder = data.folder ? ` to ${data.folder}/` : "";
-        showToast(`Uploaded ${data.fileName || file.name}${targetFolder}`);
+        showToast(`上傳 ${data.fileName || file.name}${targetFolder}`);
         input.value = "";
         loadPlugins();
       } catch (err) {
         showToast(err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Upload .jar";
+        btn.textContent = "上傳 .jar";
       }
     });
 
@@ -2919,8 +2935,8 @@
       const btn = $("modpack-import-btn");
       const statusEl = $("modpack-import-status");
       btn.disabled = true;
-      btn.textContent = "Uploading...";
-      statusEl.textContent = "Uploading .mrpack archive...";
+      btn.textContent = "上傳中…";
+      statusEl.textContent = "上傳 .mrpack 壓縮檔中…";
       try {
         const serverId = state.selectedServerId;
         const res = await fetch(`/api/servers/${serverId}/modpack/import`, {
@@ -2930,25 +2946,25 @@
           body: file
         });
         const startData = await res.json().catch(() => ({}));
-        if (!res.ok) throw new Error(startData.error || `Import failed (${res.status})`);
-        if (!startData.jobId) throw new Error(startData.error || "Modpack import is not available for this server.");
+        if (!res.ok) throw new Error(startData.error || `匯入失敗 (${res.status})`);
+        if (!startData.jobId) throw new Error(startData.error || "此伺服器不支援模組包匯入。");
 
         const jobId = startData.jobId;
-        btn.textContent = "Importing...";
+        btn.textContent = "匯入中…";
         const pollJob = async () => {
           try {
             const job = await apiFetch(`/api/servers/${serverId}/modpack/jobs/${jobId}`);
-            statusEl.textContent = `${job.message || "Importing..."} ${job.currentFile ? "(" + job.currentFile + ")" : ""} - ${job.progressPercent || 0}%`;
+            statusEl.textContent = `${job.message || "正在匯入..."} ${job.currentFile ? "(" + job.currentFile + ")" : ""} - ${job.progressPercent || 0}%`;
             if (job.status === "DONE") {
-              showToast(job.message || "Modpack imported!");
+              showToast(job.message || "模組包已匯入!");
               input.value = "";
               loadPlugins();
               btn.disabled = false;
-              btn.textContent = "Import .mrpack";
+              btn.textContent = "匯入 .mrpack";
             } else if (job.status === "ERROR") {
-              showToast(job.error || "Modpack import failed", "error");
+              showToast(job.error || "模組包匯入失敗", "error");
               btn.disabled = false;
-              btn.textContent = "Import .mrpack";
+              btn.textContent = "匯入 .mrpack";
             } else {
               setTimeout(pollJob, 1000);
             }
@@ -2956,7 +2972,7 @@
             statusEl.textContent = err.message;
             showToast(err.message, "error");
             btn.disabled = false;
-            btn.textContent = "Import .mrpack";
+            btn.textContent = "匯入 .mrpack";
           }
         };
         setTimeout(pollJob, 800);
@@ -2964,7 +2980,7 @@
         statusEl.textContent = err.message;
         showToast(err.message, "error");
         btn.disabled = false;
-        btn.textContent = "Import .mrpack";
+        btn.textContent = "匯入 .mrpack";
       }
     });
 
@@ -2974,12 +2990,12 @@
       const q = $("modrinth-query").value.trim();
       if (!q) return;
       const list = $("modrinth-results-list");
-      list.innerHTML = `<div class="player-sub">Searching Modrinth...</div>`;
+      list.innerHTML = `<div class="player-sub">搜尋 Modrinth...</div>`;
       try {
         const res = await apiFetch(`/api/servers/${state.selectedServerId}/plugins/search?q=${encodeURIComponent(q)}`);
         const results = res.results || [];
         if (results.length === 0) {
-          list.innerHTML = `<div class="player-sub">No results found.</div>`;
+          list.innerHTML = `<div class="player-sub">未找到結果。</div>`;
           return;
         }
         list.innerHTML = results.map((r) => `
@@ -2991,7 +3007,7 @@
               </div>
               <div class="player-sub" style="margin-top:4px;line-height:1.45;">${escapeHtml(r.description)}</div>
             </div>
-            <button class="btn btn-secondary btn-sm modrinth-install-btn" data-id="${escapeHtml(r.id)}">Install</button>
+            <button class="btn btn-secondary btn-sm modrinth-install-btn" data-id="${escapeHtml(r.id)}">安裝</button>
           </div>
         `).join("");
         list.querySelectorAll(".modrinth-install-btn").forEach((b) => {
@@ -3002,13 +3018,13 @@
               const ins = await apiFetch(`/api/servers/${state.selectedServerId}/plugins/install`, {
                 method: "POST", body: JSON.stringify({ projectId: b.dataset.id })
               });
-              showToast(`Installed ${ins.fileName}`);
-              b.textContent = "Installed";
+              showToast(`已安裝 ${ins.fileName}`);
+              b.textContent = "已安裝";
               loadPlugins();
             } catch (err) {
               showToast(err.message, "error");
               b.disabled = false;
-              b.textContent = "Install";
+              b.textContent = "安裝";
             }
           });
         });
@@ -3030,14 +3046,14 @@
       e.preventDefault();
       $("create-error").classList.add("hidden");
       if (!$("create-eula").checked) {
-        $("create-error").textContent = "You must agree to the Minecraft EULA before creating a server.";
+        $("create-error").textContent = "建立伺服器前，請先同意 Minecraft EULA。";
         $("create-error").classList.remove("hidden");
         return;
       }
 
       $("submit-create-btn").disabled = true;
       $("create-progress-box").classList.remove("hidden");
-      $("create-progress-msg").textContent = "Starting...";
+      $("create-progress-msg").textContent = "啟動中…";
       $("create-progress-pct").textContent = "0%";
       $("create-progress-fill").style.width = "0%";
 
@@ -3050,7 +3066,7 @@
             version: $("create-version").value,
             port: parseInt($("create-port").value, 10) || 25565,
             ramMb: parseInt($("create-ram").value, 10) || 2048,
-            motd: $("create-motd").value.trim() || "A MineServe Minecraft Server",
+            motd: $("create-motd").value.trim() || "用 MineServe 架設的 Minecraft 伺服器",
             eulaAccepted: true
           })
         });
@@ -3118,7 +3134,7 @@
           state.systemInfo.serversDir = res.serversDir;
           state.systemInfo.runtimesDir = res.runtimesDir;
         }
-        showToast("Updated host directories");
+        showToast("更新主目錄");
         loadJavaRuntimes();
       } catch (err) {
         showToast(err.message, "error");
@@ -3144,8 +3160,8 @@
       $("web-update-link-btn")?.classList.toggle("hidden", isPlay);
       if ($("web-update-status")) {
         $("web-update-status").textContent = isPlay
-          ? "App updates are managed via Google Play Store."
-          : "Check GitHub Releases for new MineServe versions.";
+          ? "應用程式更新由 Google Play Store 管理。"
+          : "檢查 GitHub 發佈版以取得新 MineServe 版本。";
       }
       if (hasPerm("MANAGE_HOST")) {
         const isDesktop = !!(state.systemInfo && (state.systemInfo.isDesktopHost || ["linux", "macos", "windows"].includes(state.systemInfo.platform)));
@@ -3193,7 +3209,7 @@
           method: "POST",
           body: JSON.stringify({ showOnUpdateEnabled })
         });
-        showToast(showOnUpdateEnabled ? "What's New guide will show after major updates" : "What's New auto-popup disabled");
+        showToast(showOnUpdateEnabled ? "重大更新後將顯示 What's New 語法指南" : "What's New 自動彈出已關閉");
       } catch (_) {}
     });
     $("open-whatsnew-from-settings-btn")?.addEventListener("click", () => {
@@ -3211,15 +3227,15 @@
       const statusEl = $("web-update-status");
       const notesEl = $("web-update-notes");
       btn.disabled = true;
-      btn.textContent = "Checking...";
-      statusEl.textContent = "Contacting GitHub Releases API...";
+      btn.textContent = "檢查中…";
+      statusEl.textContent = "正在向 GitHub 查詢發布版本…";
       notesEl?.classList.add("hidden");
       try {
         const res = await apiFetch("/api/updates/check");
         if (res.status === "MANAGED_BY_PLAY_STORE") {
-          statusEl.textContent = res.message || "App updates are managed via Google Play Store.";
+          statusEl.textContent = res.message || "請透過 Google Play 商店更新應用程式。";
         } else if (res.status === "UPDATE_AVAILABLE") {
-          statusEl.textContent = `Update Available: ${res.latestTag} (Current: v${res.currentVersion})`;
+          statusEl.textContent = `有可用更新：${res.latestTag}（目前為 v${res.currentVersion}）`;
           if (res.htmlUrl && $("web-update-link-btn")) {
             $("web-update-link-btn").href = res.htmlUrl;
           }
@@ -3227,18 +3243,18 @@
             notesEl.textContent = res.releaseNotes;
             notesEl.classList.remove("hidden");
           }
-          showToast(`New update available: ${res.latestTag}`);
+          showToast(`新版本可用: ${res.latestTag}`);
         } else if (res.status === "UP_TO_DATE") {
-          statusEl.textContent = `You are running the latest version (v${res.currentVersion}).`;
-          showToast("MineServe is up to date!");
+          statusEl.textContent = `您已使用最新版本（v${res.currentVersion}）。`;
+          showToast("MineServe 已更新至最新版!");
         } else {
-          statusEl.textContent = res.error || "Unable to check for updates.";
+          statusEl.textContent = res.error || "無法檢查更新。";
         }
       } catch (err) {
         statusEl.textContent = err.message;
       } finally {
         btn.disabled = false;
-        btn.textContent = "Check for Updates";
+        btn.textContent = "檢查更新";
       }
     });
 
@@ -3262,7 +3278,7 @@
             </div>
             <div class="player-sub" style="margin-top:4px;">${escapeHtml(c.description || "")}</div>
           </div>
-          <a href="${escapeHtml(c.url || "#")}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="white-space:nowrap;">Open Project ↗</a>
+          <a href="${escapeHtml(c.url || "#")}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="white-space:nowrap;">開啟專案 ↗</a>
         </div>
       `).join("");
     };
@@ -3288,24 +3304,20 @@
         if (links.githubRepo && $("about-link-github")) $("about-link-github").href = links.githubRepo;
         if (links.githubIssues && $("about-link-issues")) $("about-link-issues").href = links.githubIssues;
         if (links.discord && $("about-link-discord")) $("about-link-discord").href = links.discord;
-        if (links.patreon && $("about-link-patreon")) $("about-link-patreon").href = links.patreon;
-        if (links.buyMeACoffee && $("about-link-bmac")) $("about-link-bmac").href = links.buyMeACoffee;
 
         const isPlay = !!data.isPlayStore;
-        $("about-link-patreon")?.classList.toggle("hidden", isPlay);
-        $("about-link-bmac")?.classList.toggle("hidden", isPlay);
         $("about-tab-supporters-btn")?.classList.toggle("hidden", isPlay);
 
         const supporters = data.supporters || [];
         if ($("about-tab-supporters-btn")) {
-          $("about-tab-supporters-btn").textContent = `Supporters (${supporters.length})`;
+          $("about-tab-supporters-btn").textContent = `支持者 (${supporters.length})`;
         }
         if ($("about-tab-credits-btn")) {
-          $("about-tab-credits-btn").textContent = `Open-Source Credits (${(data.credits || []).length})`;
+          $("about-tab-credits-btn").textContent = `開源致謝 (${(data.credits || []).length})`;
         }
         if ($("about-supporters-list")) {
           if (supporters.length === 0) {
-            $("about-supporters-list").innerHTML = `<div class="player-sub" style="padding:14px;">Supporters list will appear here.</div>`;
+            $("about-supporters-list").innerHTML = `<div class="player-sub" style="padding:14px;">支援者清單將在此顯示。</div>`;
           } else {
             $("about-supporters-list").innerHTML = supporters.map((s) => `
               <div class="m3-table-row">
@@ -3318,7 +3330,7 @@
                     <div style="font-size:11px;font-weight:600;color:var(--md-sys-color-primary);">${escapeHtml(s.tier || "")}</div>
                   </div>
                 </div>
-                <span class="m3-chip m3-chip--error">Supporter</span>
+                <span class="m3-chip m3-chip--error">支援者</span>
               </div>
             `).join("");
           }
@@ -3367,7 +3379,7 @@
     $("btn-copy-console")?.addEventListener("click", async () => {
       const text = ($("console-output")?.textContent || "").trim();
       if (!text) {
-        showToast("Console is empty", "error");
+        showToast("控制台為空", "error");
         return;
       }
       try {
@@ -3381,9 +3393,9 @@
           document.execCommand("copy");
           ta.remove();
         }
-        showToast("Console output copied to clipboard!");
+        showToast("控制台輸出已複製至剪貼板!");
       } catch (_) {
-        showToast("Failed to copy console output", "error");
+        showToast("無法複製控制台輸出", "error");
       }
     });
     $("close-host-tools-modal").addEventListener("click", () => closeDialog("host-tools-modal"));
@@ -3391,7 +3403,7 @@
       try {
         await apiFetch("/api/cloud/refresh", { method: "POST" });
         await loadHostTools();
-        showToast("Cloud profile refreshed");
+        showToast("雲端檔案設定已刷新");
       } catch (err) {
         showToast(err.message, "error");
       }
@@ -3399,7 +3411,7 @@
     $("cloud-otp-request-btn")?.addEventListener("click", async () => {
       const email = ($("cloud-otp-email")?.value || "").trim();
       if (!email || !email.includes("@")) {
-        showToast("Enter a valid email address.", "error");
+        showToast("請輸入有效的電子郵件地址。", "error");
         return;
       }
       const btn = $("cloud-otp-request-btn");
@@ -3407,7 +3419,7 @@
       try {
         await apiFetch("/api/cloud/otp/request", { method: "POST", body: JSON.stringify({ email }) });
         $("cloud-otp-verify-row")?.classList.remove("hidden");
-        showToast("6-digit verification code sent! Check your email.");
+        showToast("六位數驗證碼已發送！請查閱您的電子郵件。");
       } catch (err) {
         showToast(err.message, "error");
       } finally {
@@ -3418,7 +3430,7 @@
       const email = ($("cloud-otp-email")?.value || "").trim();
       const code = ($("cloud-otp-code")?.value || "").trim();
       if (code.length < 6) {
-        showToast("Enter the 6-digit code from your email.", "error");
+        showToast("輸入來自 email 的六位數碼。", "error");
         return;
       }
       const btn = $("cloud-otp-verify-btn");
@@ -3428,7 +3440,7 @@
         $("cloud-otp-code").value = "";
         $("cloud-otp-verify-row")?.classList.add("hidden");
         await loadHostTools();
-        showToast("Signed in to MineServe Cloud!");
+        showToast("已在 MineServe Cloud 登入成功！");
       } catch (err) {
         showToast(err.message, "error");
       } finally {
@@ -3437,16 +3449,16 @@
     });
     $("cloud-logout-btn")?.addEventListener("click", async () => {
       const ok = await showConfirmDialog({
-        title: "Sign Out of MineServe Cloud",
-        message: "Sign out of MineServe Cloud on this host?",
-        confirmText: "Sign Out",
+        title: "登出 MineServe Cloud",
+        message: "登出 MineServe Cloud 在此主機上？",
+        confirmText: "登出",
         destructive: true
       });
       if (!ok) return;
       try {
         await apiFetch("/api/cloud/logout", { method: "POST" });
         await loadHostTools();
-        showToast("Signed out of MineServe Cloud");
+        showToast("已登出 MineServe Cloud");
       } catch (err) {
         showToast(err.message, "error");
       }
@@ -3462,14 +3474,14 @@
             maxBatteryTempC: parseInt($("sg-thermal-c").value, 10) || 45
           })
         });
-        showToast("Safeguards saved");
+        showToast("安全設置已儲存");
       } catch (err) {
         showToast(err.message, "error");
       }
     });
     $("diag-logcat-btn").addEventListener("click", async () => {
       const mode = $("diag-filter-mode").value;
-      $("diag-logcat-output").textContent = "Capturing redacted logcat...";
+      $("diag-logcat-output").textContent = "擷取已遮蔽敏感資訊的 logcat 記錄中…";
       try {
         const res = await apiFetch(`/api/diagnostics/logcat?filter=${encodeURIComponent(mode)}`);
         $("diag-logcat-output").textContent = res.logs || "(No matching log lines)";
@@ -3479,7 +3491,7 @@
     });
     $("diag-selftest-btn").addEventListener("click", async () => {
       const list = $("diag-selftest-list");
-      list.innerHTML = `<div class="player-sub">Running network & tunnel self-tests...</div>`;
+      list.innerHTML = `<div class="player-sub">正在執行網路與隧道自測...</div>`;
       try {
         const res = await apiFetch("/api/diagnostics/selftest");
         const checks = res.checks || [];
@@ -3515,7 +3527,7 @@
             radiusBlocks: parseInt($("pregen-radius").value, 10) || 500
           })
         });
-        showToast("Chunk pre-generation started");
+        showToast("開始預生成塊");
         loadPregenStatus();
       } catch (err) {
         showToast(err.message, "error");
@@ -3528,7 +3540,7 @@
           method: "POST",
           body: JSON.stringify({ action: "stop" })
         });
-        showToast("Chunk pre-generation stopped");
+        showToast("停止預生成塊");
         loadPregenStatus();
       } catch (err) {
         showToast(err.message, "error");
@@ -3540,7 +3552,7 @@
       if (!state.selectedServerId || !fileList || !fileList.length) return;
       for (const file of Array.from(fileList)) {
         try {
-          showToast(`Uploading ${file.name}...`);
+          showToast(`上傳 ${file.name}...`);
           const url = `/api/servers/${encodeURIComponent(state.selectedServerId)}/files/upload?path=${encodeURIComponent(state.currentPath || "")}&name=${encodeURIComponent(file.name)}`;
           const res = await fetch(url, {
             method: "POST",
@@ -3549,8 +3561,8 @@
             body: file
           });
           const data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(data.error || `Upload failed (${res.status})`);
-          showToast(`Uploaded ${file.name}`);
+          if (!res.ok) throw new Error(data.error || `上傳失敗 (${res.status})`);
+          showToast(`上傳 ${file.name}`);
         } catch (err) {
           showToast(err.message, "error");
         }
@@ -3560,10 +3572,10 @@
     $("files-new-file-btn")?.addEventListener("click", async () => {
       if (!state.selectedServerId) return;
       const name = await showPromptDialog({
-        title: "Create New File",
-        message: "Enter a file name (e.g. config.yml):",
+        title: "建立新檔案",
+        message: "請輸入檔名（例如 config.yml）：",
         placeholder: "config.yml",
-        confirmText: "Create"
+        confirmText: "建立"
       });
       if (!name || !name.trim()) return;
       try {
@@ -3571,7 +3583,7 @@
           method: "POST",
           body: JSON.stringify({ path: state.currentPath || "", name: name.trim(), content: "" })
         });
-        showToast(`Created ${name.trim()}`);
+        showToast(`已建立 ${name.trim()}`);
         await loadFiles(state.currentPath);
         const rel = state.currentPath ? `${state.currentPath}/${name.trim()}` : name.trim();
         openFileEditor(rel);
@@ -3582,10 +3594,10 @@
     $("files-new-dir-btn")?.addEventListener("click", async () => {
       if (!state.selectedServerId) return;
       const name = await showPromptDialog({
-        title: "Create New Folder",
-        message: "Enter a folder name:",
+        title: "建立新資料夾",
+        message: "請輸入資料夾名稱：",
         placeholder: "plugins",
-        confirmText: "Create"
+        confirmText: "建立"
       });
       if (!name || !name.trim()) return;
       try {
@@ -3593,7 +3605,7 @@
           method: "POST",
           body: JSON.stringify({ path: state.currentPath || "", name: name.trim() })
         });
-        showToast(`Created folder ${name.trim()}`);
+        showToast(`已建立資料夾 ${name.trim()}`);
         loadFiles(state.currentPath);
       } catch (err) {
         showToast(err.message, "error");
@@ -3672,13 +3684,13 @@
       if (!state.selectedServerId) return;
       const createBackup = !!$("upgrade-create-backup")?.checked;
       if (!newVersion) {
-        showToast("Select a target version first", "error");
+        showToast("請先選擇目標版本", "error");
         return;
       }
       const ok = await showConfirmDialog({
-        title: "Upgrade Server Software",
+        title: "升級伺服器軟體",
         message: confirmText,
-        confirmText: "Upgrade"
+        confirmText: "升級"
       });
       if (!ok) return;
       const btn = $("upgrade-server-btn");
@@ -3687,7 +3699,7 @@
       if (btn) btn.disabled = true;
       if (buildBtn) buildBtn.disabled = true;
       box.classList.remove("hidden");
-      $("upgrade-progress-msg").textContent = "Starting update...";
+      $("upgrade-progress-msg").textContent = "開始更新...";
       $("upgrade-progress-pct").textContent = "2%";
       $("upgrade-progress-fill").style.width = "2%";
       try {
@@ -3699,14 +3711,14 @@
         const pollUpgrade = setInterval(async () => {
           try {
             const job = await apiFetch(`/api/servers/jobs/${jobId}`);
-            $("upgrade-progress-msg").textContent = job.message || "Updating...";
+            $("upgrade-progress-msg").textContent = job.message || "更新中…";
             $("upgrade-progress-pct").textContent = `${job.progress || 0}%`;
             $("upgrade-progress-fill").style.width = `${job.progress || 0}%`;
             if (job.status === "done") {
               clearInterval(pollUpgrade);
               if (btn) btn.disabled = false;
               if (buildBtn) buildBtn.disabled = false;
-              showToast(job.message || "Update complete!");
+              showToast(job.message || "更新完成！");
               await loadServers();
               loadSettings();
               loadUpgradeVersions();
@@ -3714,7 +3726,7 @@
               clearInterval(pollUpgrade);
               if (btn) btn.disabled = false;
               if (buildBtn) buildBtn.disabled = false;
-              showToast(job.message || "Update failed", "error");
+              showToast(job.message || "更新失敗", "error");
             }
           } catch (err) {
             clearInterval(pollUpgrade);
@@ -3764,11 +3776,11 @@
       e.preventDefault();
       const file = $("import-srv-file").files?.[0];
       if (!file) {
-        showToast("Please select a .zip archive", "error");
+        showToast("請選擇 .zip 壓縮檔", "error");
         return;
       }
       if (!$("import-srv-eula").checked) {
-        showToast("You must accept the Minecraft EULA", "error");
+        showToast("您必須接受 Minecraft EULA", "error");
         return;
       }
       const btn = $("import-srv-submit-btn");
@@ -3777,9 +3789,9 @@
       const progPct = $("import-progress-pct");
       const progFill = $("import-progress-fill");
       btn.disabled = true;
-      btn.textContent = "Uploading & Extracting...";
+      btn.textContent = "上傳並解壓縮中…";
       progBox?.classList.remove("hidden");
-      if (progMsg) progMsg.textContent = "Uploading server archive...";
+      if (progMsg) progMsg.textContent = "上傳伺服器壓縮檔中…";
       if (progPct) progPct.textContent = "0%";
       if (progFill) progFill.style.width = "0%";
 
@@ -3802,29 +3814,29 @@
               const pct = Math.min(95, Math.round((evt.loaded / evt.total) * 95));
               if (progPct) progPct.textContent = `${pct}%`;
               if (progFill) progFill.style.width = `${pct}%`;
-              if (pct >= 95 && progMsg) progMsg.textContent = "Extracting archive on host...";
+              if (pct >= 95 && progMsg) progMsg.textContent = "在主機上解壓檔案...";
             }
           };
           xhr.onload = () => {
             let parsed = {};
             try { parsed = JSON.parse(xhr.responseText || "{}"); } catch (_) {}
             if (xhr.status >= 200 && xhr.status < 300) resolve(parsed);
-            else reject(new Error(parsed.error || `Import failed (${xhr.status})`));
+            else reject(new Error(parsed.error || `匯入失敗 (${xhr.status})`));
           };
-          xhr.onerror = () => reject(new Error("Network error during upload"));
+          xhr.onerror = () => reject(new Error("網路錯誤發生中"));
           xhr.send(file);
         });
         if (progPct) progPct.textContent = "100%";
         if (progFill) progFill.style.width = "100%";
         closeDialog("import-server-modal");
-        showToast(`Imported '${data.name}' (${data.extractedCount || 0} files, ${data.jarFileName})`);
+        showToast(`已匯入 '${data.name}' (${data.extractedCount || 0} 個檔案, ${data.jarFileName})`);
         await loadServers();
         if (data.serverId) selectServer(data.serverId);
       } catch (err) {
         showToast(err.message, "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = "Upload & Import";
+        btn.textContent = "上傳並匯入";
       }
     });
     $("new-user-role")?.addEventListener("change", (e) => {
@@ -3866,7 +3878,7 @@
         $("new-user-pass").value = "";
         $("new-user-restrict").checked = false;
         $("new-user-servers-box").classList.add("hidden");
-        showToast("User account created");
+        showToast("使用者帳號已建立");
         await Promise.all([loadPanelUsers(), loadAuditLog()]);
       } catch (err) {
         showToast(err.message, "error");
@@ -3894,7 +3906,7 @@
           })
         });
         closeDialog("password-modal");
-        showToast("Password updated successfully");
+        showToast("密碼更新成功");
       } catch (err) {
         showToast(err.message, "error");
       }
@@ -3905,7 +3917,7 @@
     const box = $("new-user-servers-box");
     if (!box) return;
     if (!state.servers.length) {
-      box.innerHTML = `<div class="player-sub">No servers created yet.</div>`;
+      box.innerHTML = `<div class="player-sub">尚未建立任何伺服器。</div>`;
       return;
     }
     box.innerHTML = state.servers.map((s) => `
@@ -3924,23 +3936,23 @@
       const users = data.users || [];
       list.innerHTML = users.map((u) => {
         const scope = u.restrictServers
-          ? `Scoped (${(u.allowedServerIds || []).length} server(s))`
-          : "All servers";
-        const lastLogin = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString() : "Never";
+          ? `限定 ${ (u.allowedServerIds || []).length } 台伺服器`
+          : "所有伺服器";
+        const lastLogin = u.lastLoginAt ? new Date(u.lastLoginAt).toLocaleString() : "從未登入";
         return `
           <div class="m3-table-row">
             <div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
                 <strong>${escapeHtml(u.username)}</strong>
-                <span class="role-badge ${escapeHtml(u.role)}">${escapeHtml(u.roleLabel || u.role)}</span>
+                <span class="role-badge ${escapeHtml(u.role)}">${escapeHtml(u.roleLabel || userRoleLabels[u.role] || "未知角色")}</span>
                 ${!u.enabled ? `<span class="status-badge ERROR">DISABLED</span>` : ""}
               </div>
-              <div class="player-sub mono">${escapeHtml(scope)} | Last login: ${escapeHtml(lastLogin)}</div>
+              <div class="player-sub mono">${escapeHtml(scope)} | 最後登入： ${escapeHtml(lastLogin)}</div>
             </div>
             <div class="player-actions">
-              <button class="btn btn-secondary btn-sm" data-user-toggle="${escapeHtml(u.id)}" data-enabled="${u.enabled ? "1" : "0"}">${u.enabled ? "Disable" : "Enable"}</button>
-              <button class="btn btn-secondary btn-sm" data-user-reset="${escapeHtml(u.id)}" data-username="${escapeHtml(u.username)}">Reset PW</button>
-              <button class="btn btn-danger btn-sm" data-user-del="${escapeHtml(u.id)}" data-username="${escapeHtml(u.username)}">Delete</button>
+              <button class="btn btn-secondary btn-sm" data-user-toggle="${escapeHtml(u.id)}" data-enabled="${u.enabled ? "1" : "0"}">${u.enabled ? "停用" : "啟用"}</button>
+              <button class="btn btn-secondary btn-sm" data-user-reset="${escapeHtml(u.id)}" data-username="${escapeHtml(u.username)}">重設密碼</button>
+              <button class="btn btn-danger btn-sm" data-user-del="${escapeHtml(u.id)}" data-username="${escapeHtml(u.username)}">刪除</button>
             </div>
           </div>
         `;
@@ -3955,7 +3967,7 @@
               method: "PUT",
               body: JSON.stringify({ enabled: !currentlyEnabled })
             });
-            showToast(currentlyEnabled ? "User disabled" : "User enabled");
+            showToast(currentlyEnabled ? "使用者已禁用" : "使用者已啟用");
             await Promise.all([loadPanelUsers(), loadActiveSessions(), loadAuditLog()]);
           } catch (err) {
             showToast(err.message, "error");
@@ -3968,11 +3980,11 @@
           const id = btn.dataset.userReset;
           const uname = btn.dataset.username;
           const newPw = await showPromptDialog({
-            title: "Reset User Password",
-            message: `Enter a new password for ${uname} (min 6 chars):`,
+            title: "重設使用者密碼",
+            message: `請輸入 ${uname} 新密碼（至少6個字元）：`,
             inputType: "password",
-            placeholder: "New password",
-            confirmText: "Reset Password"
+            placeholder: "新密碼",
+            confirmText: "重設密碼"
           });
           if (!newPw) return;
           try {
@@ -3980,7 +3992,7 @@
               method: "PUT",
               body: JSON.stringify({ password: newPw })
             });
-            showToast(`Password reset for ${uname}`);
+            showToast(`為 ${uname} 重設密碼`);
             loadAuditLog();
           } catch (err) {
             showToast(err.message, "error");
@@ -3993,15 +4005,15 @@
           const id = btn.dataset.userDel;
           const uname = btn.dataset.username;
           const ok = await showConfirmDialog({
-            title: "Delete User Account",
-            message: `Delete user '${uname}'? Active sessions for this user will be invalidated.`,
-            confirmText: "Delete User",
+            title: "刪除帳戶",
+            message: `刪除使用者 '${uname}'? 若該使用者有活躍會話，將會被清除。`,
+            confirmText: "刪除使用者",
             destructive: true
           });
           if (!ok) return;
           try {
             await apiFetch(`/api/users/${id}`, { method: "DELETE" });
-            showToast(`Deleted user ${uname}`);
+            showToast(`已成功刪除使用者 ${uname}`);
             await Promise.all([loadPanelUsers(), loadActiveSessions(), loadAuditLog()]);
           } catch (err) {
             showToast(err.message, "error");
@@ -4020,7 +4032,7 @@
       const data = await apiFetch("/api/sessions");
       const sessions = data.sessions || [];
       if (!sessions.length) {
-        list.innerHTML = `<div class="player-sub">No active sessions.</div>`;
+        list.innerHTML = `<div class="player-sub">無活躍會話。</div>`;
         return;
       }
       list.innerHTML = sessions.map((s) => `
@@ -4028,13 +4040,13 @@
           <div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <strong>${escapeHtml(s.username)}</strong>
-              <span class="role-badge ${escapeHtml(s.role)}">${escapeHtml(s.role)}</span>
+              <span class="role-badge ${escapeHtml(s.role)}">${escapeHtml(userRoleLabels[s.role] || "未知角色")}</span>
               ${s.isCurrent ? `<span class="status-badge RUNNING">THIS SESSION</span>` : ""}
             </div>
-            <div class="player-sub mono">IP: ${escapeHtml(s.clientIp || "unknown")} | Signed in ${escapeHtml(new Date(s.createdAt).toLocaleString())}</div>
+            <div class="player-sub mono">IP: ${escapeHtml(s.clientIp || "未知")} | 已登入 ${escapeHtml(new Date(s.createdAt).toLocaleString())}</div>
           </div>
           <div class="player-actions">
-            <button class="btn btn-danger btn-sm" data-revoke-session="${escapeHtml(s.id)}">Revoke</button>
+            <button class="btn btn-danger btn-sm" data-revoke-session="${escapeHtml(s.id)}">撤銷</button>
           </div>
         </div>
       `).join("");
@@ -4043,7 +4055,7 @@
         btn.addEventListener("click", async () => {
           try {
             await apiFetch(`/api/sessions/${btn.dataset.revokeSession}`, { method: "DELETE" });
-            showToast("Session revoked");
+            showToast("會話已被撤銷");
             await Promise.all([loadActiveSessions(), loadAuditLog()]);
           } catch (err) {
             showToast(err.message, "error");
@@ -4089,10 +4101,10 @@
     const filtered = getFilteredAuditEntries();
     const total = (state.auditEntries || []).length;
     if (summary) {
-      summary.textContent = `Showing ${filtered.length} of ${total} audit event(s)`;
+      summary.textContent = `顯示 ${total} 筆稽核事件中的 ${filtered.length} 筆`;
     }
     if (!filtered.length) {
-      tbody.innerHTML = `<tr><td colspan="6" class="player-sub" style="text-align:center;padding:24px;">No matching audit events found.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="player-sub" style="text-align:center;padding:24px;">未找到匹配的審計事件。</td></tr>`;
       return;
     }
     tbody.innerHTML = filtered.map((e) => `
@@ -4100,7 +4112,7 @@
         <td class="mono" style="white-space:nowrap;font-size:12px;">${escapeHtml(new Date(e.timestamp).toLocaleString())}</td>
         <td style="white-space:nowrap;">
           <strong>${escapeHtml(e.username)}</strong>
-          <span class="role-badge ${escapeHtml(e.role || "VIEWER")}" style="margin-left:4px;">${escapeHtml(e.role || "")}</span>
+          <span class="role-badge ${escapeHtml(e.role || "VIEWER")}" style="margin-left:4px;">${escapeHtml(userRoleLabels[e.role] || "")}</span>
         </td>
         <td style="white-space:nowrap;"><span class="role-badge">${escapeHtml(e.action)}</span></td>
         <td>${escapeHtml(e.target || "-")}</td>
@@ -4141,13 +4153,13 @@
       const runtimes = data.runtimes || [];
       const installing = data.installingVersion;
       if (data.error) {
-        statusEl.textContent = `Error: ${data.error}`;
+        statusEl.textContent = `錯誤：${data.error}`;
       } else if (installing) {
-        statusEl.textContent = `Installing Java ${installing}: ${data.statusMessage || "Working..."}`;
+        statusEl.textContent = `Installing Java ${installing}: ${data.statusMessage || "正在運作..."}`;
       } else if (data.statusMessage) {
         statusEl.textContent = data.statusMessage;
       } else {
-        statusEl.textContent = "Manage OpenJDK runtimes installed on this host.";
+        statusEl.textContent = "管理此機器上已安裝的 OpenJDK 運行時。";
       }
 
       list.innerHTML = runtimes.map((r) => `
@@ -4159,7 +4171,7 @@
             </span>
           </div>
           <div class="player-actions">
-            ${!r.installed ? `<button type="button" class="btn btn-primary btn-sm" data-install-java="${r.version}" ${installing ? "disabled" : ""}>Install Java ${r.version}</button>` : ""}
+            ${!r.installed ? `<button type="button" class="btn btn-primary btn-sm" data-install-java="${r.version}" ${installing ? "disabled" : ""}>安裝 Java ${r.version}</button>` : ""}
           </div>
         </div>
       `).join("");
@@ -4172,7 +4184,7 @@
               method: "POST",
               body: JSON.stringify({ version: ver })
             });
-            showToast(`Started installing OpenJDK ${ver}`);
+            showToast(`正在安裝 OpenJDK ${ver}`);
             loadJavaRuntimes();
           } catch (err) {
             showToast(err.message, "error");
@@ -4196,36 +4208,36 @@
     const buildStatusEl = $("upgrade-build-status");
     const srv = state.servers.find((s) => s.id === state.selectedServerId);
     if (!sel || !srv) return;
-    if (lbl) lbl.textContent = `Current: ${srv.type} ${srv.version}`;
-    if (buildStatusEl) buildStatusEl.textContent = "Checking latest server build...";
-    sel.innerHTML = `<option value="">Loading versions...</option>`;
+    if (lbl) lbl.textContent = `當前： ${srv.type} ${srv.version}`;
+    if (buildStatusEl) buildStatusEl.textContent = "檢查最新伺服器版本...";
+    sel.innerHTML = `<option value="">載入版本...</option>`;
 
     apiFetch(`/api/servers/${state.selectedServerId}/build-status`).then((b) => {
       if (!buildStatusEl) return;
-      const cur = b.currentBuild ? `Build #${b.currentBuild}` : "Unknown build";
+      const cur = b.currentBuild ? `Build #${b.currentBuild}` : "未知構建";
       if (b.latestBuild) {
         if (b.updateAvailable) {
-          buildStatusEl.textContent = `Installed: ${cur} · Latest build available: #${b.latestBuild} (click "Update Latest Build" to update without changing Minecraft version)`;
+          buildStatusEl.textContent = `已安裝: ${cur} · 最新構建可用: #${b.latestBuild} (點擊 "更新最新構建" 來更新，而不改變 Minecraft 版本)`;
         } else {
-          buildStatusEl.textContent = `Installed: ${cur} · You are on the latest build (#${b.latestBuild}) for ${b.currentVersion}.`;
+          buildStatusEl.textContent = `已安裝: ${cur} · 您當前處於最新構建 (#${b.latestBuild}) 對於 ${b.currentVersion}。`;
         }
       } else {
-        buildStatusEl.textContent = `Upgrade ${b.currentVersion} to another version or reinstall the latest build in place.`;
+        buildStatusEl.textContent = `升級 ${b.currentVersion} 到另一個版本或重新安裝最新構建以在原地更新。`;
       }
     }).catch(() => {
-      if (buildStatusEl) buildStatusEl.textContent = "Upgrade Minecraft version or update to the latest server build in place.";
+      if (buildStatusEl) buildStatusEl.textContent = "升級 Minecraft 版本 或 更新到最新伺服器構建（在原地）。";
     });
 
     try {
       const data = await apiFetch(`/api/software/versions?type=${encodeURIComponent(srv.type)}`);
       const versions = data.versions || [];
       if (!versions.length) {
-        sel.innerHTML = `<option value="">No versions available</option>`;
+        sel.innerHTML = `<option value="">沒有可用版本</option>`;
         return;
       }
-      sel.innerHTML = versions.map((v) => `<option value="${escapeHtml(v)}" ${v === srv.version ? "selected" : ""}>${escapeHtml(v)}${v === srv.version ? " (Current)" : ""}</option>`).join("");
+      sel.innerHTML = versions.map((v) => `<option value="${escapeHtml(v)}" ${v === srv.version ? "selected" : ""}>${escapeHtml(v)}${v === srv.version ? " (當前)" : ""}</option>`).join("");
     } catch (_) {
-      sel.innerHTML = `<option value="">Unable to fetch versions</option>`;
+      sel.innerHTML = `<option value="">無法獲取版本</option>`;
     }
   }
 
@@ -4240,7 +4252,7 @@
       if (userSel) {
         const prev = userSel.value || "ALL";
         const users = Array.from(new Set(state.auditEntries.map((e) => e.username).filter(Boolean))).sort();
-        userSel.innerHTML = `<option value="ALL">All Users</option>` + users.map((u) => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
+        userSel.innerHTML = `<option value="ALL">所有使用者</option>` + users.map((u) => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
         userSel.value = users.includes(prev) ? prev : "ALL";
       }
       renderFilteredAuditLog();

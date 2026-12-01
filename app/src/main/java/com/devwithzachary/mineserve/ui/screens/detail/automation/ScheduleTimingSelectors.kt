@@ -41,7 +41,7 @@ fun TimeOfDaySelector(
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "Execution Time",
+            text = "執行時間",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -134,7 +134,7 @@ fun IntervalScheduleSection(
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
-            text = "Repeat Every",
+            text = "重複頻率",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -147,7 +147,7 @@ fun IntervalScheduleSection(
             OutlinedTextField(
                 value = intervalValueText,
                 onValueChange = { onValueChange(it.filter { ch -> ch.isDigit() }) },
-                label = { Text("Value") },
+                label = { Text("值") },
                 textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                 singleLine = true,
                 modifier = Modifier.weight(1f)
@@ -156,7 +156,7 @@ fun IntervalScheduleSection(
             FilterChip(
                 selected = !intervalIsHours,
                 onClick = { onUnitChange(false) },
-                label = { Text("Minutes") },
+                label = { Text("分鐘") },
                 border = null,
                 colors = chipColors
             )
@@ -164,14 +164,14 @@ fun IntervalScheduleSection(
             FilterChip(
                 selected = intervalIsHours,
                 onClick = { onUnitChange(true) },
-                label = { Text("Hours") },
+                label = { Text("小時") },
                 border = null,
                 colors = chipColors
             )
         }
 
         Text(
-            text = "Quick Presets",
+            text = "快速預設",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -221,7 +221,7 @@ fun EveryXDaysScheduleSection(
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
-            text = "Day Interval",
+            text = "日間區間",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -233,7 +233,7 @@ fun EveryXDaysScheduleSection(
             OutlinedTextField(
                 value = dayIntervalText,
                 onValueChange = { onDayIntervalChange(it.filter { ch -> ch.isDigit() }) },
-                label = { Text("Every N Days") },
+                label = { Text("每 N 天") },
                 textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                 singleLine = true,
                 modifier = Modifier.weight(1f)
@@ -242,7 +242,7 @@ fun EveryXDaysScheduleSection(
             FilterChip(
                 selected = dayIntervalText == "1",
                 onClick = { onDayIntervalChange("1") },
-                label = { Text("Daily (1)") },
+                label = { Text("每日 (1)") },
                 border = null,
                 colors = chipColors
             )
@@ -250,7 +250,7 @@ fun EveryXDaysScheduleSection(
             FilterChip(
                 selected = dayIntervalText == "2",
                 onClick = { onDayIntervalChange("2") },
-                label = { Text("Every 2d") },
+                label = { Text("每 2d") },
                 border = null,
                 colors = chipColors
             )
@@ -285,7 +285,7 @@ fun WeeklyDaysScheduleSection(
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(
-            text = "Days of Week",
+            text = "星期幾",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -323,7 +323,7 @@ fun WeeklyDaysScheduleSection(
             FilterChip(
                 selected = selectedDays == setOf(Calendar.SATURDAY, Calendar.SUNDAY),
                 onClick = { onDaysChange(setOf(Calendar.SATURDAY, Calendar.SUNDAY)) },
-                label = { Text("Weekends", style = MaterialTheme.typography.labelSmall) },
+                label = { Text("週末", style = MaterialTheme.typography.labelSmall) },
                 border = null,
                 colors = chipColors
             )
@@ -336,14 +336,14 @@ fun WeeklyDaysScheduleSection(
                         setOf(Calendar.MONDAY, Calendar.TUESDAY, Calendar.WEDNESDAY, Calendar.THURSDAY, Calendar.FRIDAY)
                     )
                 },
-                label = { Text("Weekdays", style = MaterialTheme.typography.labelSmall) },
+                label = { Text("工作日", style = MaterialTheme.typography.labelSmall) },
                 border = null,
                 colors = chipColors
             )
         }
 
         Text(
-            text = "Week Cadence",
+            text = "週期",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -355,7 +355,7 @@ fun WeeklyDaysScheduleSection(
             OutlinedTextField(
                 value = weekIntervalText,
                 onValueChange = { onWeekIntervalChange(it.filter { ch -> ch.isDigit() }) },
-                label = { Text("Every N Weeks") },
+                label = { Text("每 N 周") },
                 textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                 singleLine = true,
                 modifier = Modifier.weight(1f)
@@ -364,7 +364,7 @@ fun WeeklyDaysScheduleSection(
             FilterChip(
                 selected = weekIntervalText == "1",
                 onClick = { onWeekIntervalChange("1") },
-                label = { Text("Weekly (1)") },
+                label = { Text("週一") },
                 border = null,
                 colors = chipColors
             )
@@ -372,7 +372,7 @@ fun WeeklyDaysScheduleSection(
             FilterChip(
                 selected = weekIntervalText == "2",
                 onClick = { onWeekIntervalChange("2") },
-                label = { Text("Bi-Weekly (2)") },
+                label = { Text("每二週") },
                 border = null,
                 colors = chipColors
             )
@@ -403,14 +403,14 @@ fun CustomCronScheduleSection(
 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(
-            text = "Cron Expression",
+            text = "Cron 表達式",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
         OutlinedTextField(
             value = cronExpressionText,
             onValueChange = onCronChange,
-            label = { Text("5-Field Cron") },
+            label = { Text("5-字段 Cron") },
             placeholder = { Text("0 4 * * *", fontFamily = monoFont) },
             textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
             isError = !isCronValid,
@@ -419,14 +419,14 @@ fun CustomCronScheduleSection(
         )
 
         Text(
-            text = if (isCronValid) "Valid cron expression" else "Invalid syntax: minute hour day month weekday",
+            text = if (isCronValid) "有效 cron 表達式" else "錯誤格式：分鐘 小時 天 月 星期",
             color = if (isCronValid) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Medium
         )
 
         Text(
-            text = "Common Cron Presets",
+            text = "常見的 Cron 預設",
             style = MaterialTheme.typography.labelSmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

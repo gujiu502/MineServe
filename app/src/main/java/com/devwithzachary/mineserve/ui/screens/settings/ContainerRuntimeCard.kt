@@ -70,7 +70,7 @@ fun ContainerRuntimeCard(
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            text = "Ubuntu Linux Container",
+                            text = "Ubuntu Linux 容器",
                             style = MaterialTheme.typography.bodyLarge,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onSurface
@@ -123,7 +123,7 @@ fun ContainerRuntimeCard(
         MineServeDialog(
             onDismissRequest = { showConfirmReinstall = false },
             title = stringResource(R.string.settings_reinstall_runtime_btn),
-            confirmLabel = "Reinstall",
+            confirmLabel = "重裝",
             onConfirm = {
                 showConfirmReinstall = false
                 onReinstallRuntime()
@@ -133,7 +133,7 @@ fun ContainerRuntimeCard(
             isDestructive = true
         ) {
             Text(
-                text = "Reinstalling the Ubuntu Linux container will refresh the PRoot rootfs environment. Server worlds and files are preserved.",
+                text = "重新安裝 Ubuntu Linux 容器將會刷新 PRoot rootfs 環境，伺服器世界和檔案均會保留。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

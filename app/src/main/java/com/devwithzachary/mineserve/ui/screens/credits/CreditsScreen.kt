@@ -5,7 +5,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -52,7 +51,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.devwithzachary.mineserve.BuildConfig
 import com.devwithzachary.mineserve.R
@@ -211,7 +209,7 @@ fun CreditsScreen(
                                 modifier = Modifier.size(20.dp)
                             )
                             Text(
-                                text = "Submit a PR or report an issue on GitHub to join the credits list!",
+                                text = "提交PR或在GitHub上報告問題以加入獎勵清單！",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -229,7 +227,7 @@ fun CreditsScreen(
                     ) {
                         Icon(Icons.Rounded.Code, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Contribute on GitHub", fontWeight = FontWeight.Bold)
+                        Text("在GitHub上貢獻", fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -248,7 +246,7 @@ fun CreditsScreen(
                                 modifier = Modifier.size(22.dp)
                             )
                             Text(
-                                text = "Project Supporters",
+                                text = "項目支持者",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
@@ -256,7 +254,7 @@ fun CreditsScreen(
                         }
 
                         Text(
-                            text = "Special thanks to our generous Patreon, YouTube, and Buy Me a Coffee members whose support powers ongoing MineServe development!",
+                            text = "特別感謝我們慷慨支持MineServe開發者的Patreon、YouTube及買我一杯咖啡的會員，他們的支持推動著持續發展！",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -304,7 +302,7 @@ fun CreditsScreen(
                                         color = MaterialTheme.colorScheme.errorContainer
                                     ) {
                                         Text(
-                                            text = "Supporter",
+                                            text = "支援者",
                                             style = MaterialTheme.typography.labelSmall,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onErrorContainer,
@@ -312,55 +310,6 @@ fun CreditsScreen(
                                         )
                                     }
                                 }
-                            }
-                        }
-
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            FilledTonalButton(
-                                onClick = { uriHandler.openUri("https://www.patreon.com/DevWithZachary") },
-                                colors = ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                                    contentColor = MaterialTheme.colorScheme.onErrorContainer
-                                ),
-                                shape = ShapeDefaults.Small,
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Icon(Icons.Rounded.Favorite, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = "Join Patreon",
-                                    fontWeight = FontWeight.Bold,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
-
-                            FilledTonalButton(
-                                onClick = { uriHandler.openUri("https://www.buymeacoffee.com/devwithzachary") },
-                                colors = ButtonDefaults.filledTonalButtonColors(
-                                    containerColor = extColors.warningContainer,
-                                    contentColor = extColors.onWarningContainer
-                                ),
-                                shape = ShapeDefaults.Small,
-                                contentPadding = PaddingValues(horizontal = 8.dp, vertical = 10.dp),
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Icon(Icons.Rounded.VolunteerActivism, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = "Buy Me a Coffee",
-                                    fontWeight = FontWeight.Bold,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    maxLines = 1,
-                                    softWrap = false,
-                                    overflow = TextOverflow.Ellipsis
-                                )
                             }
                         }
                     }
@@ -444,7 +393,7 @@ fun CreditsScreen(
                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Text(
-                                text = "Visit Project",
+                                text = "前往項目頁面",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary

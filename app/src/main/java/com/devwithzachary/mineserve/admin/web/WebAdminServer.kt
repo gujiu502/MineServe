@@ -187,7 +187,7 @@ class WebAdminServer(
                 val uploadSession = security.validateSession(token)
                 val uploadUser = uploadSession?.let { userRepository.getUser(it.userId) }?.takeIf { it.enabled }
                 if (uploadSession == null || uploadUser == null) {
-                    val errObj = JSONObject().put("error", "Unauthorized. Please log in.")
+                    val errObj = JSONObject().put("error", "無權限。請登入。")
                     sendResponse(out, 401, "Unauthorized", "application/json", errObj.toString().toByteArray(Charsets.UTF_8))
                     return
                 }
@@ -201,7 +201,7 @@ class WebAdminServer(
                             404,
                             "Not Found",
                             "application/json",
-                            JSONObject().put("error", "Server not found").toString().toByteArray(Charsets.UTF_8)
+                            JSONObject().put("error", "伺服器未找到").toString().toByteArray(Charsets.UTF_8)
                         )
                         return
                     }
@@ -215,7 +215,7 @@ class WebAdminServer(
                     return
                 }
                 if (contentLength <= 0L || contentLength > 512L * 1024L * 1024L) {
-                    val errObj = JSONObject().put("error", "Upload must be between 1 byte and 512 MB.")
+                    val errObj = JSONObject().put("error", "上傳必須介於1字節至512MB之間。")
                     sendResponse(out, 400, "Bad Request", "application/json", errObj.toString().toByteArray(Charsets.UTF_8))
                     return
                 }
@@ -243,7 +243,7 @@ class WebAdminServer(
                             val rawName = queryParams["name"] ?: ""
                             val safeName = File(rawName).name.trim()
                             if (safeName.isBlank() || safeName == "." || safeName == "..") {
-                                WebApiResult(400, "Bad Request", JSONObject().put("error", "Invalid file name."))
+                                WebApiResult(400, "Bad Request", JSONObject().put("error", "檔案名稱不合法。"))
                             } else {
                                 val serverDir = serverRepository.getServerDirectory(serverId.orEmpty())
                                 val targetDir = if (dirPath.isBlank()) serverDir else File(serverDir, dirPath)
@@ -251,7 +251,7 @@ class WebAdminServer(
                                 val serverCanon = serverDir.canonicalPath
                                 val destCanon = destFile.canonicalPath
                                 if (!destCanon.startsWith(serverCanon + File.separator)) {
-                                    WebApiResult(403, "Forbidden", JSONObject().put("error", "Target path is outside server directory."))
+                                    WebApiResult(403, "Forbidden", JSONObject().put("error", "目標路徑超出伺服器目錄範圍。"))
                                 } else {
                                     destFile.parentFile?.mkdirs()
                                     tempFile.copyTo(destFile, overwrite = true)
@@ -294,7 +294,7 @@ class WebAdminServer(
             val currentUser = session?.let { userRepository.getUser(it.userId) }?.takeIf { it.enabled }
             if (session == null || currentUser == null) {
                 if (session != null) security.invalidateSession(token)
-                val errObj = JSONObject().put("error", "Unauthorized. Please log in.")
+                val errObj = JSONObject().put("error", "無權限。請登入。")
                 sendResponse(out, 401, "Unauthorized", "application/json", errObj.toString().toByteArray(Charsets.UTF_8))
                 return
             }
@@ -335,7 +335,7 @@ class WebAdminServer(
                         sendResponse(out, 200, "OK", "application/json", JSONObject().put("success", true).toString().toByteArray(Charsets.UTF_8))
                     },
                     onFailure = { err ->
-                        sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", err.message ?: "Failed to change password").toString().toByteArray(Charsets.UTF_8))
+                        sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", err.message ?: "無法更改密碼").toString().toByteArray(Charsets.UTF_8))
                     }
                 )
                 return
@@ -370,7 +370,7 @@ class WebAdminServer(
                         sendResponse(out, 200, "OK", "application/json", JSONObject().put("success", true).put("user", userToJson(created)).toString().toByteArray(Charsets.UTF_8))
                     },
                     onFailure = { err ->
-                        sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", err.message ?: "Failed to create user").toString().toByteArray(Charsets.UTF_8))
+                        sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", err.message ?: "無法建立使用者").toString().toByteArray(Charsets.UTF_8))
                     }
                 )
                 return
@@ -410,7 +410,7 @@ class WebAdminServer(
                             sendResponse(out, 200, "OK", "application/json", JSONObject().put("success", true).put("user", userToJson(updated)).toString().toByteArray(Charsets.UTF_8))
                         },
                         onFailure = { err ->
-                            sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", err.message ?: "Failed to update user").toString().toByteArray(Charsets.UTF_8))
+                            sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", err.message ?: "無法更新使用者").toString().toByteArray(Charsets.UTF_8))
                         }
                     )
                     return
@@ -423,7 +423,7 @@ class WebAdminServer(
                             sendResponse(out, 200, "OK", "application/json", JSONObject().put("success", true).toString().toByteArray(Charsets.UTF_8))
                         },
                         onFailure = { err ->
-                            sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", err.message ?: "Failed to delete user").toString().toByteArray(Charsets.UTF_8))
+                            sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", err.message ?: "無法刪除使用者").toString().toByteArray(Charsets.UTF_8))
                         }
                     )
                     return
@@ -574,7 +574,7 @@ class WebAdminServer(
                     val resp = JSONObject()
                         .put("status", "MANAGED_BY_PLAY_STORE")
                         .put("currentVersion", currentVer)
-                        .put("message", "App updates are managed via Google Play Store.")
+                        .put("message", "應用程式更新由 Google Play Store 管理。")
                     sendResponse(out, 200, "OK", "application/json", resp.toString().toByteArray(Charsets.UTF_8))
                     return
                 }
@@ -755,6 +755,7 @@ class WebAdminServer(
                         .put("id", s.id)
                         .put("name", s.name)
                         .put("type", s.type.name)
+                        .put("typeLabel", s.type.displayName)
                         .put("version", s.version)
                         .put("port", s.port)
                         .put("allocatedRamMb", s.allocatedRamMb)
@@ -786,7 +787,7 @@ class WebAdminServer(
                     val serverId = segments[0]
                     val server = serverRepository.getServer(serverId)
                     if (server == null) {
-                        val err = JSONObject().put("error", "Server not found")
+                        val err = JSONObject().put("error", "伺服器未找到")
                         sendResponse(out, 404, "Not Found", "application/json", err.toString().toByteArray(Charsets.UTF_8))
                         return
                     }
@@ -820,6 +821,7 @@ class WebAdminServer(
                         resp.put("id", server.id)
                         resp.put("name", server.name)
                         resp.put("type", server.type.name)
+                        resp.put("typeLabel", server.type.displayName)
                         resp.put("version", server.version)
                         resp.put("port", server.port)
                         resp.put("allocatedRamMb", server.allocatedRamMb)
@@ -838,7 +840,7 @@ class WebAdminServer(
                         val serverDir = serverRepository.getServerDirectory(server.id)
                         processManager.startServer(server, serverDir)
                         userRepository.recordAudit(currentUser, "SERVER_START", server.name, "Started server", effectiveIp)
-                        val resp = JSONObject().put("success", true).put("message", "Server start requested")
+                        val resp = JSONObject().put("success", true).put("message", "伺服器啟動請求")
                         sendResponse(out, 200, "OK", "application/json", resp.toString().toByteArray(Charsets.UTF_8))
                         return
                     }
@@ -848,7 +850,7 @@ class WebAdminServer(
                         if (!requirePerm(out, currentUser, Permission.SERVER_CONTROL, serverId)) return
                         processManager.stopServer(server.id)
                         userRepository.recordAudit(currentUser, "SERVER_STOP", server.name, "Stopped server", effectiveIp)
-                        val resp = JSONObject().put("success", true).put("message", "Server stop requested")
+                        val resp = JSONObject().put("success", true).put("message", "伺服器已請求停止")
                         sendResponse(out, 200, "OK", "application/json", resp.toString().toByteArray(Charsets.UTF_8))
                         return
                     }
@@ -859,7 +861,7 @@ class WebAdminServer(
                         val serverDir = serverRepository.getServerDirectory(server.id)
                         processManager.restartServer(server, serverDir)
                         userRepository.recordAudit(currentUser, "SERVER_RESTART", server.name, "Restarted server", effectiveIp)
-                        val resp = JSONObject().put("success", true).put("message", "Server restart requested")
+                        val resp = JSONObject().put("success", true).put("message", "伺服器已請求重啟")
                         sendResponse(out, 200, "OK", "application/json", resp.toString().toByteArray(Charsets.UTF_8))
                         return
                     }
@@ -952,7 +954,7 @@ class WebAdminServer(
                         } else if (method == "POST") {
                             if (!requirePerm(out, currentUser, Permission.SERVER_CONSOLE_WRITE, serverId)) return
                             val jsonBody = runCatching { JSONObject(if (body.isBlank()) "{}" else body) }.getOrElse {
-                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "Invalid JSON body.").toString().toByteArray(Charsets.UTF_8))
+                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "JSON 輸入格式錯誤。").toString().toByteArray(Charsets.UTF_8))
                                 return
                             }
                             val cmd = jsonBody.optString("command", "").trim()
@@ -1004,7 +1006,7 @@ class WebAdminServer(
                         if (fileAction == "write" && method == "POST") {
                             if (!requirePerm(out, currentUser, Permission.SERVER_FILES_WRITE, serverId)) return
                             val jsonBody = runCatching { JSONObject(if (body.isBlank()) "{}" else body) }.getOrElse {
-                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "Invalid JSON body.").toString().toByteArray(Charsets.UTF_8))
+                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "JSON 輸入格式錯誤。").toString().toByteArray(Charsets.UTF_8))
                                 return
                             }
                             val targetPath = jsonBody.optString("path", "")
@@ -1020,7 +1022,7 @@ class WebAdminServer(
                         if (fileAction == "delete" && method == "POST") {
                             if (!requirePerm(out, currentUser, Permission.SERVER_FILES_WRITE, serverId)) return
                             val jsonBody = runCatching { JSONObject(if (body.isBlank()) "{}" else body) }.getOrElse {
-                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "Invalid JSON body.").toString().toByteArray(Charsets.UTF_8))
+                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "JSON 輸入格式錯誤。").toString().toByteArray(Charsets.UTF_8))
                                 return
                             }
                             val targetPath = jsonBody.optString("path", "")
@@ -1038,12 +1040,12 @@ class WebAdminServer(
                             val fileName = File(jsonBody.optString("name", "")).name.trim()
                             val content = jsonBody.optString("content", "")
                             if (fileName.isBlank() || fileName == "." || fileName == "..") {
-                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "Invalid file name.").toString().toByteArray(Charsets.UTF_8))
+                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "檔案名稱不合法。").toString().toByteArray(Charsets.UTF_8))
                                 return
                             }
                             val ok = serverRepository.createFile(serverId, dirPath, fileName, content)
                             if (ok) userRepository.recordAudit(currentUser, "FILE_CREATE", server.name, if (dirPath.isBlank()) fileName else "$dirPath/$fileName", effectiveIp)
-                            sendResponse(out, if (ok) 200 else 400, if (ok) "OK" else "Bad Request", "application/json", JSONObject().put("success", ok).put("error", if (ok) "" else "File already exists or could not be created.").toString().toByteArray(Charsets.UTF_8))
+                            sendResponse(out, if (ok) 200 else 400, if (ok) "OK" else "Bad Request", "application/json", JSONObject().put("success", ok).put("error", if (ok) "" else "檔案已經存在或無法建立。").toString().toByteArray(Charsets.UTF_8))
                             return
                         }
 
@@ -1053,7 +1055,7 @@ class WebAdminServer(
                             val dirPath = jsonBody.optString("path", "")
                             val dirName = File(jsonBody.optString("name", "")).name.trim()
                             if (dirName.isBlank() || dirName == "." || dirName == "..") {
-                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "Invalid folder name.").toString().toByteArray(Charsets.UTF_8))
+                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "不合法的資料夾名稱。").toString().toByteArray(Charsets.UTF_8))
                                 return
                             }
                             val ok = serverRepository.createDirectory(serverId, dirPath, dirName)
@@ -1068,7 +1070,7 @@ class WebAdminServer(
                             val targetPath = jsonBody.optString("path", "")
                             val newName = File(jsonBody.optString("newName", "")).name.trim()
                             if (targetPath.isBlank() || newName.isBlank() || newName == "." || newName == "..") {
-                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "Invalid rename parameters.").toString().toByteArray(Charsets.UTF_8))
+                                sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", "重命名參數錯誤。").toString().toByteArray(Charsets.UTF_8))
                                 return
                             }
                             val ok = serverRepository.renameFileOrDirectory(serverId, targetPath, newName)
@@ -1089,7 +1091,7 @@ class WebAdminServer(
                                     sendResponse(out, 200, "OK", "application/json", JSONObject().put("success", true).put("extractedCount", count).toString().toByteArray(Charsets.UTF_8))
                                 },
                                 onFailure = { err ->
-                                    sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", err.message ?: "Failed to unzip archive.").toString().toByteArray(Charsets.UTF_8))
+                                    sendResponse(out, 400, "Bad Request", "application/json", JSONObject().put("error", err.message ?: "解壓縮存檔失敗。").toString().toByteArray(Charsets.UTF_8))
                                 }
                             )
                             return
@@ -1101,7 +1103,7 @@ class WebAdminServer(
                             val serverDir = serverRepository.getServerDirectory(serverId)
                             val file = File(serverDir, targetPath)
                             if (!file.exists() || !file.isFile || !file.canonicalPath.startsWith(serverDir.canonicalPath + File.separator)) {
-                                sendResponse(out, 404, "Not Found", "application/json", JSONObject().put("error", "File not found.").toString().toByteArray(Charsets.UTF_8))
+                                sendResponse(out, 404, "Not Found", "application/json", JSONObject().put("error", "找不到檔案。").toString().toByteArray(Charsets.UTF_8))
                                 return
                             }
                             val safeHeaderName = file.name.replace("\"", "_")
@@ -1118,7 +1120,7 @@ class WebAdminServer(
             }
 
             // 404 Catch-All
-            val notFoundObj = JSONObject().put("error", "Endpoint not found: $path")
+            val notFoundObj = JSONObject().put("error", "未找到端點: $path")
             sendResponse(out, 404, "Not Found", "application/json", notFoundObj.toString().toByteArray(Charsets.UTF_8))
         } catch (e: Exception) {
             Log.e(TAG, "Error handling client request from $clientIp", e)
@@ -1284,7 +1286,7 @@ class WebAdminServer(
         serverId: String? = null
     ): Boolean {
         if (userRepository.hasPermission(user, permission, serverId)) return true
-        val err = JSONObject().put("error", "Insufficient permissions (${user.role.displayName} cannot perform this action).")
+        val err = JSONObject().put("error", "權限不足 (${user.role.displayName} 不具備執行此動作的權限)")
         sendResponse(out, 403, "Forbidden", "application/json", err.toString().toByteArray(Charsets.UTF_8))
         return false
     }
@@ -1304,7 +1306,7 @@ class WebAdminServer(
 
     private fun handleLogin(out: OutputStream, clientIp: String, body: String) {
         if (security.isIpLockedOut(clientIp)) {
-            val errObj = JSONObject().put("error", "Too many failed attempts. Temporary lockout for 5 minutes.")
+            val errObj = JSONObject().put("error", "嘗試過多，暫時鎖定 5 分鐘")
             sendResponse(out, 429, "Too Many Requests", "application/json", errObj.toString().toByteArray(Charsets.UTF_8))
             return
         }
@@ -1315,7 +1317,7 @@ class WebAdminServer(
         val userLockKey = inputUser.lowercase().takeIf { it.isNotBlank() }?.let { "user:$it" }
 
         if (userLockKey != null && security.isIpLockedOut(userLockKey)) {
-            val errObj = JSONObject().put("error", "Too many failed attempts for this account. Temporary lockout for 5 minutes.")
+            val errObj = JSONObject().put("error", "對該帳戶嘗試過多，暫時鎖定 5 分鐘")
             sendResponse(out, 429, "Too Many Requests", "application/json", errObj.toString().toByteArray(Charsets.UTF_8))
             return
         }
@@ -1346,7 +1348,7 @@ class WebAdminServer(
         } else {
             security.recordFailedAttempt(clientIp)
             if (userLockKey != null) security.recordFailedAttempt(userLockKey)
-            val errObj = JSONObject().put("error", "Invalid username or password.")
+            val errObj = JSONObject().put("error", "使用者名稱或密碼錯誤。")
             sendResponse(out, 401, "Unauthorized", "application/json", errObj.toString().toByteArray(Charsets.UTF_8))
         }
     }
@@ -1460,7 +1462,7 @@ class WebAdminServer(
                         }
                         return true
                     } else {
-                        WebApiResult(500, "Internal Server Error", JSONObject().put("error", "World export failed"))
+                        WebApiResult(500, "Internal Server Error", JSONObject().put("error", "世界導出失敗"))
                     }
                 }
                 else -> null
@@ -1521,7 +1523,7 @@ class WebAdminServer(
                         )
                         return true
                     }
-                    WebApiResult(404, "Not Found", JSONObject().put("error", "Backup not found"))
+                    WebApiResult(404, "Not Found", JSONObject().put("error", "備份未找到"))
                 }
                 else -> null
             }

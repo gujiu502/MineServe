@@ -392,7 +392,7 @@ fun ConsoleTerminalPane(
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.Send,
-                        contentDescription = "Send command",
+                        contentDescription = "送出指令",
                         tint = if (inputEnabled && commandInput.isNotBlank()) {
                             colorScheme.primary
                         } else {

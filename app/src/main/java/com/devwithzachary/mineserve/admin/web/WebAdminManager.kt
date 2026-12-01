@@ -234,7 +234,7 @@ class WebAdminManager private constructor(
                     tunnelId = TUNNEL_ID,
                     localPort = cfg.port,
                     config = tConfig,
-                    label = "Web Remote Admin"
+                    label = "網頁遠端管理"
                 )
 
                 exposureMonitorJob = scope.launch {
@@ -277,7 +277,7 @@ class WebAdminManager private constructor(
                     tunnelId = TUNNEL_ID,
                     localPort = cfg.port,
                     config = tConfig,
-                    label = "Web Remote Admin"
+                    label = "網頁遠端管理"
                 )
 
                 exposureMonitorJob = scope.launch {
@@ -296,7 +296,7 @@ class WebAdminManager private constructor(
                             is TunnelState.Connecting -> {
                                 _state.value = _state.value.copy(
                                     exposureState = WebAdminExposureState.Connecting(
-                                        message = if (tState.claimUrl != null) "Playit claim required to activate tunnel" else tState.message,
+                                        message = if (tState.claimUrl != null) "需使用Playit才能啟用隧道" else tState.message,
                                         claimUrl = tState.claimUrl
                                     )
                                 )

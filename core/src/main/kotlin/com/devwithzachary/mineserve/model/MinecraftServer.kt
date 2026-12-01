@@ -6,10 +6,10 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 enum class TunnelProvider(val displayName: String) {
-    BORE("Instant Free Tunnel (bore.pub)"),
+    BORE("即時免費隧道 (bore.pub)"),
     PLAYIT("Playit.gg"),
-    CUSTOM_BORE("Custom Bore Relay"),
-    MINESERVE_CLOUD("MineServe Cloud")
+    CUSTOM_BORE("自訂 Bore 隧道"),
+    MINESERVE_CLOUD("MineServe 雲端")
 }
 
 @Serializable

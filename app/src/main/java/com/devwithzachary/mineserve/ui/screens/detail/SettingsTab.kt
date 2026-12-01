@@ -63,10 +63,8 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.devwithzachary.mineserve.BuildConfig
 import com.devwithzachary.mineserve.R
 import com.devwithzachary.mineserve.cloud.CloudAccountState
-import com.devwithzachary.mineserve.cloud.CloudPricing
 import com.devwithzachary.mineserve.cloud.MineServeCloudManager
 import com.devwithzachary.mineserve.designsystem.components.MineServePreferenceRow
 import com.devwithzachary.mineserve.designsystem.components.MineServeSettingsGroup
@@ -107,7 +105,7 @@ fun SettingsTab(
     onUpdateBuild: (createBackup: Boolean, onProgress: (String, Int) -> Unit, onComplete: (Boolean) -> Unit) -> Unit = { _, _, _ -> },
     onUpgradeVersion: (newVersion: String, createBackup: Boolean, onProgress: (String, Int) -> Unit, onComplete: (Boolean) -> Unit) -> Unit = { _, _, _, _ -> },
     cloudAccountState: CloudAccountState = CloudAccountState(),
-    onOpenCloudPortal: () -> Unit = {},
+    onOpenCloudAccount: () -> Unit = {},
     onRefreshCloudAccount: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
@@ -498,10 +496,10 @@ fun SettingsTab(
         }
 
         // Router Port Forwarding (UPnP & NAT-PMP)
-        MineServeSettingsGroup(title = "Router Port Forwarding (UPnP / NAT-PMP)") {
+        MineServeSettingsGroup(title = "路由器端口映射（UPnP / NAT-PMP）") {
             MineServePreferenceRow(
-                title = "Auto-Forward Port on Server Boot",
-                subtitle = "Automatically configure UPnP or NAT-PMP on your local Wi-Fi router for direct WAN play.",
+                title = "伺服器啟動時自動轉移端口",
+                subtitle = "自動配置您的 Wi-Fi 網路路由器上的 UPnP 或 NAT-PMP，以支援直接 WAN 遊戲。",
                 checked = portForwardAutoForward,
                 onCheckedChange = {
                     portForwardAutoForward = it
@@ -532,7 +530,7 @@ fun SettingsTab(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     Text(
-                                        text = "Public Direct Address",
+                                        text = "公有直連地址",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -567,7 +565,7 @@ fun SettingsTab(
                                     FilledTonalButton(
                                         onClick = {
                                             clipboardManager.setText(AnnotatedString(fState.directAddress))
-                                            Toast.makeText(context, "Copied ${fState.directAddress} to clipboard!", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "已複製 ${fState.directAddress} 到剪貼板!", Toast.LENGTH_SHORT).show()
                                         },
                                         colors = ButtonDefaults.filledTonalButtonColors(
                                             containerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -578,13 +576,13 @@ fun SettingsTab(
                                     ) {
                                         Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Copy IP", fontWeight = FontWeight.SemiBold)
+                                        Text("複製 IP", fontWeight = FontWeight.SemiBold)
                                     }
 
                                     FilledTonalButton(
                                         onClick = {
                                             portForwardManager?.releasePort(server.id)
-                                            Toast.makeText(context, "Released port mapping.", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, "釋放端口映射", Toast.LENGTH_SHORT).show()
                                         },
                                         colors = ButtonDefaults.filledTonalButtonColors(
                                             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
@@ -593,7 +591,7 @@ fun SettingsTab(
                                         shape = ShapeDefaults.Small,
                                         modifier = Modifier.weight(1f)
                                     ) {
-                                        Text("Release")
+                                        Text("釋放")
                                     }
                                 }
                             }
@@ -636,7 +634,7 @@ fun SettingsTab(
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Text(
-                                    text = "Port Forwarding Failed",
+                                    text = "端口映射失敗",
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onErrorContainer
@@ -657,7 +655,7 @@ fun SettingsTab(
                                 ) {
                                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Retry Router Mapping")
+                                    Text("重試路由器映射")
                                 }
                             }
                         }
@@ -675,7 +673,7 @@ fun SettingsTab(
                         ) {
                             Icon(Icons.Rounded.Router, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Forward Port ${server.port} Now")
+                            Text("現在將 ${server.port} 端口進行路由")
                         }
                     }
                 }
@@ -731,7 +729,7 @@ fun SettingsTab(
 
                 if (tunnelProvider == TunnelProvider.MINESERVE_CLOUD) {
                     val profile = cloudAccountState.profile
-                    val tier = profile?.tier?.uppercase() ?: "FREE"
+                    val tier = profile?.tier?.uppercase() ?: "免費"
                     Surface(
                         shape = ShapeDefaults.Medium,
                         color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -743,41 +741,23 @@ fun SettingsTab(
                         ) {
                             if (!cloudAccountState.isLinked) {
                                 Text(
-                                    text = "Link your MineServe Cloud account in Settings to use custom *.play.mineserve.app addresses and remote panel access.",
+                                    text = "登入管理您的雲端地址。",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 FilledTonalButton(
-                                    onClick = onOpenCloudPortal,
+                                    onClick = onOpenCloudAccount,
                                     shape = ShapeDefaults.Small,
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
-                                    Text(
-                                        text = if (BuildConfig.IS_PLAY_STORE) "Sign In to MineServe Cloud" else "Open MineServe Cloud Portal"
-                                    )
+                                    Text("登入MineServe雲端服務")
                                 }
                             } else if (tier == "FREE") {
-                                if (BuildConfig.IS_PLAY_STORE) {
-                                    Text(
-                                        text = "Custom *.play.mineserve.app tunnels require an active MineServe Plus or Pro membership. Plan changes and purchases are not available in this app.",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = extColors.warning
-                                    )
-                                } else {
-                                    val pricing = remember { CloudPricing.current() }
-                                    Text(
-                                        text = "Custom *.play.mineserve.app tunnels require MineServe Plus (7-day free trial, then ${pricing.plusMonthly}/mo, 1 address) or Pro (${pricing.proMonthly}/mo, 3 addresses).",
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = extColors.warning
-                                    )
-                                    FilledTonalButton(
-                                        onClick = onOpenCloudPortal,
-                                        shape = ShapeDefaults.Small,
-                                        modifier = Modifier.fillMaxWidth()
-                                    ) {
-                                        Text("Start 7-Day Free Trial in Cloud Portal")
-                                    }
-                                }
+                                Text(
+                                    text = "此帳戶無法使用雲端隧道。",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = extColors.warning
+                                )
                             } else {
                                 val existingSubs = profile?.activeSubdomains.orEmpty()
                                 val subDetails = profile?.activeSubdomainDetails.orEmpty()
@@ -800,7 +780,7 @@ fun SettingsTab(
                                 }
                                 if (existingSubs.isNotEmpty()) {
                                     Text(
-                                        text = "Your Claimed Addresses",
+                                        text = "已取得的地址",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -810,10 +790,10 @@ fun SettingsTab(
                                             val subRegion = subInfo?.region
                                             val subDomain = subInfo?.domain?.ifBlank { "play.mineserve.app" } ?: "play.mineserve.app"
                                             val regionTag = when (subRegion) {
-                                                "us-east" -> "US East"
-                                                "eu-west" -> "EU West"
-                                                "eu-central" -> "EU Central"
-                                                "ap-southeast" -> "Asia Pacific"
+                                                "us-east" -> "美國東部"
+                                                "eu-west" -> "歐洲西部"
+                                                "eu-central" -> "歐洲中部"
+                                                "ap-southeast" -> "亞太地區"
                                                 else -> subRegion
                                             }
                                             FilterChip(
@@ -880,7 +860,7 @@ fun SettingsTab(
                                             )
                                         )
                                     },
-                                    label = { Text("Subdomain") },
+                                    label = { Text("子域名") },
                                     placeholder = { Text("my-smp", fontFamily = monoFont) },
                                     suffix = {
                                         Text(
@@ -896,7 +876,7 @@ fun SettingsTab(
 
                                 if (tier == "PRO") {
                                     Text(
-                                        text = "Domain Suffix (Pro)",
+                                        text = "域名後綴（Pro）",
                                         style = MaterialTheme.typography.labelMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -926,7 +906,7 @@ fun SettingsTab(
                                 }
 
                                 Text(
-                                    text = "Relay Region",
+                                    text = "中繼區域",
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -976,7 +956,7 @@ fun SettingsTab(
                                                     onRefreshCloudAccount()
                                                 },
                                                 onFailure = { err ->
-                                                    cloudTunnelFeedback = err.message ?: "Failed to reserve address"
+                                                    cloudTunnelFeedback = err.message ?: "無法預約地址"
                                                 }
                                             )
                                         }
@@ -996,9 +976,9 @@ fun SettingsTab(
                                             strokeWidth = 2.dp
                                         )
                                         Spacer(modifier = Modifier.width(8.dp))
-                                        Text("Reserving Address...", fontWeight = FontWeight.SemiBold)
+                                        Text("正在預約地址...", fontWeight = FontWeight.SemiBold)
                                     } else {
-                                        Text("Reserve Cloud Address", fontWeight = FontWeight.SemiBold)
+                                        Text("預約雲端地址", fontWeight = FontWeight.SemiBold)
                                     }
                                 }
 
@@ -1100,20 +1080,20 @@ fun SettingsTab(
                 mutableStateOf(server.proxyConfig.onlineMode)
             }
 
-            MineServeSettingsGroup(title = "Proxy Network & Linked Servers") {
+            MineServeSettingsGroup(title = "代理網路 & 相關伺服器") {
                 Column(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     Text(
-                        text = "Link backend servers on this device to your ${server.type.displayName}. Applying writes ${if (server.type == ServerType.VELOCITY) "velocity.toml" else "config.yml"}.",
+                        text = "將此設備上的後端伺服器連結至 ${server.type.displayName}。應用寫入 ${if (server.type == ServerType.VELOCITY) "velocity.toml" else "config.yml"}。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
 
                 MineServePreferenceRow(
-                    title = "Proxy Online Mode (Mojang Auth)",
+                    title = "代理線上模式 (Mojang認證)",
                     checked = proxyOnlineMode,
                     onCheckedChange = { proxyOnlineMode = it },
                     icon = Icons.Rounded.Public
@@ -1121,7 +1101,7 @@ fun SettingsTab(
 
                 if (candidateBackends.isEmpty()) {
                     Text(
-                        text = "No backend servers found. Create a Paper, Purpur, Fabric, or Vanilla server to link it here.",
+                        text = "未找到任何後端伺服器。請在此處建立 Paper, Purpur, Fabric 或 Vanilla 伺服器以供連結。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(16.dp)
@@ -1133,7 +1113,7 @@ fun SettingsTab(
                             ?: ProxyNetworkManager.sanitizeAlias(backend.name)
                         MineServePreferenceRow(
                             title = backend.name,
-                            subtitle = "${backend.type.displayName} | 127.0.0.1:${backend.port} | alias: $alias",
+                            subtitle = "${backend.type.displayName} | 127.0.0.1:${backend.port} | 別名: $alias",
                             checked = isLinked,
                             onCheckedChange = { checked ->
                                 routes = if (checked) {
@@ -1173,7 +1153,7 @@ fun SettingsTab(
                                     allServers = allServers
                                 )
                                 onSaveServer(draft.copy(proxyConfig = appliedCfg))
-                                Toast.makeText(context, "Proxy config applied", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "代理設定已應用", Toast.LENGTH_SHORT).show()
                             }
                         },
                         colors = ButtonDefaults.buttonColors(
@@ -1185,7 +1165,7 @@ fun SettingsTab(
                     ) {
                         Icon(Icons.Rounded.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Apply Config", fontWeight = FontWeight.SemiBold)
+                        Text("應用配置", fontWeight = FontWeight.SemiBold)
                     }
 
                     FilledTonalButton(
@@ -1199,7 +1179,7 @@ fun SettingsTab(
                                 }
                                 Toast.makeText(
                                     context,
-                                    "Bound ${routes.size} backend(s) to 127.0.0.1 (online-mode=false)",
+                                    "將 ${routes.size} 後端伺服器連接到 127.0.0.1 (online-mode=false)",
                                     Toast.LENGTH_LONG
                                 ).show()
                             }
@@ -1211,16 +1191,16 @@ fun SettingsTab(
                         shape = ShapeDefaults.Small,
                         modifier = Modifier.weight(1f)
                     ) {
-                        Text("Bind 127.0.0.1")
+                        Text("綁定 127.0.0.1")
                     }
                 }
             }
         } else if (!server.type.isBedrockNative) {
             val isLoopbackBound = props.serverIp.trim() == "127.0.0.1"
-            MineServeSettingsGroup(title = "Proxy Backend") {
+            MineServeSettingsGroup(title = "代理後端伺服器") {
                 MineServePreferenceRow(
-                    title = "Internal Loopback Binding",
-                    subtitle = "Bind server-ip to 127.0.0.1 and set online-mode=false so this server is only reachable through Velocity or BungeeCord.",
+                    title = "內部迴路綁定",
+                    subtitle = "將伺服器 IP 綁定至 127.0.0.1，並設定 online-mode=false，使此伺服器僅透過 Velocity 或 BungeeCord 可達。",
                     checked = isLoopbackBound,
                     onCheckedChange = { enabled ->
                         val updated = props.copy(
@@ -1231,7 +1211,7 @@ fun SettingsTab(
                         onSaveProperties(updated)
                         Toast.makeText(
                             context,
-                            if (enabled) "Bound to 127.0.0.1 (proxy backend mode)" else "Restored public binding (0.0.0.0)",
+                            if (enabled) "綁定至 127.0.0.1（代理後端模式）" else "已恢復公開綁定 (0.0.0.0)",
                             Toast.LENGTH_SHORT
                         ).show()
                     },
@@ -1282,10 +1262,10 @@ fun SettingsTab(
             includePlayerSkins = includeSkins
         )
 
-        MineServeSettingsGroup(title = "Discord Webhook Bridge") {
+        MineServeSettingsGroup(title = "Discord Webhook 橋接") {
             MineServePreferenceRow(
-                title = "Enable Discord Bridge",
-                subtitle = "Broadcast server lifecycle, player join/leave, and backup events to a Discord channel.",
+                title = "啟用 Discord 橋接",
+                subtitle = "將伺服器的運行ifecycle、玩家進出以及備份事件推送到 Discord 頻道。",
                 checked = webhookEnabled,
                 onCheckedChange = {
                     webhookEnabled = it
@@ -1301,7 +1281,7 @@ fun SettingsTab(
                 OutlinedTextField(
                     value = webhookUrl,
                     onValueChange = { webhookUrl = it },
-                    label = { Text("Discord Webhook URL") },
+                    label = { Text("Discord Webhook 網址") },
                     placeholder = { Text("https://discord.com/api/webhooks/...", fontFamily = monoFont) },
                     textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                     singleLine = true,
@@ -1312,31 +1292,31 @@ fun SettingsTab(
             AnimatedVisibility(visible = webhookEnabled) {
                 Column {
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f))
-                    MineServePreferenceRow("Server Online", checked = notifyStart, onCheckedChange = {
+                    MineServePreferenceRow("伺服器已連線", checked = notifyStart, onCheckedChange = {
                         notifyStart = it
                         onSaveServer(server.copy(discordWebhookConfig = buildDiscordConfig()))
                     })
-                    MineServePreferenceRow("Server Offline", checked = notifyStop, onCheckedChange = {
+                    MineServePreferenceRow("伺服器已關閉", checked = notifyStop, onCheckedChange = {
                         notifyStop = it
                         onSaveServer(server.copy(discordWebhookConfig = buildDiscordConfig()))
                     })
-                    MineServePreferenceRow("Crash / Unexpected Exit", checked = notifyCrash, onCheckedChange = {
+                    MineServePreferenceRow("異常退出 / 非預期終止", checked = notifyCrash, onCheckedChange = {
                         notifyCrash = it
                         onSaveServer(server.copy(discordWebhookConfig = buildDiscordConfig()))
                     })
-                    MineServePreferenceRow("Player Join", checked = notifyJoin, onCheckedChange = {
+                    MineServePreferenceRow("玩家加入", checked = notifyJoin, onCheckedChange = {
                         notifyJoin = it
                         onSaveServer(server.copy(discordWebhookConfig = buildDiscordConfig()))
                     })
-                    MineServePreferenceRow("Player Leave", checked = notifyLeave, onCheckedChange = {
+                    MineServePreferenceRow("玩家離開", checked = notifyLeave, onCheckedChange = {
                         notifyLeave = it
                         onSaveServer(server.copy(discordWebhookConfig = buildDiscordConfig()))
                     })
-                    MineServePreferenceRow("Backup Completed", checked = notifyBackup, onCheckedChange = {
+                    MineServePreferenceRow("備份完成", checked = notifyBackup, onCheckedChange = {
                         notifyBackup = it
                         onSaveServer(server.copy(discordWebhookConfig = buildDiscordConfig()))
                     })
-                    MineServePreferenceRow("Include Player Avatar Skins", checked = includeSkins, onCheckedChange = {
+                    MineServePreferenceRow("包含玩家頭像皮膚", checked = includeSkins, onCheckedChange = {
                         includeSkins = it
                         onSaveServer(server.copy(discordWebhookConfig = buildDiscordConfig()))
                     })
@@ -1353,7 +1333,7 @@ fun SettingsTab(
                 Button(
                     onClick = {
                         onSaveServer(server.copy(discordWebhookConfig = buildDiscordConfig()))
-                        Toast.makeText(context, "Discord webhook settings saved", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "Discord webhook 設定已儲存", Toast.LENGTH_SHORT).show()
                     },
                     colors = ButtonDefaults.buttonColors(
                         containerColor = MaterialTheme.colorScheme.primary,
@@ -1364,7 +1344,7 @@ fun SettingsTab(
                 ) {
                     Icon(Icons.Rounded.Save, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("Save", fontWeight = FontWeight.SemiBold)
+                    Text("儲存", fontWeight = FontWeight.SemiBold)
                 }
 
                 FilledTonalButton(
@@ -1376,7 +1356,7 @@ fun SettingsTab(
                             isTestingWebhook = false
                             val msg = res.fold(
                                 onSuccess = { "Test message sent to Discord!" },
-                                onFailure = { err -> err.message ?: "Failed to send test message" }
+                                onFailure = { err -> err.message ?: "無法傳送測試訊息" }
                             )
                             Toast.makeText(context, msg, Toast.LENGTH_LONG).show()
                         }
@@ -1391,7 +1371,7 @@ fun SettingsTab(
                     if (isTestingWebhook) {
                         CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                     } else {
-                        Text("Test Webhook")
+                        Text("測試 webhook")
                     }
                 }
             }

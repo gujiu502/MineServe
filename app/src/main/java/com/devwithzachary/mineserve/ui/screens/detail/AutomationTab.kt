@@ -103,13 +103,13 @@ fun AutomationTab(
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            text = "Smart Idle Sleep & Auto-Wake",
+                            text = "智能空閒睡眠與自動喚醒",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                         Text(
-                            text = "Preserve battery and RAM with zero-overhead standby",
+                            text = "保留電池和 RAM，零開銷待機",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -117,8 +117,8 @@ fun AutomationTab(
                 }
 
                 MineServePreferenceRow(
-                    title = "Auto-Shutdown when Idle",
-                    subtitle = "Stops the server after N minutes of 0 connected players to save battery and prevent heat.",
+                    title = "當 idle 時自動關機",
+                    subtitle = "在無連線玩家 N 分鐘後停止伺服器以節省電力並防止過熱。",
                     checked = automation.idleSleepEnabled,
                     onCheckedChange = { enabled ->
                         onSaveAutomationConfig(automation.copy(idleSleepEnabled = enabled))
@@ -131,7 +131,7 @@ fun AutomationTab(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = "Shutdown Timeout",
+                            text = "關機超時",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -160,8 +160,8 @@ fun AutomationTab(
                 }
 
                 MineServePreferenceRow(
-                    title = "Auto-Wake on Ping",
-                    subtitle = "Keeps a lightweight standby listener on port ${server.port} and starts the server when a player joins.",
+                    title = "Ping 時間啟動",
+                    subtitle = "在端口 ${server.port} 上保持輕量級待機監聽器，當玩家加入時啟動伺服器。",
                     checked = automation.autoWakeOnPing,
                     onCheckedChange = { enabled ->
                         onSaveAutomationConfig(automation.copy(autoWakeOnPing = enabled))
@@ -187,17 +187,17 @@ fun AutomationTab(
                     ) {
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = "Standby Status",
+                                text = "待機狀態",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontWeight = FontWeight.Bold
                             )
                             val statusText = when {
-                                isStandbyActive -> "Standby Active - Listening on port ${server.port}"
-                                status == ServerStatus.RUNNING && automation.idleSleepEnabled -> "Active - Sleep armed (${automation.idleSleepTimeoutMinutes}m)"
-                                status == ServerStatus.RUNNING -> "Active - Running server process"
-                                automation.autoWakeOnPing -> "Offline - Standby ready"
-                                else -> "Offline - Auto-Wake disabled"
+                                isStandbyActive -> "待機中 - 正在監聽端口 ${server.port}"
+                                status == ServerStatus.RUNNING && automation.idleSleepEnabled -> "活動 - 睡眠已設定 (${automation.idleSleepTimeoutMinutes} 分鐘)"
+                                status == ServerStatus.RUNNING -> "活動 - 執行伺服器流程"
+                                automation.autoWakeOnPing -> "離線 - 待機準備就緒"
+                                else -> "離線 - 自動喚醒功能關閉"
                             }
                             val statusColor = when {
                                 isStandbyActive -> MaterialTheme.colorScheme.tertiary
@@ -220,7 +220,7 @@ fun AutomationTab(
                                     onClick = onExitStandby,
                                     shape = ShapeDefaults.Small
                                 ) {
-                                    Text("Exit Standby", style = MaterialTheme.typography.labelMedium)
+                                    Text("退出待機模式", style = MaterialTheme.typography.labelMedium)
                                 }
                             } else if (automation.autoWakeOnPing) {
                                 FilledTonalButton(
@@ -231,7 +231,7 @@ fun AutomationTab(
                                     ),
                                     shape = ShapeDefaults.Small
                                 ) {
-                                    Text("Arm Standby", fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelMedium)
+                                    Text("啟用待機模式", fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.labelMedium)
                                 }
                             }
                         }
@@ -269,13 +269,13 @@ fun AutomationTab(
                         }
                         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = "Scheduled Tasks",
+                                text = "排程任務",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Automated backups, restarts, and timed announcements",
+                                text = "自動備份、重啟與時間提醒公告",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
@@ -292,7 +292,7 @@ fun AutomationTab(
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Add,
-                            contentDescription = "Add Task",
+                            contentDescription = "新增任務",
                             tint = MaterialTheme.colorScheme.primary
                         )
                     }
@@ -301,8 +301,8 @@ fun AutomationTab(
                 if (automation.scheduledTasks.isEmpty()) {
                     MineServeEmptyState(
                         icon = Icons.Rounded.Timer,
-                        title = "No Scheduled Tasks Yet",
-                        supportingText = "Create scheduled world backups every 6 hours, automated nightly restarts at 4:00 AM, or repeating announcements.",
+                        title = "尚未設定的計劃任務",
+                        supportingText = "每六小時自動備份世界，自動在凌晨 4:00 重啟伺服器或執行週期性公告。",
                         actionLabel = "Add First Scheduled Task",
                         onActionClick = { showAddTaskDialog = true }
                     )
@@ -335,7 +335,7 @@ fun AutomationTab(
                         ) {
                             Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Add Another Scheduled Task", fontWeight = FontWeight.SemiBold)
+                            Text("新增另一個計劃任務", fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }

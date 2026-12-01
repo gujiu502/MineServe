@@ -146,14 +146,14 @@ fun WizardStep4Review(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "Server Binary Source",
+                    text = "伺服器二進制源檔",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
                 )
                 if (localJarUri == null) {
                     Text(
-                        text = "Downloads automatically (resumable in background), or import a local .jar / .zip file.",
+                        text = "下載會自動進行（支援背景重傳），或匯入本地 .jar / .zip 文件。",
                         style = MaterialTheme.typography.bodySmall,
                         color = Slate400
                     )
@@ -165,7 +165,7 @@ fun WizardStep4Review(
                     ) {
                         Icon(Icons.Default.FolderOpen, contentDescription = null, tint = EmeraldLight, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Import Local Server File (.jar / .zip)", color = EmeraldLight, fontWeight = FontWeight.SemiBold)
+                        Text("匯入本地伺服器檔案 (.jar / .zip)", color = EmeraldLight, fontWeight = FontWeight.SemiBold)
                     }
                 } else {
                     Row(
@@ -174,13 +174,13 @@ fun WizardStep4Review(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Using local file: ${localJarUri.lastPathSegment ?: "selected"}",
+                            text = "使用本地文件: ${localJarUri.lastPathSegment ?: "selected"}",
                             style = MaterialTheme.typography.bodySmall,
                             color = EmeraldLight,
                             modifier = Modifier.weight(1f)
                         )
                         IconButton(onClick = onClearLocalJar, modifier = Modifier.size(28.dp)) {
-                            Icon(Icons.Default.Close, contentDescription = "Clear local file", tint = Slate400, modifier = Modifier.size(16.dp))
+                            Icon(Icons.Default.Close, contentDescription = "清除本地文件", tint = Slate400, modifier = Modifier.size(16.dp))
                         }
                     }
                 }
@@ -208,13 +208,13 @@ fun WizardStep4Review(
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            text = "Experimental Bedrock Support (Beta)",
+                            text = "實驗性 Bedrock 支援 (Beta)",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = GoldYellow
                         )
                         Text(
-                            text = "Mojang Bedrock Dedicated Server is in early beta and uses qemu-x86_64 emulation on ARM64 devices. Some features or client connections may experience unexpected behavior.",
+                            text = "Mojang Bedrock 獨立伺服器處於早期測試階段，並在 ARM64 處理器上使用 qemu-x86_64 運行模擬。某些功能或客戶端連接可能出現意外行為。",
                             style = MaterialTheme.typography.bodySmall,
                             color = Color.White.copy(alpha = 0.9f)
                         )

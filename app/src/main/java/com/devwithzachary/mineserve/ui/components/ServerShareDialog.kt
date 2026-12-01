@@ -101,7 +101,7 @@ fun ServerShareDialog(
 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Share Server",
+                        text = "共用伺服器",
                         style = MaterialTheme.typography.titleLarge,
                         color = colorScheme.onSurface
                     )
@@ -139,7 +139,7 @@ fun ServerShareDialog(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(Icons.Rounded.Public, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Text("Public Online", maxLines = 1)
+                            Text("公開線上", maxLines = 1)
                         }
                     }
                 )
@@ -154,7 +154,7 @@ fun ServerShareDialog(
                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             Icon(Icons.Rounded.Wifi, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Text("Local Wi-Fi", maxLines = 1)
+                            Text("本地 Wi-Fi", maxLines = 1)
                         }
                     }
                 )
@@ -180,7 +180,7 @@ fun ServerShareDialog(
                                     address = fullAddress,
                                     isPublicTunnel = true,
                                     onCopied = {
-                                        Toast.makeText(context, "Copied $it", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, "複製 $it", Toast.LENGTH_SHORT).show()
                                     }
                                 )
 
@@ -198,7 +198,7 @@ fun ServerShareDialog(
                                                 }
                                                 context.startActivity(intent)
                                             }.onFailure {
-                                                Toast.makeText(context, "Minecraft Bedrock is not installed", Toast.LENGTH_SHORT).show()
+                                                Toast.makeText(context, "Minecraft Bedrock 沒有安裝", Toast.LENGTH_SHORT).show()
                                             }
                                         },
                                         colors = ButtonDefaults.buttonColors(
@@ -210,7 +210,7 @@ fun ServerShareDialog(
                                     ) {
                                         Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text("Join Bedrock")
+                                        Text("加入 Bedrock")
                                     }
 
                                     FilledTonalButton(
@@ -235,7 +235,7 @@ fun ServerShareDialog(
                                     ) {
                                         Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(4.dp))
-                                        Text("Share Invite")
+                                        Text("分享邀請")
                                     }
                                 }
                             }
@@ -258,12 +258,12 @@ fun ServerShareDialog(
                                         modifier = Modifier.size(36.dp)
                                     )
                                     Text(
-                                        text = "Playit.gg Account Setup Required",
+                                        text = "Playit.gg 賬戶設定所需",
                                         style = MaterialTheme.typography.titleMedium,
                                         color = colorScheme.onSurface
                                     )
                                     Text(
-                                        text = "Tap below to link and claim your tunnel in your browser.",
+                                        text = "點擊下方連結並在瀏覽器中申請您的隧道。",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = colorScheme.onSurfaceVariant
                                     )
@@ -282,7 +282,7 @@ fun ServerShareDialog(
                                     ) {
                                         Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
                                         Spacer(modifier = Modifier.width(6.dp))
-                                        Text("Claim Tunnel on Playit.gg")
+                                        Text("在 Playit.gg 上申請隧道")
                                     }
                                 } else {
                                     CircularProgressIndicator(color = colorScheme.primary, modifier = Modifier.size(36.dp))
@@ -304,12 +304,12 @@ fun ServerShareDialog(
                                 verticalArrangement = Arrangement.spacedBy(12.dp)
                             ) {
                                 Text(
-                                    text = "Public Online Link is currently offline.",
+                                    text = "公開網路連線目前無法使用。",
                                     style = MaterialTheme.typography.titleSmall,
                                     color = colorScheme.onSurface
                                 )
                                 Text(
-                                    text = "Enable the tunnel to allow remote friends on Cellular (4G/5G) or outside your home Wi-Fi to join without port forwarding.",
+                                    text = "啟用隧道可讓遠端朋友透過行動裝置 (4G/5G) 或外接 Wi-Fi 無需端口轉換即可加入，並支援無線網路使用者。",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = colorScheme.onSurfaceVariant
                                 )
@@ -324,7 +324,7 @@ fun ServerShareDialog(
                                 ) {
                                     Icon(Icons.Rounded.Public, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(6.dp))
-                                    Text("Enable Public Tunnel")
+                                    Text("啟用公開隧道")
                                 }
                             }
                         }
@@ -348,7 +348,7 @@ fun ServerShareDialog(
                             address = fullAddress,
                             isPublicTunnel = false,
                             onCopied = {
-                                Toast.makeText(context, "Copied $it", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "複製 $it", Toast.LENGTH_SHORT).show()
                             }
                         )
 
@@ -364,7 +364,7 @@ fun ServerShareDialog(
                                         }
                                         context.startActivity(intent)
                                     }.onFailure {
-                                        Toast.makeText(context, "Minecraft Bedrock is not installed", Toast.LENGTH_SHORT).show()
+                                        Toast.makeText(context, "Minecraft Bedrock 沒有安裝", Toast.LENGTH_SHORT).show()
                                     }
                                 },
                                 colors = ButtonDefaults.buttonColors(
@@ -376,7 +376,7 @@ fun ServerShareDialog(
                             ) {
                                 Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Join Bedrock")
+                                Text("加入 Bedrock")
                             }
 
                             FilledTonalButton(
@@ -401,7 +401,7 @@ fun ServerShareDialog(
                             ) {
                                 Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Share Invite")
+                                Text("分享邀請")
                             }
                         }
                     }
@@ -412,7 +412,7 @@ fun ServerShareDialog(
                 onClick = onDismiss,
                 modifier = Modifier.align(Alignment.End)
             ) {
-                Text("Close", color = colorScheme.onSurfaceVariant)
+                Text("關閉", color = colorScheme.onSurfaceVariant)
             }
             Spacer(modifier = Modifier.height(8.dp))
         }

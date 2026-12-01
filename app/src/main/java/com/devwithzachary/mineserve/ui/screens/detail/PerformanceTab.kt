@@ -152,7 +152,7 @@ fun PerformanceTab(
                         Surface(color = colorScheme.outline, shape = CircleShape, modifier = Modifier.fillMaxSize()) {}
                     }
                     Text(
-                        text = "Server is currently offline. Start the server to view live CPU, Memory, and TPS / MSPT telemetry.",
+                        text = "伺服器目前處於離線狀態。啟動伺服器以查看活躍 CPU、記憶體及 TPS / MSPT 記錄。",
                         style = MaterialTheme.typography.bodySmall,
                         color = colorScheme.onSurfaceVariant
                     )
@@ -181,11 +181,11 @@ fun PerformanceTab(
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            text = "Low Device Storage Warning",
+                            text = "低設備儲存警告",
                             style = MaterialTheme.typography.titleSmall
                         )
                         Text(
-                            text = "Only ${formatStorageSize(freeDiskBytes)} free space remaining. World saving may be interrupted if storage is exhausted.",
+                            text = "僅剩 ${formatStorageSize(freeDiskBytes)} MB 的自由空間。若儲存空間耗盡，世界保存可能被中斷。",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -202,16 +202,16 @@ fun PerformanceTab(
                 title = "CPU",
                 value = if (isOnline) String.format(Locale.US, "%.1f%%", cpuPct) else "0.0%",
                 progress = animatedCpuProgress,
-                supportingText = if (isOnline) "Active Load" else "Engine Idle",
+                supportingText = if (isOnline) "正在載入" else "引擎閒置",
                 icon = Icons.Rounded.Speed,
                 modifier = Modifier.weight(1f)
             )
 
             MetricTelemetryTile(
-                title = "Memory",
+                title = "記憶體",
                 value = if (isOnline) "$ramUsedMb MB" else "0 MB",
                 progress = if (server.type.isBedrockNative) 0f else animatedRamProgress,
-                supportingText = if (server.type.isBedrockNative) "Native C++ RSS" else "$ramPercentage% of $ramMaxMb MB",
+                supportingText = if (server.type.isBedrockNative) "原生 C++ RSS" else "$ramMaxMb MB 的 $ramPercentage%",
                 icon = Icons.Rounded.Memory,
                 modifier = Modifier.weight(1f)
             )
@@ -223,18 +223,18 @@ fun PerformanceTab(
         ) {
             MetricTelemetryTile(
                 title = "TPS / MSPT",
-                value = if (isOnline) String.format(Locale.US, "%.1f TPS", tps) else "Offline",
+                value = if (isOnline) String.format(Locale.US, "%.1f TPS", tps) else "離線",
                 progress = tpsLoadProgress,
-                supportingText = if (isOnline) "${String.format(Locale.US, "%.1f", mspt)} ms / 50 ms" else "Process Stopped",
+                supportingText = if (isOnline) "${String.format(Locale.US, "%.1f", mspt)} ms / 50 ms" else "程序已停止",
                 icon = Icons.Rounded.Timer,
                 modifier = Modifier.weight(1f)
             )
 
             MetricTelemetryTile(
-                title = "Players",
+                title = "玩家",
                 value = playerCount.toString(),
                 progress = (playerCount / 20f).coerceIn(0f, 1f),
-                supportingText = if (isOnline) "Online now" else "Server stopped",
+                supportingText = if (isOnline) "現在線上" else "伺服器已停止",
                 icon = Icons.Rounded.People,
                 modifier = Modifier.weight(1f)
             )
@@ -254,14 +254,14 @@ fun PerformanceTab(
             val pct = if (isOnline && ramMaxMb > 0) (ramUsedMb.toFloat() / ramMaxMb.toFloat()) * 100f else 0f
             listOf(
                 TelemetryChartSeries(
-                    label = "Memory (%)",
+                    label = "記憶體 (%)",
                     values = if (isOnline) listOf(pct * 0.85f, pct * 0.92f, pct) else listOf(0f, 0f),
                     color = TelemetrySeriesColor.Diamond
                 )
             )
         }
         MineServeTelemetryChart(
-            title = "Memory",
+            title = "記憶體",
             series = memorySampleSeries,
             currentValueText = if (isOnline) "$ramUsedMb / $ramMaxMb MB" else "0 MB",
             minValue = 0f,
@@ -287,19 +287,19 @@ fun PerformanceTab(
                         modifier = Modifier.size(20.dp)
                     )
                     Text(
-                        text = "Server Lag Diagnostic Detected",
+                        text = "伺服器 lag 設定偵測到",
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
                 Spacer(modifier = Modifier.height(6.dp))
                 Text(
-                    text = "The game loop is taking ${String.format(Locale.US, "%.1f", mspt)} ms per tick, exceeding the 50.0 ms tick budget.",
+                    text = "遊戲循環每幀耗時 ${String.format(Locale.US, "%.1f", mspt)} 毫秒，超過 50.0 毫秒的循環預算。",
                     style = MaterialTheme.typography.bodySmall
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "- Reduce view-distance to 6-8 and simulation-distance to 4.\n- Check for dense entity farms near spawn." +
-                        if (!server.type.isBedrockNative) "\n- Apply Aikar's G1GC JVM flags below." else "",
+                    text = "- 將視距減少至 6-8，並將模擬距離設定為 4。\n- 檢查 spawn 周圍是否有密集的生物農場。" +
+                        if (!server.type.isBedrockNative) "\n- 該使用 Aikar 的 G1GC JVM 格式以下。" else "",
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -325,14 +325,14 @@ fun PerformanceTab(
                             modifier = Modifier.size(20.dp)
                         )
                         Text(
-                            text = "JVM Tuning & Garbage Collection",
+                            text = "JVM 微調與垃圾回收",
                             style = MaterialTheme.typography.titleMedium,
                             color = colorScheme.onSurface
                         )
                     }
 
                     Text(
-                        text = "Aikar's optimized G1GC flags tune Java memory allocation for minimal pause times and reduced CPU spikes.",
+                        text = "Aikar 的優化 G1GC 格式可調整 Java 變數分配，以減少停頓時間和降低 CPU 頻率波動。",
                         style = MaterialTheme.typography.bodySmall,
                         color = colorScheme.onSurfaceVariant
                     )
@@ -357,7 +357,7 @@ fun PerformanceTab(
                                     modifier = Modifier.size(18.dp)
                                 )
                                 Text(
-                                    text = "Aikar's Optimized GC Flags are actively applied.",
+                                    text = "Aikar 的 Optimized GC Flags 正在被應用。",
                                     style = MaterialTheme.typography.bodySmall
                                 )
                             }
@@ -366,7 +366,7 @@ fun PerformanceTab(
                         FilledTonalButton(
                             onClick = {
                                 onUpdateServer(server.copy(jvmArgs = AIKAR_FLAGS))
-                                Toast.makeText(context, "Aikar's JVM flags applied! Restart server to take effect.", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(context, "Aikar 的 JVM 格式已成功應用！請重新啟動伺服器以生效。", Toast.LENGTH_SHORT).show()
                             },
                             shape = ShapeDefaults.Medium,
                             modifier = Modifier.fillMaxWidth()
@@ -377,7 +377,7 @@ fun PerformanceTab(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(modifier = Modifier.width(8.dp))
-                            Text("Apply Aikar's Flags to Server")
+                            Text("將 Aikar 的旗標應用於伺服器")
                         }
                     }
                 }
@@ -403,7 +403,7 @@ fun PerformanceTab(
                         modifier = Modifier.size(20.dp)
                     )
                     Text(
-                        text = "Process & CPU Diagnostics",
+                        text = "程序與 CPU 設定診斷",
                         style = MaterialTheme.typography.titleMedium,
                         color = colorScheme.onSurface
                     )
@@ -411,10 +411,10 @@ fun PerformanceTab(
 
                 HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.4f))
 
-                PerformanceInfoRow(label = "Process Status", value = status.name, monoValue = true)
-                PerformanceInfoRow(label = "Process ID (PID)", value = if (pid > 0) pid.toString() else "None", monoValue = true)
+                PerformanceInfoRow(label = "處理狀態", value = status.name, monoValue = true)
+                PerformanceInfoRow(label = "進程 ID (PID)", value = if (pid > 0) pid.toString() else "None", monoValue = true)
                 PerformanceInfoRow(
-                    label = if (server.type.isBedrockNative) "Runtime Engine" else "Java Runtime",
+                    label = if (server.type.isBedrockNative) "運行引擎" else "Java 迴調程式",
                     value = if (server.type.isBedrockNative) {
                         val isX86_64 = Build.SUPPORTED_ABIS.firstOrNull()?.contains("x86_64") == true
                         if (isX86_64) "Native Linux x86_64" else "Native x86_64 (qemu-x86_64)"
@@ -423,7 +423,7 @@ fun PerformanceTab(
                     }
                 )
                 PerformanceInfoRow(
-                    label = "Server Port",
+                    label = "伺服器連接埠",
                     value = if (server.type.isBedrockNative) "${server.port} (UDP)" else "${server.port} (TCP/UDP)",
                     monoValue = true
                 )
@@ -449,7 +449,7 @@ fun PerformanceTab(
                         modifier = Modifier.size(20.dp)
                     )
                     Text(
-                        text = "Disk & Storage Footprint",
+                        text = "磁碟與儲存空間佔用",
                         style = MaterialTheme.typography.titleMedium,
                         color = colorScheme.onSurface
                     )
@@ -469,10 +469,10 @@ fun PerformanceTab(
 
                 HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.4f))
 
-                PerformanceInfoRow(label = "Server Folder Size", value = formattedDisk, monoValue = true)
-                PerformanceInfoRow(label = "Container Path", value = "/servers/${server.id}", monoValue = true)
-                PerformanceInfoRow(label = "Primary Jar File", value = server.jarFileName, monoValue = true)
-                PerformanceInfoRow(label = "Device Free Space", value = formatStorageSize(freeDiskBytes), monoValue = true)
+                PerformanceInfoRow(label = "伺服器資料夾大小", value = formattedDisk, monoValue = true)
+                PerformanceInfoRow(label = "容器路徑", value = "/servers/${server.id}", monoValue = true)
+                PerformanceInfoRow(label = "主 Jar 檔案", value = server.jarFileName, monoValue = true)
+                PerformanceInfoRow(label = "設備空閒空間", value = formatStorageSize(freeDiskBytes), monoValue = true)
             }
         }
     }
@@ -509,7 +509,7 @@ fun RollingTelemetryChartCard(
         val dataPoints = if (selectedMetric == 0) tpsHistory else msptHistory
         val series = listOf(
             TelemetryChartSeries(
-                label = if (selectedMetric == 0) "TPS (Target 20.0)" else "MSPT (Budget 50ms)",
+                label = if (selectedMetric == 0) "TPS (目標 20.0)" else "MSPT (預算 50ms)",
                 values = if (isOnline && dataPoints.size >= 2) dataPoints else listOf(0f, 0f),
                 color = TelemetrySeriesColor.Emerald
             )
@@ -519,7 +519,7 @@ fun RollingTelemetryChartCard(
             title = "TPS / MSPT",
             series = series,
             currentValueText = if (!isOnline) {
-                "Offline"
+                "離線"
             } else if (selectedMetric == 0) {
                 String.format(Locale.US, "%.1f TPS", currentTps)
             } else {

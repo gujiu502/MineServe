@@ -231,8 +231,8 @@ class MineServeForegroundService : Service() {
             processManager.stopAllServers()
             MineServeWidgetProvider.updateAllWidgets(applicationContext)
             postSafeguardAlertNotification(
-                title = "Low Battery Safeguard",
-                message = "Servers stopped at $batteryPct% battery (threshold: ${config.minBatteryPercent}%)."
+                title = "低電池保護",
+                message = "伺服器在 $batteryPct% 電池狀態下停止 (閾值: ${config.minBatteryPercent}%)"
             )
             return
         }
@@ -242,8 +242,8 @@ class MineServeForegroundService : Service() {
             processManager.stopAllServers()
             MineServeWidgetProvider.updateAllWidgets(applicationContext)
             postSafeguardAlertNotification(
-                title = "Thermal Safeguard",
-                message = "Servers stopped at ${"%.1f".format(tempC)}°C (threshold: ${config.maxBatteryTempC}°C)."
+                title = "熱力保護",
+                message = "伺服器已停止於 ${"%.1f".format(tempC)}°C（閾值： ${config.maxBatteryTempC}°C）。"
             )
         }
     }
@@ -300,14 +300,14 @@ class MineServeForegroundService : Service() {
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("MineServe Server Engine")
+            .setContentTitle("MineServe 伺服器引擎")
             .setContentText(contentText)
             .setContentIntent(openPendingIntent)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-            .addAction(0, "Stop Servers", stopAllPendingIntent)
+            .addAction(0, "停止伺服器", stopAllPendingIntent)
             .build()
     }
 

@@ -68,14 +68,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.documentfile.provider.DocumentFile
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.devwithzachary.mineserve.BuildConfig
 import com.devwithzachary.mineserve.R
 import com.devwithzachary.mineserve.backup.cloud.CloudBackupConfig
 import com.devwithzachary.mineserve.backup.cloud.CloudBackupManager
 import com.devwithzachary.mineserve.backup.cloud.CloudProviderType
 import com.devwithzachary.mineserve.cloud.CloudAccountState
 import com.devwithzachary.mineserve.cloud.CloudBackupItem
-import com.devwithzachary.mineserve.cloud.CloudPricing
 import com.devwithzachary.mineserve.designsystem.components.MineServeCard
 import com.devwithzachary.mineserve.designsystem.components.MineServeDialog
 import com.devwithzachary.mineserve.designsystem.components.MineServeEmptyState
@@ -114,7 +112,7 @@ fun BackupsTab(
     onRefreshCloudBackups: () -> Unit = {},
     onRestoreCloudBackup: (CloudBackupItem, (Result<Unit>) -> Unit) -> Unit = { _, _ -> },
     onDeleteCloudBackup: (CloudBackupItem, (Result<Unit>) -> Unit) -> Unit = { _, _ -> },
-    onOpenCloudPortal: () -> Unit = {},
+    onOpenCloudAccount: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -173,9 +171,9 @@ fun BackupsTab(
                 if (server != null && onSaveServer != null) {
                     onSaveServer(server.copy(cloudBackupConfig = updated))
                 }
-                Toast.makeText(context, "Storage folder connected!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "儲存資料夾已連接!", Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
-                Toast.makeText(context, "Could not persist folder permission: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "無法持久化資料夾權限：${e.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -196,8 +194,8 @@ fun BackupsTab(
         val target = backupToRestore!!
         MineServeDialog(
             onDismissRequest = { backupToRestore = null },
-            title = "Restore World Backup?",
-            confirmLabel = "Restore World",
+            title = "恢復世界備份?",
+            confirmLabel = "恢復世界",
             onConfirm = {
                 val backup = target
                 backupToRestore = null
@@ -216,7 +214,7 @@ fun BackupsTab(
             isDestructive = true
         ) {
             Text(
-                text = "Restoring '${target.name}' will overwrite your current world with this snapshot. Any unsaved changes or blocks placed since this backup was created will be replaced.",
+                text = "恢復 '${target.name}' 將會覆蓋您當前的世界，所有自該備份創建後未保存的變更或方塊將被取代。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -317,7 +315,7 @@ fun BackupsTab(
                     strokeWidth = 2.dp
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Zipping World...", fontWeight = FontWeight.Bold)
+                Text("壓縮世界...", fontWeight = FontWeight.Bold)
             } else {
                 Icon(Icons.Rounded.Backup, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
@@ -370,10 +368,10 @@ fun BackupsTab(
         }
 
         // Section: Cloud Backup Sync
-        MineServeSettingsGroup(title = "Cloud Backup Sync") {
+        MineServeSettingsGroup(title = "雲端備份同步") {
             MineServePreferenceRow(
-                title = "Enable Cloud Backup Sync",
-                subtitle = "Sync world backups off-device using Nextcloud, ownCloud, WebDAV, or an Android storage folder.",
+                title = "啟用雲端備份同步",
+                subtitle = "使用 Nextcloud、ownCloud、WebDAV 或 Android 儲存資料夾同步儲存的伺服器備份",
                 checked = cloudConfig.enabled,
                 onCheckedChange = {
                     val updated = cloudConfig.copy(enabled = it)
@@ -387,8 +385,8 @@ fun BackupsTab(
 
             if (cloudConfig.enabled) {
                 MineServePreferenceRow(
-                    title = "Auto-Sync on Backup Creation",
-                    subtitle = "Upload automatically when a new world snapshot is zipped",
+                    title = "自動同步於備份建立時",
+                    subtitle = "當新世界快照壓縮後自動上傳",
                     checked = cloudConfig.autoSyncOnBackup,
                     onCheckedChange = {
                         val updated = cloudConfig.copy(autoSyncOnBackup = it)
@@ -404,7 +402,7 @@ fun BackupsTab(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     Text(
-                        text = "Storage Provider",
+                        text = "儲存提供者",
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -443,27 +441,25 @@ fun BackupsTab(
                             ) {
                                 if (!cloudAccountState.isLinked) {
                                     Text(
-                                        text = "MineServe Cloud Not Linked",
+                                        text = "MineServe Cloud 未連接",
                                         style = MaterialTheme.typography.bodySmall,
                                         fontWeight = FontWeight.SemiBold,
                                         color = extColors.warning
                                     )
                                     Text(
-                                        text = "Sign in to MineServe Cloud in Settings to sync world backups to encrypted Cloudflare R2 storage (10 GB on Plus, 50 GB on Pro).",
+                                        text = "登入同步世界備份",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
                                     FilledTonalButton(
-                                        onClick = onOpenCloudPortal,
+                                        onClick = onOpenCloudAccount,
                                         shape = ShapeDefaults.Small,
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
-                                        Text(
-                                            text = if (BuildConfig.IS_PLAY_STORE) "Sign In to MineServe Cloud" else "Open MineServe Cloud Portal"
-                                        )
+                                        Text("登入MineServe雲端服務")
                                     }
                                 } else {
-                                    val tier = profile?.tier?.uppercase() ?: "FREE"
+                                    val tier = profile?.tier?.uppercase() ?: "免費"
                                     val usedMb = (profile?.storageUsedBytes ?: 0L) / (1024.0 * 1024.0)
                                     val quotaGb = (profile?.storageQuotaBytes ?: 0L) / (1024L * 1024L * 1024L)
                                     Text(
@@ -473,27 +469,11 @@ fun BackupsTab(
                                         color = MaterialTheme.colorScheme.primary
                                     )
                                     if (tier == "FREE") {
-                                        if (BuildConfig.IS_PLAY_STORE) {
-                                            Text(
-                                                text = "Encrypted Cloud Backups require an active MineServe Plus or Pro membership. Plan changes and purchases are not available in this app.",
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = extColors.warning
-                                            )
-                                        } else {
-                                            val pricing = remember { CloudPricing.current() }
-                                            Text(
-                                                text = "Encrypted Cloud Backups require MineServe Plus (7-day free trial, then ${pricing.plusMonthly}/mo, 10 GB) or Pro (${pricing.proMonthly}/mo, 50 GB).",
-                                                style = MaterialTheme.typography.bodySmall,
-                                                color = extColors.warning
-                                            )
-                                            FilledTonalButton(
-                                                onClick = onOpenCloudPortal,
-                                                shape = ShapeDefaults.Small,
-                                                modifier = Modifier.fillMaxWidth()
-                                            ) {
-                                                Text("Start 7-Day Free Trial in Cloud Portal")
-                                            }
-                                        }
+                                        Text(
+                                            text = "此帳戶無法使用雲端備份同步。",
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = extColors.warning
+                                        )
                                     } else {
                                         MineServeTableMonoText(
                                             text = String.format(
@@ -518,7 +498,7 @@ fun BackupsTab(
                                     onSaveServer(server.copy(cloudBackupConfig = updated))
                                 }
                             },
-                            label = { Text("WebDAV Server URL") },
+                            label = { Text("WebDAV伺服器網址") },
                             placeholder = { Text("https://cloud.example.com/remote.php/dav/files/user/", fontFamily = monoFont) },
                             textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                             singleLine = true,
@@ -535,7 +515,7 @@ fun BackupsTab(
                                         onSaveServer(server.copy(cloudBackupConfig = updated))
                                     }
                                 },
-                                label = { Text("Username") },
+                                label = { Text("使用者名稱") },
                                 singleLine = true,
                                 modifier = Modifier.weight(1f)
                             )
@@ -549,7 +529,7 @@ fun BackupsTab(
                                         onSaveServer(server.copy(cloudBackupConfig = updated))
                                     }
                                 },
-                                label = { Text("Password / Token") },
+                                label = { Text("密碼 / Token") },
                                 singleLine = true,
                                 visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
                                 trailingIcon = {
@@ -573,7 +553,7 @@ fun BackupsTab(
                                     onSaveServer(server.copy(cloudBackupConfig = updated))
                                 }
                             },
-                            label = { Text("Remote Folder Path") },
+                            label = { Text("遠端資料夾路徑") },
                             placeholder = { Text("/MineServe/Backups", fontFamily = monoFont) },
                             textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                             singleLine = true,
@@ -589,7 +569,7 @@ fun BackupsTab(
                                     isTestingConnection = false
                                     result.fold(
                                         onSuccess = { msg -> Toast.makeText(context, msg, Toast.LENGTH_SHORT).show() },
-                                        onFailure = { err -> Toast.makeText(context, "Connection failed: ${err.message}", Toast.LENGTH_LONG).show() }
+                                        onFailure = { err -> Toast.makeText(context, "連線失敗：${err.message}", Toast.LENGTH_LONG).show() }
                                     )
                                 }
                             },
@@ -600,11 +580,11 @@ fun BackupsTab(
                             if (isTestingConnection) {
                                 CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Testing WebDAV Connection...")
+                                Text("測試 WebDAV 連線中...")
                             } else {
                                 Icon(Icons.Rounded.CloudSync, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(8.dp))
-                                Text("Test WebDAV Connection")
+                                Text("測試 WebDAV 連線")
                             }
                         }
                     } else {
@@ -612,7 +592,7 @@ fun BackupsTab(
                         val selectedFolderName = if (!safUri.isNullOrBlank()) {
                             try {
                                 val doc = DocumentFile.fromTreeUri(context, Uri.parse(safUri))
-                                doc?.name ?: "Connected Folder"
+                                doc?.name ?: "已連接的資料夾"
                             } catch (_: Exception) {
                                 "Connected Storage Folder"
                             }
@@ -628,7 +608,7 @@ fun BackupsTab(
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Text(
-                                    text = if (selectedFolderName != null) "Folder: $selectedFolderName" else "No cloud/storage folder linked yet.",
+                                    text = if (selectedFolderName != null) "資料夾：$selectedFolderName" else "尚未連結任何雲端/儲存目錄。",
                                     style = MaterialTheme.typography.bodySmall,
                                     fontWeight = FontWeight.SemiBold,
                                     color = if (selectedFolderName != null) {
@@ -650,7 +630,7 @@ fun BackupsTab(
                                     Icon(Icons.Rounded.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = if (selectedFolderName != null) "Change Storage Folder" else "Pick Cloud / SD Folder",
+                                        text = if (selectedFolderName != null) "更改儲存目錄" else "選擇雲端 / SD 目錄",
                                         fontWeight = FontWeight.SemiBold
                                     )
                                 }
@@ -665,8 +645,8 @@ fun BackupsTab(
         if (backups.isEmpty()) {
             MineServeEmptyState(
                 icon = Icons.Rounded.Backup,
-                title = "No Backups Yet",
-                supportingText = "Create a world backup snapshot above before updating plugins, modifying world configs, or making major changes."
+                title = "尚未有備份",
+                supportingText = "在更新模組、修改世界設定或進行重大變更前，請先建立世界備份快照。"
             )
         } else {
             val dateFormat = remember { SimpleDateFormat("MMM dd, yyyy - HH:mm:ss", Locale.getDefault()) }
@@ -775,7 +755,7 @@ fun BackupsTab(
                                         } else {
                                             Icon(Icons.Rounded.CloudUpload, contentDescription = null, modifier = Modifier.size(15.dp))
                                             Spacer(modifier = Modifier.width(4.dp))
-                                            Text("Cloud", style = MaterialTheme.typography.labelMedium, maxLines = 1)
+                                            Text("雲端", style = MaterialTheme.typography.labelMedium, maxLines = 1)
                                         }
                                     }
                                 }
@@ -828,7 +808,7 @@ fun BackupsTab(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Rounded.Share,
-                                        contentDescription = "Share",
+                                        contentDescription = "分享",
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(18.dp)
                                     )
@@ -867,7 +847,7 @@ fun BackupsTab(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "MineServe Cloud Snapshots",
+                    text = "MineServe 雲端快照",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -884,7 +864,7 @@ fun BackupsTab(
             if (cloudBackups.isEmpty() && !isCloudBackupsLoading) {
                 MineServeCard(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "No cloud snapshots stored for this server yet. Tap Cloud on any local backup above to upload it.",
+                        text = "此伺服器目前無任何雲端備份儲存。點擊上方的本地備份以上傳。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -932,7 +912,7 @@ fun BackupsTab(
                                     if (isRestoringItem) {
                                         CircularProgressIndicator(modifier = Modifier.size(14.dp), strokeWidth = 2.dp)
                                     } else {
-                                        Text("Restore", style = MaterialTheme.typography.labelMedium)
+                                        Text("還原", style = MaterialTheme.typography.labelMedium)
                                     }
                                 }
                                 IconButton(
@@ -948,7 +928,7 @@ fun BackupsTab(
                                     } else {
                                         Icon(
                                             imageVector = Icons.Rounded.Delete,
-                                            contentDescription = "Delete Cloud Snapshot",
+                                            contentDescription = "刪除雲同步快照",
                                             tint = MaterialTheme.colorScheme.error,
                                             modifier = Modifier.size(18.dp)
                                         )
@@ -965,8 +945,8 @@ fun BackupsTab(
     cloudBackupToRestore?.let { item ->
         MineServeDialog(
             onDismissRequest = { cloudBackupToRestore = null },
-            title = "Restore Cloud Snapshot?",
-            confirmLabel = "Restore",
+            title = "從雲端恢復備份?",
+            confirmLabel = "還原",
             onConfirm = {
                 val target = item
                 cloudBackupToRestore = null
@@ -975,14 +955,14 @@ fun BackupsTab(
                     restoringCloudBackupId = null
                     res.fold(
                         onSuccess = { showFeedback("Restored ${target.fileName} from MineServe Cloud") },
-                        onFailure = { err -> showFeedback(err.message ?: "Cloud restore failed", isError = true) }
+                        onFailure = { err -> showFeedback(err.message ?: "雲端恢復失敗", isError = true) }
                     )
                 }
             },
             isDestructive = true
         ) {
             Text(
-                text = "Download ${item.fileName} from MineServe Cloud and restore it over your current server files?",
+                text = "從 MineServe Cloud 下載 ${item.fileName}，並在當前伺服器檔案中重新建立？",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -992,8 +972,8 @@ fun BackupsTab(
     cloudBackupToDelete?.let { item ->
         MineServeDialog(
             onDismissRequest = { cloudBackupToDelete = null },
-            title = "Delete Cloud Snapshot?",
-            confirmLabel = "Delete",
+            title = "刪除雲端備份?",
+            confirmLabel = "刪除",
             onConfirm = {
                 val target = item
                 cloudBackupToDelete = null
@@ -1002,14 +982,14 @@ fun BackupsTab(
                     deletingCloudBackupId = null
                     res.fold(
                         onSuccess = { showFeedback("Deleted ${target.fileName} from MineServe Cloud") },
-                        onFailure = { err -> showFeedback(err.message ?: "Failed to delete cloud snapshot", isError = true) }
+                        onFailure = { err -> showFeedback(err.message ?: "無法刪除雲端備份", isError = true) }
                     )
                 }
             },
             isDestructive = true
         ) {
             Text(
-                text = "Permanently delete ${item.fileName} from MineServe Cloud storage? Local backups will remain untouched.",
+                text = "永久刪除 ${item.fileName} 從 MineServe Cloud 儲存？本地備份將不受影響。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )

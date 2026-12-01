@@ -123,7 +123,7 @@ class MainActivity : ComponentActivity() {
             if (ok) {
                 android.widget.Toast.makeText(
                     this,
-                    "MineServe Cloud account linked!",
+                    "MineServe Cloud 帳號已連結!",
                     android.widget.Toast.LENGTH_SHORT
                 ).show()
             }
@@ -254,6 +254,7 @@ fun MineServeApp(viewModel: MainViewModel) {
                     onAboutClick = { navigateTo(Screen.About) },
                     onCreditsClick = { navigateTo(Screen.Credits) },
                     webAdminEnabled = webAdminConfig.enabled,
+                    webAdminPort = webAdminState.port.takeIf { webAdminState.isRunning },
                     onRemoteAdminClick = { navigateTo(Screen.RemoteAdmin) },
                     isCloudLinked = cloudState.isLinked,
                     onCloudClick = { navigateTo(Screen.Cloud) }
@@ -351,17 +352,7 @@ fun MineServeApp(viewModel: MainViewModel) {
                         onRefreshCloudBackups = { viewModel.loadCloudBackups(server.id) },
                         onRestoreCloudBackup = { item, onResult -> viewModel.restoreCloudBackup(server.id, item, onResult) },
                         onDeleteCloudBackup = { item, onResult -> viewModel.deleteCloudBackup(server.id, item.backupId, onResult) },
-                        onOpenCloudPortal = {
-                            if (BuildConfig.IS_PLAY_STORE) {
-                                navigateTo(Screen.Cloud)
-                            } else {
-                                val intent = android.content.Intent(
-                                    android.content.Intent.ACTION_VIEW,
-                                    android.net.Uri.parse(com.devwithzachary.mineserve.cloud.MineServeCloudManager.portalBaseUrl)
-                                )
-                                context.startActivity(intent)
-                            }
-                        },
+                        onOpenCloudAccount = { navigateTo(Screen.Cloud) },
                         onRefreshCloudAccount = { viewModel.refreshCloudAccount() },
                         onTogglePlugin = { p -> viewModel.togglePlugin(server.id, p) },
                         onDeletePlugin = { p -> viewModel.deletePlugin(server.id, p) },
@@ -461,19 +452,6 @@ fun MineServeApp(viewModel: MainViewModel) {
                     webAdminLocalUrl = webAdminState.localUrl,
                     onRemoteAdminClick = { navigateTo(Screen.RemoteAdmin) },
                     cloudState = cloudState,
-                    onOpenCloudPortal = {
-                        if (BuildConfig.IS_PLAY_STORE) {
-                            navigateTo(Screen.Cloud)
-                        } else {
-                            runCatching {
-                                val intent = Intent(
-                                    Intent.ACTION_VIEW,
-                                    Uri.parse(com.devwithzachary.mineserve.cloud.MineServeCloudManager.portalBaseUrl)
-                                )
-                                context.startActivity(intent)
-                            }
-                        }
-                    },
                     onRefreshCloud = { viewModel.refreshCloudAccount() },
                     onSignOutCloud = { viewModel.signOutCloudAccount() },
                     onOpenCloudPage = { navigateTo(Screen.Cloud) },
@@ -556,17 +534,6 @@ fun MineServeApp(viewModel: MainViewModel) {
                 MineServeCloudScreen(
                     cloudState = cloudState,
                     onBack = { navigateBack() },
-                    onOpenCloudPortal = {
-                        if (!BuildConfig.IS_PLAY_STORE) {
-                            runCatching {
-                                val intent = Intent(
-                                    Intent.ACTION_VIEW,
-                                    Uri.parse(com.devwithzachary.mineserve.cloud.MineServeCloudManager.portalBaseUrl)
-                                )
-                                context.startActivity(intent)
-                            }
-                        }
-                    },
                     onRefreshCloud = { viewModel.refreshCloudAccount() },
                     onSignOutCloud = { viewModel.signOutCloudAccount() },
                     onRequestCloudOtp = { email, onResult -> viewModel.requestCloudOtp(email, onResult) },

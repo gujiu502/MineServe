@@ -44,8 +44,8 @@ fun CreateFileDialog(
 
     MineServeDialog(
         onDismissRequest = onDismiss,
-        title = "Create New File",
-        confirmLabel = "Create",
+        title = "建立新檔案",
+        confirmLabel = "建立",
         onConfirm = {
             val name = newFileName.trim()
             if (name.isNotBlank()) {
@@ -56,7 +56,7 @@ fun CreateFileDialog(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Enter file name with extension (e.g. config.yml):",
+                text = "輸入檔案名稱（含後綴，例如 config.yml）：",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -82,8 +82,8 @@ fun CreateFolderDialog(
 
     MineServeDialog(
         onDismissRequest = onDismiss,
-        title = "Create New Folder",
-        confirmLabel = "Create",
+        title = "建立新資料夾",
+        confirmLabel = "建立",
         onConfirm = {
             val name = newFolderName.trim()
             if (name.isNotBlank()) {
@@ -94,7 +94,7 @@ fun CreateFolderDialog(
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                text = "Enter folder name:",
+                text = "輸入資料夾名稱：",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -121,8 +121,8 @@ fun RenameFileDialog(
 
     MineServeDialog(
         onDismissRequest = onDismiss,
-        title = "Rename ${if (target.isDirectory) "Folder" else "File"}",
-        confirmLabel = "Rename",
+        title = "重命名 ${if (target.isDirectory) "Folder" else "File"}",
+        confirmLabel = "重新命名",
         onConfirm = {
             val newName = renameTargetName.trim()
             if (newName.isNotBlank() && newName != target.name) {
@@ -151,17 +151,17 @@ fun DeleteFileDialog(
 ) {
     MineServeDialog(
         onDismissRequest = onDismiss,
-        title = "Delete ${target.name}?",
-        confirmLabel = "Delete",
+        title = "刪除 ${target.name}?",
+        confirmLabel = "刪除",
         onConfirm = onConfirm,
         icon = Icons.Rounded.Delete,
         isDestructive = true
     ) {
         Text(
             text = if (target.isDirectory) {
-                "This will permanently delete this folder and all its contents."
+                "此操作將永久刪除該目錄及其全部內容。"
             } else {
-                "This will permanently delete this file from the server."
+                "此將永久刪除伺服器上的檔案。"
             },
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -205,8 +205,8 @@ fun UnzipArchiveDialog(
 
     MineServeDialog(
         onDismissRequest = onDismiss,
-        title = "Extract Archive",
-        confirmLabel = "Extract",
+        title = "解壓檔案",
+        confirmLabel = "解壓",
         onConfirm = { onConfirm(resolvedDestination, deleteZipAfter) },
         icon = Icons.Rounded.FolderZip
     ) {
@@ -252,7 +252,7 @@ fun UnzipArchiveDialog(
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "Destination",
+                    text = "目的地",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -286,7 +286,7 @@ fun UnzipArchiveDialog(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                    text = "Extract into subfolder",
+                    text = "放入子資料夾",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -296,7 +296,7 @@ fun UnzipArchiveDialog(
                 OutlinedTextField(
                     value = subfolderName,
                     onValueChange = { subfolderName = it },
-                    label = { Text("Subfolder name") },
+                    label = { Text("子資料夾名稱") },
                     textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = monoFont),
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -316,12 +316,12 @@ fun UnzipArchiveDialog(
                 Spacer(modifier = Modifier.width(4.dp))
                 Column {
                     Text(
-                        text = "Delete archive after unzip",
+                        text = "解壓後清除檔案",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "Saves storage once extracted",
+                        text = "解壓後儲存空間",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

@@ -347,15 +347,15 @@ fun ServerSoftwareCard(
         val supportedJavaVersions = listOf(8, 17, 21, 25)
         MineServeDialog(
             onDismissRequest = { showJavaVersionDialog = false },
-            title = "Select Java Runtime",
-            confirmLabel = "Done",
+            title = "選擇 Java 運行時",
+            confirmLabel = "完成",
             onConfirm = { showJavaVersionDialog = false },
             dismissLabel = null,
             icon = Icons.Rounded.Memory
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Choose the OpenJDK version used to launch ${server.name}. The selected runtime will be auto-installed if not already present.",
+                    text = "選擇使用來運行 ${server.name} 的 OpenJDK 版本。若尚未存在則會自動安裝。",
                     style = MaterialTheme.typography.bodySmall,
                     color = colorScheme.onSurfaceVariant
                 )
@@ -381,7 +381,7 @@ fun ServerSoftwareCard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "Java $jVer (OpenJDK $jVer)",
+                                text = "Java $jVer（OpenJDK $jVer）",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = if (isCurrent) FontWeight.SemiBold else FontWeight.Normal
                             )

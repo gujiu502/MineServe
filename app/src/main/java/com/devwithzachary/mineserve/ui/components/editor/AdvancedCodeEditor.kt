@@ -309,10 +309,10 @@ fun AdvancedCodeEditor(
     if (showUnsavedDialog) {
         AppAlertDialog(
             onDismissRequest = { showUnsavedDialog = false },
-            title = { Text("Unsaved Changes", fontWeight = FontWeight.Bold, color = Color.White) },
+            title = { Text("未儲存的變更", fontWeight = FontWeight.Bold, color = Color.White) },
             text = {
                 Text(
-                    "You have unsaved changes in ${file.name}. Do you want to discard them?",
+                    "您有 ${file.name} 項目尚未儲存。是否要捨棄？",
                     color = Slate400
                 )
             },
@@ -325,12 +325,12 @@ fun AdvancedCodeEditor(
                     colors = ButtonDefaults.buttonColors(containerColor = RedstoneRed),
                     shape = RoundedCornerShape(8.dp)
                 ) {
-                    Text("Discard", color = Color.White, fontWeight = FontWeight.Bold)
+                    Text("捨棄", color = Color.White, fontWeight = FontWeight.Bold)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showUnsavedDialog = false }) {
-                    Text("Cancel", color = Slate400)
+                    Text("取消", color = Slate400)
                 }
             }
         )
@@ -370,7 +370,7 @@ fun AdvancedCodeEditor(
                     IconButton(onClick = { handleBack() }) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = "返回",
                             tint = Color.White
                         )
                     }
@@ -380,7 +380,7 @@ fun AdvancedCodeEditor(
                     IconButton(onClick = { isSearchOpen = !isSearchOpen }) {
                         Icon(
                             if (isSearchOpen) Icons.Default.Close else Icons.Default.Search,
-                            contentDescription = "Search",
+                            contentDescription = "搜尋",
                             tint = if (isSearchOpen) EmeraldPrimary else Color.White
                         )
                     }
@@ -394,9 +394,9 @@ fun AdvancedCodeEditor(
                                 isSaving = false
                                 if (success) {
                                     initialLoadedContent = textFieldValue.text
-                                    saveStatusMessage = "Saved successfully"
+                                    saveStatusMessage = "儲存成功"
                                 } else {
-                                    saveStatusMessage = "Failed to save file"
+                                    saveStatusMessage = "無法儲存檔案"
                                 }
                                 delay(2500)
                                 saveStatusMessage = null
@@ -411,7 +411,7 @@ fun AdvancedCodeEditor(
                         } else {
                             Icon(Icons.Default.Save, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Save", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 13.sp)
+                            Text("儲存", color = Color.Black, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                         }
                     }
                 },
@@ -436,20 +436,20 @@ fun AdvancedCodeEditor(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Ln ${cursorLine + 1}, Col ${cursorCol + 1}",
+                            text = "第 ${cursorLine + 1} 行，第 ${cursorCol + 1} 欄",
                             fontFamily = FontFamily.Monospace,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = EmeraldLight
                         )
                         Text(
-                            text = "Lines: $lineCount",
+                            text = "行數： $lineCount",
                             fontFamily = FontFamily.Monospace,
                             fontSize = 11.sp,
                             color = Slate400
                         )
                         Text(
-                            text = "Chars: ${textFieldValue.text.length}",
+                            text = "字元數： ${textFieldValue.text.length}",
                             fontFamily = FontFamily.Monospace,
                             fontSize = 11.sp,
                             color = Slate400
@@ -520,14 +520,14 @@ fun AdvancedCodeEditor(
                                     searchQuery = it
                                     currentMatchIndex = 0
                                 },
-                                placeholder = { Text("Find in file...", fontSize = 13.sp, color = Slate400) },
+                                placeholder = { Text("在檔案中搜尋...", fontSize = 13.sp, color = Slate400) },
                                 leadingIcon = {
                                     Icon(Icons.Default.Search, contentDescription = null, tint = Slate400, modifier = Modifier.size(18.dp))
                                 },
                                 trailingIcon = {
                                     if (searchQuery.isNotEmpty()) {
                                         Text(
-                                            text = if (searchMatches.isEmpty()) "0 of 0" else "${currentMatchIndex + 1} of ${searchMatches.size}",
+                                            text = if (searchMatches.isEmpty()) "0 / 0" else "${currentMatchIndex + 1} of ${searchMatches.size}",
                                             fontSize = 11.sp,
                                             fontFamily = FontFamily.Monospace,
                                             color = if (searchMatches.isEmpty()) RedstoneLight else GoldYellow,
@@ -551,7 +551,7 @@ fun AdvancedCodeEditor(
                                 },
                                 enabled = searchMatches.isNotEmpty()
                             ) {
-                                Icon(Icons.Default.KeyboardArrowUp, contentDescription = "Previous Match", tint = Color.White)
+                                Icon(Icons.Default.KeyboardArrowUp, contentDescription = "上一筆匹配", tint = Color.White)
                             }
 
                             IconButton(
@@ -562,7 +562,7 @@ fun AdvancedCodeEditor(
                                 },
                                 enabled = searchMatches.isNotEmpty()
                             ) {
-                                Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Next Match", tint = Color.White)
+                                Icon(Icons.Default.KeyboardArrowDown, contentDescription = "下一筆匹配", tint = Color.White)
                             }
                         }
 
@@ -575,7 +575,7 @@ fun AdvancedCodeEditor(
                             OutlinedTextField(
                                 value = replaceQuery,
                                 onValueChange = { replaceQuery = it },
-                                placeholder = { Text("Replace with...", fontSize = 13.sp, color = Slate400) },
+                                placeholder = { Text("取代為...", fontSize = 13.sp, color = Slate400) },
                                 leadingIcon = {
                                     Icon(Icons.Default.FindReplace, contentDescription = null, tint = Slate400, modifier = Modifier.size(18.dp))
                                 },
@@ -600,7 +600,7 @@ fun AdvancedCodeEditor(
                                 colors = ButtonDefaults.buttonColors(containerColor = Slate800),
                                 shape = RoundedCornerShape(8.dp)
                             ) {
-                                Text("Replace", fontSize = 12.sp, color = Color.White)
+                                Text("取代", fontSize = 12.sp, color = Color.White)
                             }
 
                             Button(
@@ -615,7 +615,7 @@ fun AdvancedCodeEditor(
                                 colors = ButtonDefaults.buttonColors(containerColor = EmeraldDark),
                                 shape = RoundedCornerShape(8.dp)
                             ) {
-                                Text("All", fontSize = 12.sp, color = EmeraldLight)
+                                Text("全部", fontSize = 12.sp, color = EmeraldLight)
                             }
                         }
                     }

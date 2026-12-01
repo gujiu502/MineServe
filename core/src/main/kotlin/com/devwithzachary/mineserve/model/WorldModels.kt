@@ -10,9 +10,9 @@ enum class DimensionType(
     val folderName: String,
     val vanillaSubFolder: String
 ) {
-    OVERWORLD("Overworld", "world", "world"),
-    NETHER("The Nether", "world_nether", "DIM-1"),
-    THE_END("The End", "world_the_end", "DIM1");
+    OVERWORLD("主世界", "world", "world"),
+    NETHER("地獄", "world_nether", "DIM-1"),
+    THE_END("終界", "world_the_end", "DIM1");
 
     fun getDimensionDir(serverDir: File, levelName: String = "world"): File {
         return when (this) {
@@ -129,7 +129,7 @@ enum class WebMapPluginType(
         displayName = "Squaremap",
         defaultPort = 8081,
         modrinthSlug = "squaremap",
-        description = "Lightweight, ultra-fast 2D web map with real-time player markers and minimal CPU/RAM overhead, specifically tailored for mobile servers."
+        description = "適用於手機伺服器的輕量高速 2D 網頁地圖，可即時標示玩家位置，且 CPU 和記憶體用量低。"
     );
 
     companion object {

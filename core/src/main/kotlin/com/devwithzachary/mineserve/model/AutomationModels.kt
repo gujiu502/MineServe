@@ -7,20 +7,20 @@ import java.util.UUID
 
 @Serializable
 enum class ScheduledTaskType(val displayName: String) {
-    WORLD_BACKUP("World Backup"),
-    FULL_BACKUP("Full Server Backup"),
-    RESTART_SERVER("Restart Server"),
-    BROADCAST_MESSAGE("In-Game Broadcast"),
-    CUSTOM_COMMAND("Console Command")
+    WORLD_BACKUP("世界備份"),
+    FULL_BACKUP("完整伺服器備份"),
+    RESTART_SERVER("重新啟動伺服器"),
+    BROADCAST_MESSAGE("遊戲內廣播"),
+    CUSTOM_COMMAND("控制台指令")
 }
 
 @Serializable
 enum class ScheduleFrequency(val displayName: String) {
-    INTERVAL("Interval Timer"),
-    DAILY_TIME("Daily at Specific Time"),
-    EVERY_X_DAYS("Every X Days"),
-    WEEKLY_DAYS("Weekly on Days"),
-    CUSTOM_CRON("Custom Cron")
+    INTERVAL("間隔計時器"),
+    DAILY_TIME("每日在特定時間"),
+    EVERY_X_DAYS("每X天"),
+    WEEKLY_DAYS("每週在指定日子"),
+    CUSTOM_CRON("自訂Cron")
 }
 
 @Serializable

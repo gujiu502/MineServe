@@ -219,7 +219,7 @@ class PortForwardManager private constructor(
         _states.value = map
     }
 
-    fun getLocalWifiIpAddress(): String? {
+    fun getLocalWifiIpAddress(allowNonLanFallback: Boolean = true): String? {
         try {
             val interfaces = NetworkInterface.getNetworkInterfaces() ?: return null
             for (intf in interfaces) {
@@ -232,6 +232,8 @@ class PortForwardManager private constructor(
                     }
                 }
             }
+
+            if (!allowNonLanFallback) return null
 
             // Fallback: any non-loopback IPv4
             for (intf in NetworkInterface.getNetworkInterfaces()) {

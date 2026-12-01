@@ -27,66 +27,66 @@ object MineServeWhatsNewCatalog {
 
     private val ALL_FEATURES_1_9 = listOf(
         SharedWhatsNewFeature(
-            badge = "New Platforms",
-            title = "macOS and Windows Desktop Betas",
-            summary = "MineServe now runs natively on macOS (Apple Silicon and Intel) and Windows x64 in addition to Linux and Android, with the desktop app, menu bar or system tray controls, automatic Java setup, and headless web admin mode.",
+            badge = "新平臺",
+            title = "macOS 與 Windows 桌面測試版",
+            summary = "MineServe 現已支援 macOS (Apple Silicon 及 Intel)、Windows x64，以及 Linux 和 Android，提供桌面應用程式、系統 tray 控制、自動 Java 設置與無頭網頁管理模組。",
             stepsToFind = listOf(
-                "macOS: Open MineServe.app from the .dmg installer, or run mineserve --headless from Terminal.",
-                "Windows: Install via the .msi or .exe installer, or run mineserve.bat --headless from the portable .zip."
+                "macOS: 開啟 MineServe.app 的 .dmg 安裝檔，或在 Terminal 中執行 mineserve --headless 命令。",
+                "Windows: 使用 .msi 或 .exe 安裝程式安裝，或從可攜式 ZIP 檔案中執行 mineserve.bat --headless 命令。"
             ),
             iconKey = "desktop",
             platform = ChangelogPlatform.ALL
         ),
         SharedWhatsNewFeature(
-            badge = "Desktop Parity",
-            title = "Desktop Automation, Crash Quick-Fixes and Full Parity",
-            summary = "Desktop hosts (Linux, macOS, and Windows) now support scheduled backups and restarts, idle sleep with auto-wake on ping, automatic tunnels and port forwarding, Discord event alerts, WebDAV backup sync, chunk pre-generation, automatic GeyserMC setup, crash log quick-fixes, and Velocity or BungeeCord proxy routing.",
+            badge = "桌面配對",
+            title = "桌面自動化、異常快速修復與完整配對",
+            summary = "在 Linux、macOS 和 Windows 上，桌面伺服器支援預設備份和重啟，閒置時自動睡眠並在 Ping 時自動醒來，自動隧道及端口前導，Discord 預告訊息通知，WebDAV 備份同步，塊預生成，自動 GeyserMC 設置，異常日誌快速修復，以及 Velocity 或 BungeeCord 代理路由。",
             stepsToFind = listOf(
-                "Open a server's Management tab on Desktop to configure Automation schedules, Discord webhooks, or Proxy Routing.",
-                "Visit World & Map to pre-generate chunks, Backups to test or sync WebDAV, or Console after a crash for one-click fixes."
+                "在桌面伺服器管理頁面中開啟設定，配置自動化時間表、Discord Webhooks 或代理路由。",
+                "前往世界與地圖進行塊預生成，備份以測試或同步 WebDAV，或在異常後使用控制台執行一鍵修復。"
             ),
             iconKey = "desktop",
             platform = ChangelogPlatform.ALL
         ),
         SharedWhatsNewFeature(
-            badge = "Material Design 3",
-            title = "Material Design 3 Redesign",
-            summary = "MineServe now has a unified Material Design 3 look across Android, desktop, and the web admin panel, with dark and light themes plus an optional Android 12+ Material You dynamic color toggle.",
+            badge = "材料設計 3",
+            title = "材料設計 3 重構",
+            summary = "MineServe 現已提供統一的 Material Design 3 風格，在 Android、桌面和網頁管理面板中皆適用，包含暗色與亮色主題，並支援 Android 12+ 的 Material You 動態顏色切換功能。",
             stepsToFind = listOf(
                 "Open App Settings -> Appearance to switch between Dark, Light, or System themes.",
-                "On Android 12+, enable Use Wallpaper Dynamic Colors in App Settings to match your device wallpaper."
+                "在 Android 12+ 上，啟用應用程式設定中的「使用牆紙動態色彩」以匹配您的設備背景圖案。"
             ),
             iconKey = "palette",
             platform = ChangelogPlatform.ALL
         ),
         SharedWhatsNewFeature(
-            badge = "Desktop & WebUI",
-            title = "Unified 6-Tab Workspace and Offline-Ready Web Admin",
-            summary = "Desktop and the headless web panel now share a consistent navigation sidebar, six server tabs (Console, Performance, Players, Content, World & Map, and Management), locally bundled fonts for offline LAN access, and built-in dialogs.",
+            badge = "桌面與網頁介面",
+            title = "統一的六個工作區和離線支援的網頁管理面板",
+            summary = "桌面及無頭網頁面板共享一致的導航側邊欄，六個伺服器標籤（控制台、效能、玩家、內容、世界與地圖、管理），本地打包字型以供離線 LAN 使用，以及內建對話框。",
             stepsToFind = listOf(
-                "Select any server in the Desktop app or Web Remote Admin to explore the unified 6-tab workspace.",
-                "Open App Settings in the WebUI to switch themes or manage Java Runtimes and Host Diagnostics."
+                "在桌面應用程式或遠端網頁管理面板中選擇任一伺服器，探索統一的六個標籤工作區。",
+                "在 WebUI 中開啟設定，切換主題或管理 Java 運行時與伺服器診斷工具。"
             ),
             iconKey = "web",
             platform = ChangelogPlatform.ALL
         ),
         SharedWhatsNewFeature(
-            badge = "Server Creation",
-            title = "Simpler 2-Step Server Creation",
-            summary = "Creating a new server now follows the same two-step flow across every platform: pick your Minecraft version and server software in Step 1, then configure your server name, port, MOTD, RAM, and EULA in Step 2.",
+            badge = "伺服器創建",
+            title = "簡化兩步驟伺服器建立流程",
+            summary = "新建伺服器現在遵循每種平臺相同的兩步驅程：在第 1 步選擇 Minecraft 版本和伺服器軟體，然後在第 2 步配置伺服器名稱、端口、MOTD、RAM 和 EULA。",
             stepsToFind = listOf(
-                "Click + Create Server on Android, Desktop, or the Web Remote Admin sidebar.",
-                "Pick your Minecraft version and software type in Step 1, then click Next to configure your server."
+                "在 Android、桌面或遠端網頁管理面板側邊欄點擊 + 創建伺服器。",
+                "選擇 Minecraft 版本和軟體類型於第 1 步，然後點擊下一步以配置伺服器。"
             ),
             iconKey = "mods",
             platform = ChangelogPlatform.ALL
         ),
         SharedWhatsNewFeature(
-            badge = "Team & Host Control",
-            title = "Audit Log CSV Export, Server-Scoped Users and Custom Paths",
-            summary = "Export your panel audit log to CSV on Android, desktop, and the web panel, restrict desktop user accounts to specific servers, and choose custom folders for server data and Java runtimes from App Settings.",
+            badge = "團隊與主機控制",
+            title = "審計日誌 CSV 集成、伺服器範圍使用者及自訂路徑",
+            summary = "在 Android、桌面或網頁管理面板中，將面板審計日誌導出為 CSV，限制桌面使用者帳戶至特定伺服器，並從 App 設定中選擇自訂資料夾和 Java 運行時",
             stepsToFind = listOf(
-                "Open Users & Audit (or Panel Users & Roles on Android) and click Export CSV.",
+                "開啟使用者與審計（或 Android 上的管理員與角色）並點擊匯出 CSV。",
                 "On Desktop or Desktop WebUI, open App Settings -> Appearance & Host to change Server Data or Java Runtimes directories."
             ),
             iconKey = "security",
@@ -98,8 +98,8 @@ object MineServeWhatsNewCatalog {
         return SharedWhatsNewRelease(
             majorVersion = CURRENT_MAJOR_VERSION,
             displayVersion = CURRENT_DISPLAY_VERSION,
-            headline = "What's New in MineServe 1.9",
-            subtitle = "Here are the main additions in this update and where to find them.",
+            headline = "MineServe 1.9 新功能",
+            subtitle = "此更新的主要新增內容及位置說明。",
             features = ALL_FEATURES_1_9.filter { it.platform.matches(platform) }
         )
     }

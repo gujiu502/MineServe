@@ -97,10 +97,10 @@ fun PanelUsersCard(
             } ?: error("Unable to open output stream")
         }.fold(
             onSuccess = {
-                Toast.makeText(context, "Exported ${auditEntries.size} audit entries to CSV", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, "已導出 ${auditEntries.size} 次審計記錄至 CSV", Toast.LENGTH_SHORT).show()
             },
             onFailure = { err ->
-                Toast.makeText(context, err.message ?: "Failed to export CSV", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, err.message ?: "無法導出 CSV", Toast.LENGTH_LONG).show()
             }
         )
     }
@@ -125,7 +125,7 @@ fun PanelUsersCard(
                         modifier = Modifier.size(20.dp)
                     )
                     Text(
-                        text = "Panel Users & Roles (${users.size})",
+                        text = "管理員與使用者 (${users.size})",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -143,12 +143,12 @@ fun PanelUsersCard(
                 ) {
                     Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Add User", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
+                    Text("新增使用者", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
                 }
             }
 
             Text(
-                text = "Create separate Web Admin logins with role-based permissions (Owner, Admin, Moderator, Viewer) and optional per-server access limits.",
+                text = "建立分離的 Web 管理員登入，並依角色設定權限（擁有者、管理員、 Moderator、觀眾），以及可選的按伺服器限制。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -165,7 +165,7 @@ fun PanelUsersCard(
                         "All servers"
                     } else {
                         val names = user.allowedServerIds.mapNotNull { serverNameById[it] }
-                        if (names.isEmpty()) "No servers assigned" else "Scoped: ${names.joinToString(", ")}"
+                        if (names.isEmpty()) "尚未指派伺服器" else "可管理伺服器：${names.joinToString(", ")}"
                     }
 
                     MineServeTableRow(showDivider = index < users.lastIndex) {
@@ -224,7 +224,7 @@ fun PanelUsersCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Edit,
-                                    contentDescription = "Edit user",
+                                    contentDescription = "編輯使用者",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -235,7 +235,7 @@ fun PanelUsersCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.Delete,
-                                    contentDescription = "Delete user",
+                                    contentDescription = "刪除使用者",
                                     tint = MaterialTheme.colorScheme.error,
                                     modifier = Modifier.size(18.dp)
                                 )
@@ -262,7 +262,7 @@ fun PanelUsersCard(
                 Icon(Icons.Rounded.History, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = if (showAuditLog) "Hide Recent Audit Log" else "View Recent Audit Log (${auditEntries.size})",
+                    text = if (showAuditLog) "隱藏最近審計記錄" else "查看最近審計記錄 (${auditEntries.size})",
                     style = MaterialTheme.typography.labelMedium
                 )
             }
@@ -271,7 +271,7 @@ fun PanelUsersCard(
                 val fmt = remember { SimpleDateFormat("MMM d, HH:mm", Locale.getDefault()) }
                 if (auditEntries.isEmpty()) {
                     Text(
-                        text = "No audit events recorded yet.",
+                        text = "尚未記錄任何審計事件。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -283,7 +283,7 @@ fun PanelUsersCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Showing latest ${entries.size} of ${auditEntries.size} events",
+                            text = "顯示最新 ${entries.size} 次的 ${auditEntries.size} 項目",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -299,7 +299,7 @@ fun PanelUsersCard(
                         ) {
                             Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text("Export CSV", style = MaterialTheme.typography.labelMedium)
+                            Text("匯出 CSV", style = MaterialTheme.typography.labelMedium)
                         }
                     }
                     MineServeTableContainer {
@@ -355,10 +355,10 @@ fun PanelUsersCard(
                     onSuccess = {
                         showCreateDialog = false
                         onRefresh()
-                        Toast.makeText(context, "Created user $username", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "已創建使用者 $username", Toast.LENGTH_SHORT).show()
                     },
                     onFailure = { err ->
-                        Toast.makeText(context, err.message ?: "Failed to create user", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, err.message ?: "無法建立使用者", Toast.LENGTH_LONG).show()
                     }
                 )
             }
@@ -382,10 +382,10 @@ fun PanelUsersCard(
                     onSuccess = {
                         editingUser = null
                         onRefresh()
-                        Toast.makeText(context, "Updated user ${target.username}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "已更新使用者 ${target.username}", Toast.LENGTH_SHORT).show()
                     },
                     onFailure = { err ->
-                        Toast.makeText(context, err.message ?: "Failed to update user", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, err.message ?: "無法更新使用者", Toast.LENGTH_LONG).show()
                     }
                 )
             }
@@ -395,17 +395,17 @@ fun PanelUsersCard(
     deletingUser?.let { target ->
         MineServeDialog(
             onDismissRequest = { deletingUser = null },
-            title = "Delete '${target.username}'?",
-            confirmLabel = "Delete",
+            title = "刪除 '${target.username}'?",
+            confirmLabel = "刪除",
             onConfirm = {
                 onDeleteUser(target.id).fold(
                     onSuccess = {
                         deletingUser = null
                         onRefresh()
-                        Toast.makeText(context, "Deleted ${target.username}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "已刪除 ${target.username}", Toast.LENGTH_SHORT).show()
                     },
                     onFailure = { err ->
-                        Toast.makeText(context, err.message ?: "Cannot delete user", Toast.LENGTH_LONG).show()
+                        Toast.makeText(context, err.message ?: "無法刪除使用者", Toast.LENGTH_LONG).show()
                     }
                 )
             },
@@ -413,7 +413,7 @@ fun PanelUsersCard(
             isDestructive = true
         ) {
             Text(
-                text = "This user will immediately lose access to Web Remote Admin and any active sessions will be revoked.",
+                text = "此使用者將立即失去 Web 遠程管理員與任何正在使用的會話，所有登入都會被取消。",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall
             )
@@ -438,16 +438,16 @@ private fun UserEditorDialog(
     var enabled by remember { mutableStateOf(existingUser?.enabled ?: true) }
 
     val roleDescription = when (selectedRole) {
-        UserRole.OWNER -> "Full host control, user management, Cloud/Diagnostics, and all servers."
-        UserRole.ADMIN -> "Full server management (settings, files, plugins, backups, world, network) and audit log."
-        UserRole.MODERATOR -> "Start/stop/restart, console commands, players, and create/download backups."
-        UserRole.VIEWER -> "Read-only console, live performance metrics, and Live Map."
+        UserRole.OWNER -> "完整主機控制、使用者管理、雲端/診斷功能以及所有伺服器。"
+        UserRole.ADMIN -> "全面伺服器管理（設定、檔案、模組、備份、世界和網路），並可查看審計記錄。"
+        UserRole.MODERATOR -> "啟動/停止/重啟，控制台指令、玩家與創建下載備份。"
+        UserRole.VIEWER -> "只讀控制台，實時性能指標與 Live 地圖"
     }
 
     MineServeDialog(
         onDismissRequest = onDismiss,
-        title = if (isEditing) "Edit User: ${existingUser!!.username}" else "Add Panel User",
-        confirmLabel = if (isEditing) "Save" else "Create",
+        title = if (isEditing) "編輯使用者: ${existingUser!!.username}" else "新增面板使用者",
+        confirmLabel = if (isEditing) "儲存" else "建立",
         onConfirm = {
             onSave(
                 username.trim(),
@@ -469,7 +469,7 @@ private fun UserEditorDialog(
                 OutlinedTextField(
                     value = username,
                     onValueChange = { username = it },
-                    label = { Text("Username") },
+                    label = { Text("使用者名稱") },
                     placeholder = { Text("alex_mod") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
@@ -479,14 +479,14 @@ private fun UserEditorDialog(
             OutlinedTextField(
                 value = password,
                 onValueChange = { password = it },
-                label = { Text(if (isEditing) "New Password (optional)" else "Password (min 6 chars)") },
+                label = { Text(if (isEditing) "新密碼（可選）" else "密碼（至少6個字元）") },
                 visualTransformation = PasswordVisualTransformation(),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
             )
 
             Text(
-                text = "Role",
+                text = "角色",
                 color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.SemiBold,
                 style = MaterialTheme.typography.labelLarge
@@ -523,7 +523,7 @@ private fun UserEditorDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Restrict to specific servers",
+                        text = "限制至特定伺服器",
                         color = MaterialTheme.colorScheme.onSurface,
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f)
@@ -537,7 +537,7 @@ private fun UserEditorDialog(
                 if (restrictServers) {
                     if (servers.isEmpty()) {
                         Text(
-                            text = "No servers created yet.",
+                            text = "尚未建立任何伺服器。",
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             style = MaterialTheme.typography.bodySmall
                         )
@@ -578,7 +578,7 @@ private fun UserEditorDialog(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Account Enabled",
+                        text = "帳戶已啟用",
                         color = MaterialTheme.colorScheme.onSurface,
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.weight(1f)

@@ -77,7 +77,7 @@ internal class WebAdminApiHandlers(
             return badRequest("Java $installingJavaVersion is already installing. Please wait.")
         }
         if (javaRuntimeManager.isJavaInstalled(version)) {
-            return ok(JSONObject().put("success", true).put("message", "Java $version is already installed."))
+            return ok(JSONObject().put("success", true).put("message", "Java $version 已經安裝。"))
         }
 
         installingJavaVersion = version
@@ -136,7 +136,7 @@ internal class WebAdminApiHandlers(
         if (newVersion.isBlank()) return badRequest("Target version is required.")
 
         val jobId = UUID.randomUUID().toString().take(8)
-        creationJobs[jobId] = CreationJob("running", 2, "Preparing upgrade to $newVersion...", serverId)
+        creationJobs[jobId] = CreationJob("running", 2, "正在準備升級至 $newVersion...", serverId)
 
         scope.launch {
             try {
@@ -148,12 +148,12 @@ internal class WebAdminApiHandlers(
                     creationJobs[jobId] = CreationJob("running", pct.coerceIn(1, 99), msg, serverId)
                 }
                 if (okUpgrade) {
-                    creationJobs[jobId] = CreationJob("done", 100, "Upgraded ${server.name} to $newVersion!", serverId)
+                    creationJobs[jobId] = CreationJob("done", 100, "已成功將 ${server.name} 升級到 $newVersion!", serverId)
                 } else {
-                    creationJobs[jobId] = CreationJob("error", 0, "Failed to upgrade to $newVersion.", serverId)
+                    creationJobs[jobId] = CreationJob("error", 0, "未能升級至 $newVersion.", serverId)
                 }
             } catch (e: Exception) {
-                creationJobs[jobId] = CreationJob("error", 0, e.message ?: "Upgrade failed", serverId)
+                creationJobs[jobId] = CreationJob("error", 0, e.message ?: "升級失敗", serverId)
             }
         }
 
@@ -280,13 +280,13 @@ internal class WebAdminApiHandlers(
             .getOrElse { return badRequest("Unsupported server type: $typeName") }
 
         val jobId = UUID.randomUUID().toString().take(8)
-        creationJobs[jobId] = CreationJob("running", 5, "Resolving ${type.displayName} $version...")
+        creationJobs[jobId] = CreationJob("running", 5, "正在解析 ${type.displayName} $version...")
 
         scope.launch {
             var createdServerId: String? = null
             try {
                 val buildInfo = serverSoftwareManager.resolveLatestBuild(type, version)
-                creationJobs[jobId] = CreationJob("running", 20, "Creating server directory...")
+                creationJobs[jobId] = CreationJob("running", 20, "創建伺服器目錄...")
 
                 val isInstaller = type == ServerType.NEOFORGE || type == ServerType.FORGE
                 val jarFileName = when {
@@ -312,12 +312,12 @@ internal class WebAdminApiHandlers(
                     creationJobs[jobId] = CreationJob("running", pct.coerceIn(20, 99), msg, server.id)
                 }
 
-                creationJobs[jobId] = CreationJob("done", 100, "Server created successfully!", server.id)
+                creationJobs[jobId] = CreationJob("done", 100, "伺服器已成功建立！", server.id)
             } catch (e: Exception) {
                 createdServerId?.let { orphanId ->
                     runCatching { serverRepository.deleteServer(orphanId) }
                 }
-                creationJobs[jobId] = CreationJob("error", 0, e.message ?: "Server creation failed")
+                creationJobs[jobId] = CreationJob("error", 0, e.message ?: "伺服器創建失敗")
             }
         }
 
@@ -340,7 +340,7 @@ internal class WebAdminApiHandlers(
         return if (deleted) {
             ok(JSONObject().put("success", true))
         } else {
-            WebApiResult(500, "Internal Server Error", JSONObject().put("error", "Failed to delete server"))
+            WebApiResult(500, "Internal Server Error", JSONObject().put("error", "無法刪除伺服器"))
         }
     }
 

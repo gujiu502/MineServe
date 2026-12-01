@@ -63,7 +63,7 @@ fun ChangelogItem(
             ) {
                 Icon(
                     imageVector = if (isExpanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                    contentDescription = if (isExpanded) "Collapse" else "Expand",
+                    contentDescription = if (isExpanded) "收縮" else "展開",
                     tint = colorScheme.primary,
                     modifier = Modifier.size(20.dp)
                 )

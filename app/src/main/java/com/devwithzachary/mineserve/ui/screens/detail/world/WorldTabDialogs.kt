@@ -44,7 +44,7 @@ fun DimensionResetDialog(
         } else {
             stringResource(R.string.world_reset_end_title)
         },
-        confirmLabel = if (isResetting) "Resetting..." else stringResource(R.string.world_reset_confirm_btn),
+        confirmLabel = if (isResetting) "正在重置..." else stringResource(R.string.world_reset_confirm_btn),
         onConfirm = onConfirm,
         dismissLabel = stringResource(R.string.cancel),
         icon = Icons.Rounded.Warning,
@@ -111,7 +111,7 @@ fun WorldImportDialog(
     MineServeDialog(
         onDismissRequest = { if (!isImporting) onDismiss() },
         title = stringResource(R.string.world_import_title),
-        confirmLabel = if (isImporting) "Importing..." else "Import World",
+        confirmLabel = if (isImporting) "正在匯入..." else "匯入世界",
         onConfirm = onConfirm,
         dismissLabel = stringResource(R.string.cancel),
         icon = Icons.Rounded.CloudDownload,
@@ -195,7 +195,7 @@ fun ChunkPruneDialog(
     MineServeDialog(
         onDismissRequest = { if (!isPruning) onDismiss() },
         title = stringResource(R.string.world_pruner_confirm_title),
-        confirmLabel = if (isPruning) "Optimizing..." else "Start Optimization",
+        confirmLabel = if (isPruning) "正在優化..." else "開始優化",
         onConfirm = onConfirm,
         dismissLabel = stringResource(R.string.cancel),
         icon = Icons.Rounded.CleaningServices,
@@ -250,7 +250,7 @@ fun ChunkPruneResultDialog(
     MineServeDialog(
         onDismissRequest = onDismiss,
         title = stringResource(R.string.world_pruner_success_title),
-        confirmLabel = "Done",
+        confirmLabel = "完成",
         onConfirm = onDismiss,
         dismissLabel = "",
         icon = Icons.Rounded.CheckCircle

@@ -239,9 +239,9 @@ fun CreateServerWizardScreen(
     }
 
     val stepSubtitle = if (step == 1) {
-        "Step 1 of 2 - Software & Version"
+        "步驟 1/2 - 軟體與版本"
     } else {
-        "Step 2 of 2 - Configuration & EULA"
+        "步驟 2/2 - 配置與 EULA"
     }
 
     Scaffold(
@@ -316,7 +316,7 @@ fun CreateServerWizardScreen(
                                 creationStatus = "Downloading ${selectedType.displayName} $selectedVersion..."
                                 scope.launch {
                                     val created = onDownloadAndCreateServer(
-                                        serverName.trim().ifEmpty { "Minecraft Server" },
+                                        serverName.trim().ifEmpty { "Minecraft 伺服器" },
                                         selectedType,
                                         selectedVersion,
                                         port,
@@ -332,7 +332,7 @@ fun CreateServerWizardScreen(
                                     if (created != null) {
                                         onServerCreated(created)
                                     } else {
-                                        creationError = "Failed to download or create ${selectedType.displayName}. Please check your internet connection and try again."
+                                        creationError = "無法下載或建立 ${selectedType.displayName}。請檢查網路連線並重新嘗試。"
                                     }
                                 }
                             }
@@ -352,7 +352,7 @@ fun CreateServerWizardScreen(
                         } else {
                             Icon(Icons.Rounded.RocketLaunch, contentDescription = null, modifier = Modifier.size(18.dp))
                             Spacer(modifier = Modifier.width(6.dp))
-                            Text(text = "Create & Launch")
+                            Text(text = "建立 & 啟動")
                         }
                     }
                 }
@@ -509,7 +509,7 @@ private fun WizardStepSoftwareAndVersion(
                 value = if (isLoadingVersions) stringResource(R.string.wizard_step2_loading_versions) else selectedVersion,
                 onValueChange = {},
                 readOnly = true,
-                label = { Text("All Versions") },
+                label = { Text("所有版本") },
                 trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = isVersionDropdownExpanded) },
                 textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = monoFont),
                 shape = ShapeDefaults.Medium,
@@ -554,7 +554,7 @@ private fun WizardStepSoftwareAndVersion(
         HorizontalDivider(color = colorScheme.outlineVariant.copy(alpha = 0.4f))
 
         Text(
-            text = "Server Software",
+            text = "伺服器軟體",
             style = MaterialTheme.typography.labelLarge,
             color = colorScheme.primary
         )
@@ -646,7 +646,7 @@ private fun SoftwareChoiceCard(
                             border = null
                         ) {
                             Text(
-                                text = "BETA",
+                                text = "測試版",
                                 style = MaterialTheme.typography.labelSmall,
                                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
                             )
@@ -732,14 +732,14 @@ private fun WizardStepConfigurationAndEula(
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     Text(
-                        text = serverName.trim().ifEmpty { "My Minecraft Server" },
+                        text = serverName.trim().ifEmpty { "我的 Minecraft 伺服器" },
                         style = MaterialTheme.typography.titleLarge,
                         color = colorScheme.onSurface,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                     Text(
-                        text = "${selectedType.displayName} $selectedVersion - Port $port",
+                        text = "${selectedType.displayName} $selectedVersion - 端口 $port",
                         style = MaterialTheme.typography.bodyMedium,
                         color = colorScheme.onSurfaceVariant,
                         maxLines = 1,
@@ -748,7 +748,7 @@ private fun WizardStepConfigurationAndEula(
                 }
                 ServerStatusBadge(
                     state = ServerBadgeState.Offline,
-                    label = "Preview"
+                    label = "預覽"
                 )
             }
             Spacer(modifier = Modifier.height(10.dp))
@@ -758,7 +758,7 @@ private fun WizardStepConfigurationAndEula(
             ) {
                 val requiredJava = determineJavaVersion(selectedVersion, selectedType)
                 PreviewMonoChip(text = "$allocatedRamMb MB")
-                PreviewMonoChip(text = if (selectedType.isBedrockNative) "Bedrock" else "Java $requiredJava")
+                PreviewMonoChip(text = if (selectedType.isBedrockNative) "基岩版" else "Java $requiredJava")
             }
         }
 
@@ -899,7 +899,7 @@ private fun WizardStepConfigurationAndEula(
                 contentPadding = PaddingValues(16.dp)
             ) {
                 Text(
-                    text = "Bedrock Dedicated Server is a native C++ binary and manages memory dynamically without JVM heap (-Xmx) limits.",
+                    text = "Bedrock 獨立伺服器是原生 C++ 檔案，並自動動態管理記憶體，無需 JVM 堆疊限制 (-Xmx)。",
                     style = MaterialTheme.typography.bodySmall,
                     color = colorScheme.onSurfaceVariant
                 )
@@ -915,13 +915,13 @@ private fun WizardStepConfigurationAndEula(
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
-                    text = "Server Binary Source",
+                    text = "伺服器二進制源檔",
                     style = MaterialTheme.typography.titleSmall,
                     color = colorScheme.onSurface
                 )
                 if (localJarUri == null) {
                     Text(
-                        text = "Downloads automatically in the background, or import a local .jar / .zip file.",
+                        text = "下載會自動在背景進行，或匯入本地 .jar / .zip 文件。",
                         style = MaterialTheme.typography.bodySmall,
                         color = colorScheme.onSurfaceVariant
                     )
@@ -932,7 +932,7 @@ private fun WizardStepConfigurationAndEula(
                     ) {
                         Icon(Icons.Rounded.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("Import Local Server File (.jar / .zip)")
+                        Text("匯入本地伺服器檔案 (.jar / .zip)")
                     }
                 } else {
                     Row(
@@ -941,7 +941,7 @@ private fun WizardStepConfigurationAndEula(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "Using local file: ${localJarUri.lastPathSegment ?: "selected"}",
+                            text = "使用本地文件: ${localJarUri.lastPathSegment ?: "selected"}",
                             style = MaterialTheme.typography.bodySmall,
                             color = colorScheme.primary,
                             modifier = Modifier.weight(1f)
@@ -949,7 +949,7 @@ private fun WizardStepConfigurationAndEula(
                         IconButton(onClick = onClearLocalJar, modifier = Modifier.size(28.dp)) {
                             Icon(
                                 imageVector = Icons.Rounded.Close,
-                                contentDescription = "Clear local file",
+                                contentDescription = "清除本地文件",
                                 tint = colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -980,11 +980,11 @@ private fun WizardStepConfigurationAndEula(
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
-                            text = "Experimental Bedrock Support (Beta)",
+                            text = "實驗性 Bedrock 支援 (Beta)",
                             style = MaterialTheme.typography.labelMedium
                         )
                         Text(
-                            text = "Mojang Bedrock Dedicated Server is in early beta and uses qemu-x86_64 emulation on ARM64 devices.",
+                            text = "Mojang Bedrock 獨立伺服器處於早期測試階段，並在 ARM64 處理器上使用 qemu-x86_64 運行模擬。",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }

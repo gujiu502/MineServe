@@ -290,10 +290,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         var createdServerId: String? = null
         try {
             val buildInfo = if (localJarUri == null) {
-                onProgress("Resolving download URL for ${type.displayName} $version...", 10)
+                onProgress("正在下載 ${type.displayName} $version 的 URL...", 10)
                 serverSoftwareManager.resolveLatestBuild(type, version)
             } else {
-                onProgress("Preparing local server file...", 10)
+                onProgress("準備本地伺服器檔案...", 10)
                 null
             }
             val jarUrl = buildInfo?.second
@@ -320,7 +320,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val serverDir = serverRepository.getServerDirectory(server.id)
             serverSoftwareManager.provisionServerSoftware(server, serverDir, jarUrl, localJarUri, onProgress)
 
-            onProgress("Server created successfully!", 100)
+            onProgress("伺服器已成功建立！", 100)
             loadServerDetails(server.id)
             server
         } catch (e: Exception) {
@@ -463,7 +463,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val cmd = if (reason.isNotBlank()) "ban $name $reason" else "ban $name"
             sendCommand(serverId, cmd)
         }
-        return serverRepository.addBannedPlayer(serverId, name, reason.ifBlank { "Banned by an operator." })
+        return serverRepository.addBannedPlayer(serverId, name, reason.ifBlank { "已由管理員封鎖。" })
     }
 
     suspend fun removeBannedPlayer(serverId: String, name: String): Boolean {
@@ -478,7 +478,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             val cmd = if (reason.isNotBlank()) "ban-ip $ip $reason" else "ban-ip $ip"
             sendCommand(serverId, cmd)
         }
-        return serverRepository.addBannedIp(serverId, ip, reason.ifBlank { "Banned by an operator." })
+        return serverRepository.addBannedIp(serverId, ip, reason.ifBlank { "已由管理員封鎖。" })
     }
 
     suspend fun removeBannedIp(serverId: String, ip: String): Boolean {
@@ -720,7 +720,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             } else {
                 withContext(Dispatchers.Main) {
-                    onResult(Result.failure(IllegalStateException("Server not found")))
+                    onResult(Result.failure(IllegalStateException("找不到伺服器")))
                 }
             }
         }
@@ -978,8 +978,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             serverDir = serverDir,
             createBackup = createBackup,
             backupPrefix = "pre_import_world",
-            stopMessage = "Stopping server to safely import world...",
-            backupMessage = "Creating safety backup of current world...",
+            stopMessage = "停止伺服器以安全匯入世界...",
+            backupMessage = "建立當前世界的安全部份備份...",
             onProgress = onProgress
         )
 
@@ -1045,8 +1045,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             serverDir = serverDir,
             createBackup = options.createBackup,
             backupPrefix = "pre_prune_chunks",
-            stopMessage = "Stopping server to safely prune chunks...",
-            backupMessage = "Creating safety backup before chunk pruning...",
+            stopMessage = "停止伺服器以安全清理塊...",
+            backupMessage = "在清理塊之前建立安全備份...",
             onProgress = onProgress
         )
 

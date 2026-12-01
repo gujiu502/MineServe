@@ -346,7 +346,7 @@ object MineServePreviewFixtures {
             fileName = "EssentialsX-2.21.0.jar",
             name = "EssentialsX",
             version = "2.21.0",
-            description = "Core commands, warps, homes, and economy utilities.",
+            description = "核心指令、戰鬥點、家園與經濟工具。",
             author = "EssentialsX Team",
             enabled = true,
             fileSizeBytes = 2_450_000L,
@@ -358,7 +358,7 @@ object MineServePreviewFixtures {
             fileName = "spark-1.10.119-bukkit.jar",
             name = "spark",
             version = "1.10.119",
-            description = "Performance profiler for CPU, memory, and TPS diagnostics.",
+            description = "CPU、記憶體及TPS性能分析儀。",
             author = "lucko",
             enabled = true,
             fileSizeBytes = 1_180_000L,
@@ -370,7 +370,7 @@ object MineServePreviewFixtures {
             fileName = "worldedit-bukkit-7.3.10.jar",
             name = "WorldEdit",
             version = "7.3.10",
-            description = "In-game voxel map editor and schematic builder.",
+            description = "輕量級3D方塊地圖編輯器和佈局製作工具。",
             author = "EngineHub",
             enabled = true,
             fileSizeBytes = 5_920_000L,
@@ -382,7 +382,7 @@ object MineServePreviewFixtures {
             fileName = "squaremap-paper-1.3.4.jar.disabled",
             name = "squaremap",
             version = "1.3.4",
-            description = "Lightweight 2D world map viewer.",
+            description = "輕量級2D世界地圖瀏覽器。",
             author = "jpenilla",
             enabled = false,
             fileSizeBytes = 3_410_000L,
@@ -599,7 +599,7 @@ object MineServePreviewFixtures {
     )
 
     val sampleRootfsExtractingState = RootfsSetupState.Extracting(
-        message = "Installing OpenJDK 21 runtime...",
+        message = "安裝OpenJDK 21運行時...",
         progressPercent = 68,
         logs = listOf(
             "Extracting Ubuntu 24.04 ARM64 rootfs...",

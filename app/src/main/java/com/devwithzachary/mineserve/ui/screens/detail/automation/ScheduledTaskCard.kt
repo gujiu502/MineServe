@@ -110,7 +110,7 @@ fun ScheduledTaskCard(
                 if (task.lastRunTimestamp > 0L) {
                     val dateStr = SimpleDateFormat("MMM d, HH:mm", Locale.getDefault()).format(Date(task.lastRunTimestamp))
                     MineServeTableMonoText(
-                        text = "Last executed: $dateStr",
+                        text = "最後執行時間：$dateStr",
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
@@ -124,7 +124,7 @@ fun ScheduledTaskCard(
             IconButton(onClick = onDelete, modifier = Modifier.size(34.dp)) {
                 Icon(
                     imageVector = Icons.Rounded.Delete,
-                    contentDescription = "Delete Task",
+                    contentDescription = "刪除任務",
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(18.dp)
                 )

@@ -4,6 +4,7 @@ import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.annotation.RequiresApi
+import com.devwithzachary.mineserve.R
 import com.devwithzachary.mineserve.model.ServerStatus
 
 @RequiresApi(Build.VERSION_CODES.N)
@@ -27,7 +28,7 @@ class MineServeTileService : TileService() {
         if (server == null) {
             tile.label = "MineServe"
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                tile.subtitle = "No servers"
+                tile.subtitle = getString(R.string.widget_no_servers)
             }
             tile.state = Tile.STATE_UNAVAILABLE
         } else {
@@ -36,10 +37,10 @@ class MineServeTileService : TileService() {
             tile.state = if (isRunning) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 tile.subtitle = when (snapshot.status) {
-                    ServerStatus.RUNNING -> "Online (${snapshot.onlinePlayers}/${snapshot.maxPlayers})"
-                    ServerStatus.STARTING -> "Starting..."
-                    ServerStatus.STOPPING -> "Stopping..."
-                    else -> "Stopped (Tap to start)"
+                    ServerStatus.RUNNING -> getString(R.string.tile_running, snapshot.onlinePlayers, snapshot.maxPlayers)
+                    ServerStatus.STARTING -> getString(R.string.status_starting)
+                    ServerStatus.STOPPING -> getString(R.string.status_stopping)
+                    else -> getString(R.string.tile_stopped)
                 }
             }
         }

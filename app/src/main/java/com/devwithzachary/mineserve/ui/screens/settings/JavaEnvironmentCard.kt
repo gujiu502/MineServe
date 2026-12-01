@@ -101,7 +101,7 @@ fun JavaEnvironmentCard(
                     ) {
                         Text(
                             text = if (isInstalling) {
-                                "Installing..."
+                                "正在安裝..."
                             } else if (isInstalled) {
                                 stringResource(R.string.settings_java_installed_badge)
                             } else {

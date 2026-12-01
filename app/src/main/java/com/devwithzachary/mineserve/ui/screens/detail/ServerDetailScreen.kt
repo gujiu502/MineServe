@@ -155,7 +155,7 @@ fun ServerDetailScreen(
     onRefreshCloudBackups: () -> Unit = {},
     onRestoreCloudBackup: (CloudBackupItem, (Result<Unit>) -> Unit) -> Unit = { _, _ -> },
     onDeleteCloudBackup: (CloudBackupItem, (Result<Unit>) -> Unit) -> Unit = { _, _ -> },
-    onOpenCloudPortal: () -> Unit = {},
+    onOpenCloudAccount: () -> Unit = {},
     onRefreshCloudAccount: () -> Unit = {},
     onTogglePlugin: (PluginModEntry) -> Unit,
     onDeletePlugin: (PluginModEntry) -> Unit,
@@ -253,7 +253,7 @@ fun ServerDetailScreen(
         ServerStatus.STOPPING -> stringResource(R.string.status_stopping)
         ServerStatus.ERROR -> stringResource(R.string.status_error)
         ServerStatus.STOPPED -> stringResource(R.string.status_offline)
-        ServerStatus.STANDBY -> "Standby"
+        ServerStatus.STANDBY -> "待機"
     }
 
     val isInspection = androidx.compose.ui.platform.LocalInspectionMode.current
@@ -433,7 +433,7 @@ fun ServerDetailScreen(
                         IconButton(onClick = { showOverflowMenu = true }) {
                             Icon(
                                 imageVector = Icons.Rounded.MoreVert,
-                                contentDescription = "Server options"
+                                contentDescription = "伺服器選項"
                             )
                         }
                         DropdownMenu(
@@ -442,7 +442,7 @@ fun ServerDetailScreen(
                             containerColor = colorScheme.surfaceContainerHighest
                         ) {
                             DropdownMenuItem(
-                                text = { Text("Share & QR Code", color = colorScheme.onSurface) },
+                                text = { Text("分享 & QR 確認碼", color = colorScheme.onSurface) },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = Icons.Rounded.QrCode2,
@@ -458,9 +458,9 @@ fun ServerDetailScreen(
                             DropdownMenuItem(
                                 text = {
                                     val tunnelMenuLabel = if (tunnelState is TunnelState.Connected || tunnelState is TunnelState.Connecting) {
-                                        "Disable Public Tunnel"
+                                        "關閉公有隧道"
                                     } else {
-                                        "Enable Public Tunnel"
+                                        "啟用公開隧道"
                                     }
                                     Text(tunnelMenuLabel, color = colorScheme.onSurface)
                                 },
@@ -527,7 +527,7 @@ fun ServerDetailScreen(
                             .fillMaxWidth()
                             .clickable {
                                 clipboard.setText(AnnotatedString(lanAddress))
-                                scope.launch { snackbarHostState.showSnackbar("Copied $lanAddress") }
+                                scope.launch { snackbarHostState.showSnackbar("複製 $lanAddress") }
                             }
                             .padding(horizontal = 14.dp, vertical = 9.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -540,7 +540,7 @@ fun ServerDetailScreen(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = "LAN",
+                            text = "區域網路",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.SemiBold,
                             color = colorScheme.onSurfaceVariant,
@@ -560,7 +560,7 @@ fun ServerDetailScreen(
                         )
                         Icon(
                             imageVector = Icons.Rounded.ContentCopy,
-                            contentDescription = "Copy LAN address",
+                            contentDescription = "複製 LAN 地址",
                             tint = colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(15.dp)
                         )
@@ -576,7 +576,7 @@ fun ServerDetailScreen(
                                     .clickable {
                                         clipboard.setText(AnnotatedString(tunnelState.fullAddress))
                                         scope.launch {
-                                            snackbarHostState.showSnackbar("Copied ${tunnelState.fullAddress}")
+                                            snackbarHostState.showSnackbar("複製 ${tunnelState.fullAddress}")
                                         }
                                     }
                                     .padding(horizontal = 14.dp, vertical = 9.dp),
@@ -590,7 +590,7 @@ fun ServerDetailScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "Remote",
+                                    text = "遠端",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colorScheme.tertiary,
@@ -610,7 +610,7 @@ fun ServerDetailScreen(
                                 )
                                 Icon(
                                     imageVector = Icons.Rounded.ContentCopy,
-                                    contentDescription = "Copy remote address",
+                                    contentDescription = "複製遠端地址",
                                     tint = colorScheme.tertiary,
                                     modifier = Modifier.size(15.dp)
                                 )
@@ -640,14 +640,14 @@ fun ServerDetailScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "Remote",
+                                    text = "遠端",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.SemiBold,
                                     color = connectingTint,
                                     modifier = Modifier.width(52.dp)
                                 )
                                 Text(
-                                    text = if (claimUrl != null) "Tap to claim public tunnel" else "Connecting public tunnel...",
+                                    text = if (claimUrl != null) "點擊以取得公有隧道" else "正在建立公有隧道...",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = colorScheme.onSurfaceVariant,
                                     maxLines = 1,
@@ -672,20 +672,20 @@ fun ServerDetailScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "Remote",
+                                    text = "遠端",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colorScheme.onSurfaceVariant,
                                     modifier = Modifier.width(52.dp)
                                 )
                                 Text(
-                                    text = "Tunnel off",
+                                    text = "關閉隧道",
                                     style = MaterialTheme.typography.bodySmall,
                                     color = colorScheme.onSurfaceVariant,
                                     modifier = Modifier.weight(1f)
                                 )
                                 Text(
-                                    text = "Enable",
+                                    text = "啟用",
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.SemiBold,
                                     color = colorScheme.primary
@@ -725,11 +725,11 @@ fun ServerDetailScreen(
                         )
                         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             Text(
-                                text = "Bedrock Dedicated Server (Beta)",
+                                text = "基岩版專用伺服器（測試版）",
                                 style = MaterialTheme.typography.labelMedium
                             )
                             Text(
-                                text = "Native Bedrock hosting is currently experimental. On ARM64 devices, it runs via user-mode qemu-x86_64 emulation.",
+                                text = "原生 Bedrock 主機目前仍為實驗階段。在 ARM64 記憶體設備上，透過使用者模式的 qemu-x86_64 模擬執行。",
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
@@ -854,7 +854,7 @@ fun ServerDetailScreen(
                                         onUpdateBuild = onUpdateBuild,
                                         onUpgradeVersion = onUpgradeVersion,
                                         cloudAccountState = cloudAccountState,
-                                        onOpenCloudPortal = onOpenCloudPortal,
+                                        onOpenCloudAccount = onOpenCloudAccount,
                                         onRefreshCloudAccount = onRefreshCloudAccount
                                     )
                                     SettingsSubSection.PLUGINS_MODS -> PluginsTab(
@@ -926,7 +926,7 @@ fun ServerDetailScreen(
                                         onRefreshCloudBackups = onRefreshCloudBackups,
                                         onRestoreCloudBackup = onRestoreCloudBackup,
                                         onDeleteCloudBackup = onDeleteCloudBackup,
-                                        onOpenCloudPortal = onOpenCloudPortal
+                                        onOpenCloudAccount = onOpenCloudAccount
                                     )
                                     SettingsSubSection.AUTOMATION -> AutomationTab(
                                         server = server,

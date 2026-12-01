@@ -74,7 +74,7 @@ fun GitHubUpdateDialog(
         title = {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "New Update Available!",
+                    text = "新版本已更新！",
                     style = MaterialTheme.typography.headlineSmall,
                     color = colorScheme.onSurface
                 )
@@ -98,7 +98,7 @@ fun GitHubUpdateDialog(
                         )
                     }
                     Text(
-                        text = "Installed: v$currentVersion",
+                        text = "已安裝：v$currentVersion",
                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = monoFont),
                         color = colorScheme.onSurfaceVariant
                     )
@@ -125,7 +125,7 @@ fun GitHubUpdateDialog(
                                 .verticalScroll(rememberScrollState())
                         ) {
                             Text(
-                                text = "Release Notes",
+                                text = "發佈說明",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = colorScheme.primary
                             )
@@ -161,16 +161,16 @@ fun GitHubUpdateDialog(
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = "Migrating from Google Play Store?",
+                                text = "從 Google Play 店家遷移嗎？",
                                 style = MaterialTheme.typography.labelMedium
                             )
                         }
 
                         Text(
-                            text = "Google Play and direct GitHub releases use different Android signing keys. Android will prevent updating in-place over the Play Store build.\n\n" +
+                            text = "Google Play 和直接 GitHub 發行使用不同的 Android 簽名密鑰。Android 將阻止在 Play Store 建立中進行即時更新。\n\n" +
                                 "1. Back up your servers in Server Details -> Backups.\n" +
-                                "2. Uninstall the Play Store version.\n" +
-                                "3. Install the GitHub APK (future GitHub updates will install seamlessly without uninstalling).",
+                                "2. 刪除 Play Store 版本。\n" +
+                                "3. 安裝 GitHub APK（未來的 GitHub 更新將無需卸載即可安裝）。",
                             style = MaterialTheme.typography.bodySmall
                         )
                     }
@@ -201,7 +201,7 @@ fun GitHubUpdateDialog(
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = if (release.apkDownloadUrl != null) "Download APK from GitHub" else "Open Release on GitHub"
+                        text = if (release.apkDownloadUrl != null) "從 GitHub 下載 APK" else "開啟於 GitHub"
                     )
                 }
 
@@ -212,14 +212,14 @@ fun GitHubUpdateDialog(
                 ) {
                     TextButton(onClick = onDisableFuturePrompts) {
                         Text(
-                            text = "Don't prompt again",
+                            text = "勿再提示",
                             color = colorScheme.onSurfaceVariant
                         )
                     }
 
                     TextButton(onClick = onDismiss) {
                         Text(
-                            text = "Later",
+                            text = "稍後",
                             color = colorScheme.onSurface
                         )
                     }

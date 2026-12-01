@@ -170,9 +170,9 @@ fun WorldTab(
                 }
                 isExportingWorld = false
                 if (ok) {
-                    Toast.makeText(context, "World exported successfully!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "世界已成功導出！", Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(context, "Failed to export world.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, "無法導出世界。", Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -325,7 +325,7 @@ fun WorldTab(
                                 color = MaterialTheme.colorScheme.primaryContainer
                             ) {
                                 Text(
-                                    text = "Level: ${worldSummary?.levelName ?: "world"}",
+                                    text = "層級：${worldSummary?.levelName ?: "world"}",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontFamily = monoFont,
                                     fontWeight = FontWeight.SemiBold,
@@ -498,7 +498,7 @@ fun WorldTab(
                             onCheckedChange = { pruneNetherChecked = it }
                         )
                         Text(
-                            text = "Include Nether dimension",
+                            text = "包含地獄維度",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -513,7 +513,7 @@ fun WorldTab(
                             onCheckedChange = { pruneEndChecked = it }
                         )
                         Text(
-                            text = "Include The End dimension",
+                            text = "包含終界維度",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
@@ -589,7 +589,7 @@ fun WorldTab(
                         refreshSummary()
                         Toast.makeText(context, R.string.world_reset_success, Toast.LENGTH_LONG).show()
                     } else {
-                        Toast.makeText(context, "Failed to reset dimension.", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(context, "重置維度失敗", Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -621,7 +621,7 @@ fun WorldTab(
                         refreshSummary()
                         Toast.makeText(context, R.string.world_import_success, Toast.LENGTH_LONG).show()
                     } else {
-                        importErrorMessage = res.exceptionOrNull()?.message ?: "Failed importing world"
+                        importErrorMessage = res.exceptionOrNull()?.message ?: "無法匯入世界"
                     }
                 }
             }

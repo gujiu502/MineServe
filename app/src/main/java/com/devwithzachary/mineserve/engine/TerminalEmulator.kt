@@ -314,12 +314,12 @@ class TerminalEmulator(
         scrollOffset = scrollOffset.coerceIn(0, scrollback.size)
     }
 
-    @Synchronized
     fun appendText(text: String) {
         val bytes = text.toByteArray(Charsets.UTF_8)
         appendBytes(bytes, bytes.size)
     }
 
+    @Synchronized
     fun appendBytes(buffer: ByteArray, length: Int) {
         val text = String(buffer, 0, length, Charsets.UTF_8)
         for (ch in text) {

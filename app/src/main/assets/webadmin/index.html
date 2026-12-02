@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div id="toast-container" class="toast-container"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- Login View -->
   <div id="login-view" class="login-container">
@@ -32,7 +32,7 @@
             </button>
           </div>
         </div>
-        <div id="login-error" class="error-banner hidden"></div>
+        <div id="login-error" class="error-banner hidden" role="alert"></div>
         <button type="submit" id="login-btn" class="btn btn-primary btn-full">登入</button>
       </form>
     </div>
@@ -126,7 +126,7 @@
       <header class="topbar">
         <div class="topbar-main-row">
           <div class="topbar-left">
-            <button id="mobile-menu-btn" class="btn-icon mobile-only" type="button" title="選單" aria-label="選單">
+            <button id="mobile-menu-btn" aria-controls="sidebar" aria-expanded="false" class="btn-icon mobile-only" type="button" title="選單" aria-label="選單">
               <svg class="ms-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18v-2h18v2zm0-5v-2h18v2zm0-5V6h18v2z"/></svg>
             </button>
             <div class="topbar-identity">
@@ -197,17 +197,17 @@
 
       <div id="server-workspace" class="workspace hidden">
         <!-- Canonical 6-Tab Workspace Bar -->
-        <nav class="tabs-bar" aria-label="伺服器管理分頁">
-          <button class="tab-btn active" aria-current="page" data-tab="console" type="button">控制台</button>
-          <button class="tab-btn" data-tab="performance" type="button">效能</button>
-          <button class="tab-btn" data-tab="players" type="button">玩家</button>
-          <button class="tab-btn" data-tab="content" type="button">內容</button>
-          <button class="tab-btn" data-tab="worldmap" type="button">世界與地圖</button>
-          <button class="tab-btn" data-tab="management" type="button">管理</button>
+        <nav class="tabs-bar" role="tablist" aria-label="伺服器管理分頁">
+          <button class="tab-btn active" id="workspace-tab-console" role="tab" aria-controls="tab-console" aria-selected="true" tabindex="0" data-tab="console" type="button">控制台</button>
+          <button class="tab-btn" id="workspace-tab-performance" role="tab" aria-controls="tab-performance" aria-selected="false" tabindex="-1" data-tab="performance" type="button">效能</button>
+          <button class="tab-btn" id="workspace-tab-players" role="tab" aria-controls="tab-players" aria-selected="false" tabindex="-1" data-tab="players" type="button">玩家</button>
+          <button class="tab-btn" id="workspace-tab-content" role="tab" aria-controls="tab-content" aria-selected="false" tabindex="-1" data-tab="content" type="button">內容</button>
+          <button class="tab-btn" id="workspace-tab-worldmap" role="tab" aria-controls="tab-worldmap" aria-selected="false" tabindex="-1" data-tab="worldmap" type="button">世界與地圖</button>
+          <button class="tab-btn" id="workspace-tab-management" role="tab" aria-controls="tab-management" aria-selected="false" tabindex="-1" data-tab="management" type="button">管理</button>
         </nav>
 
         <!-- Tab 1: Console -->
-        <section id="tab-console" class="tab-panel active">
+        <section id="tab-console" class="tab-panel active" role="tabpanel" aria-labelledby="workspace-tab-console">
           <div class="m3-card console-card">
             <div class="console-header-row">
               <span id="console-line-count" class="player-sub">即時伺服器控制台</span>
@@ -216,7 +216,7 @@
                 <span>複製控制台輸出</span>
               </button>
             </div>
-            <div id="console-output" class="console-output"></div>
+            <div id="console-output" class="console-output" role="log" aria-label="伺服器輸出"></div>
             <div id="console-quick-chips" class="console-quick-chips">
               <button type="button" class="console-quick-chip" data-cmd="save-all">儲存世界</button>
               <button type="button" class="console-quick-chip" data-cmd="list">列出玩家</button>
@@ -234,7 +234,7 @@
         </section>
 
         <!-- Tab 2: Performance -->
-        <section id="tab-performance" class="tab-panel">
+        <section id="tab-performance" class="tab-panel" role="tabpanel" aria-labelledby="workspace-tab-performance">
 
         <!-- Metrics Strip (4 MetricTelemetryTile cards) -->
         <div class="metrics-grid">
@@ -339,7 +339,7 @@
         </section>
 
         <!-- Tab 3: Players -->
-        <section id="tab-players" class="tab-panel">
+        <section id="tab-players" class="tab-panel" role="tabpanel" aria-labelledby="workspace-tab-players">
           <div class="settings-layout">
             <div class="m3-card">
               <h3>玩家管理 &amp; 變更權限</h3>
@@ -372,7 +372,7 @@
         </section>
 
         <!-- Tab 4: Content (Plugins / Mods | Files) -->
-        <section id="tab-content" class="tab-panel">
+        <section id="tab-content" class="tab-panel" role="tabpanel" aria-labelledby="workspace-tab-content">
           <div class="subtab-toolbar">
             <div class="m3-segmented-row" role="tablist" aria-label="內容分區">
               <button type="button" class="m3-segmented-btn active" data-parent-tab="content" data-subtab="plugins">模組與外掛</button>
@@ -465,7 +465,7 @@
         </section>
 
         <!-- Tab 5: World & Map (World | Live Map) -->
-        <section id="tab-worldmap" class="tab-panel">
+        <section id="tab-worldmap" class="tab-panel" role="tabpanel" aria-labelledby="workspace-tab-worldmap">
           <div class="subtab-toolbar">
             <div class="m3-segmented-row" role="tablist" aria-label="世界與地圖分區">
               <button type="button" class="m3-segmented-btn active" data-parent-tab="worldmap" data-subtab="world">世界</button>
@@ -633,7 +633,7 @@
         </section>
 
         <!-- Tab 6: Management (Network & JVM | Backups | Automation) -->
-        <section id="tab-management" class="tab-panel">
+        <section id="tab-management" class="tab-panel" role="tabpanel" aria-labelledby="workspace-tab-management">
           <div class="subtab-toolbar">
             <div class="m3-segmented-row" role="tablist" aria-label="管理區段">
               <button type="button" class="m3-segmented-btn active" data-parent-tab="management" data-subtab="settings">設定與網路</button>

@@ -13,35 +13,35 @@ import androidx.compose.ui.graphics.Color
  */
 object MineServePalette {
     // Dark surface colors
-    val DarkSurfaceContainerLowest = Color(0xFF0D110F) // Console terminal viewport only
-    val DarkSurface = Color(0xFF111514)                // Deep Obsidian main canvas
-    val DarkSurfaceContainerLow = Color(0xFF141917)    // Drawers, rails, sidebars, scrolled top bars
-    val DarkSurfaceContainer = Color(0xFF191F1B)       // Server cards and metric tiles
-    val DarkSurfaceContainerHigh = Color(0xFF222B24)   // Card hover states, elevated toolbars
-    val DarkSurfaceContainerHighest = Color(0xFF2A352D) // Dialogs, menus and filled inputs
-    val DarkOnSurface = Color(0xFFF4F2EB)
-    val DarkOnSurfaceVariant = Color(0xFFACB7AD)
-    val DarkOutline = Color(0xFF758377)
-    val DarkOutlineVariant = Color(0xFF353F37)
+    val DarkSurfaceContainerLowest = Color(0xFF0B111A) // Console terminal viewport only
+    val DarkSurface = Color(0xFF111821)                // Deep Obsidian main canvas
+    val DarkSurfaceContainerLow = Color(0xFF151F2C)    // Drawers, rails, sidebars, scrolled top bars
+    val DarkSurfaceContainer = Color(0xFF1C2837)       // Server cards and metric tiles
+    val DarkSurfaceContainerHigh = Color(0xFF253449)   // Card hover states, elevated toolbars
+    val DarkSurfaceContainerHighest = Color(0xFF304259) // Dialogs, menus and filled inputs
+    val DarkOnSurface = Color(0xFFF1F6FC)
+    val DarkOnSurfaceVariant = Color(0xFFC0CFDE)
+    val DarkOutline = Color(0xFF8096B1)
+    val DarkOutlineVariant = Color(0xFF4A627D)
 
     // Emerald Primary (Dark)
-    val EmeraldSeed = Color(0xFF81BB55)
-    val DarkPrimary = Color(0xFFAFE577)
-    val DarkOnPrimary = Color(0xFF172313)
-    val DarkPrimaryContainer = Color(0xFF2C4125)
-    val DarkOnPrimaryContainer = Color(0xFFC6EDAA)
+    val EmeraldSeed = Color(0xFF4BBCA5)
+    val DarkPrimary = Color(0xFF65DFC2)
+    val DarkOnPrimary = Color(0xFF052920)
+    val DarkPrimaryContainer = Color(0xFF164739)
+    val DarkOnPrimaryContainer = Color(0xFFB5FDE9)
 
     // Slate Secondary (Dark)
-    val DarkSecondary = Color(0xFFACB7AD)
-    val DarkOnSecondary = Color(0xFF141917)
-    val DarkSecondaryContainer = Color(0xFF29352B)
-    val DarkOnSecondaryContainer = Color(0xFFF4F2EB)
+    val DarkSecondary = Color(0xFFBAC9DE)
+    val DarkOnSecondary = Color(0xFF1B2736)
+    val DarkSecondaryContainer = Color(0xFF293C51)
+    val DarkOnSecondaryContainer = Color(0xFFE8F0FC)
 
     // Diamond Tertiary (Dark)
-    val DarkTertiary = Color(0xFF88D4D0)
-    val DarkOnTertiary = Color(0xFF113737)
-    val DarkTertiaryContainer = Color(0xFF255453)
-    val DarkOnTertiaryContainer = Color(0xFFBAEBE8)
+    val DarkTertiary = Color(0xFF9BC8FF)
+    val DarkOnTertiary = Color(0xFF132F4C)
+    val DarkTertiaryContainer = Color(0xFF243F60)
+    val DarkOnTertiaryContainer = Color(0xFFCBDEFD)
 
     // Gold Warning Extended (Dark)
     val GoldSeed = Color(0xFFF59E0B)
@@ -69,7 +69,7 @@ object MineServePalette {
     val LightOutlineVariant = Color(0xFFCBD5E1)
 
     // Emerald Primary (Light)
-    val LightPrimary = Color(0xFF059669)
+    val LightPrimary = Color(0xFF07664F)
     val LightOnPrimary = Color(0xFFFFFFFF)
     val LightPrimaryContainer = Color(0xFFD1FAE5)
     val LightOnPrimaryContainer = Color(0xFF064E3B)

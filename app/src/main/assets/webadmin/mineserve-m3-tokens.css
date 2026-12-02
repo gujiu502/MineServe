@@ -57,38 +57,38 @@
   color-scheme: dark;
 
   /* Surface Ladder */
-  --md-sys-color-surface-container-lowest: #0D110F;
-  --md-sys-color-surface: #111514;
-  --md-sys-color-background: #111514;
-  --md-sys-color-surface-container-low: #141917;
-  --md-sys-color-surface-container: #191F1B;
-  --md-sys-color-surface-container-high: #222B24;
-  --md-sys-color-surface-container-highest: #2A352D;
-  --md-sys-color-on-surface: #F4F2EB;
-  --md-sys-color-on-surface-variant: #ACB7AD;
-  --md-sys-color-outline: #758377;
-  --md-sys-color-outline-variant: #353F37;
-  --md-sys-color-outline-variant-divider: rgba(53, 63, 55, 0.6);
+  --md-sys-color-surface-container-lowest: #0B111A;
+  --md-sys-color-surface: #111821;
+  --md-sys-color-background: #111821;
+  --md-sys-color-surface-container-low: #151F2C;
+  --md-sys-color-surface-container: #1C2837;
+  --md-sys-color-surface-container-high: #253449;
+  --md-sys-color-surface-container-highest: #304259;
+  --md-sys-color-on-surface: #F1F6FC;
+  --md-sys-color-on-surface-variant: #C0CFDE;
+  --md-sys-color-outline: #8096B1;
+  --md-sys-color-outline-variant: #4A627D;
+  --md-sys-color-outline-variant-divider: rgba(74, 98, 125, 0.6);
   --md-sys-color-scrim: rgba(7, 10, 18, 0.72);
 
   /* Emerald Primary */
-  --md-sys-color-primary: #AFE577;
-  --md-sys-color-on-primary: #172313;
-  --md-sys-color-primary-container: #2C4125;
-  --md-sys-color-on-primary-container: #C6EDAA;
-  --ms-color-brand-seed: #81BB55;
+  --md-sys-color-primary: #65DFC2;
+  --md-sys-color-on-primary: #052920;
+  --md-sys-color-primary-container: #164739;
+  --md-sys-color-on-primary-container: #B5FDE9;
+  --ms-color-brand-seed: #4BBCA5;
 
   /* Slate Secondary */
-  --md-sys-color-secondary: #ACB7AD;
-  --md-sys-color-on-secondary: #141917;
-  --md-sys-color-secondary-container: #29352B;
-  --md-sys-color-on-secondary-container: #F4F2EB;
+  --md-sys-color-secondary: #BAC9DE;
+  --md-sys-color-on-secondary: #1B2736;
+  --md-sys-color-secondary-container: #293C51;
+  --md-sys-color-on-secondary-container: #E8F0FC;
 
   /* Diamond Tertiary */
-  --md-sys-color-tertiary: #88D4D0;
-  --md-sys-color-on-tertiary: #113737;
-  --md-sys-color-tertiary-container: #255453;
-  --md-sys-color-on-tertiary-container: #BAEBE8;
+  --md-sys-color-tertiary: #9BC8FF;
+  --md-sys-color-on-tertiary: #132F4C;
+  --md-sys-color-tertiary-container: #243F60;
+  --md-sys-color-on-tertiary-container: #CBDEFD;
 
   /* Gold Warning (extended) */
   --md-sys-color-warning: #F8BD67;
@@ -142,7 +142,7 @@
   --md-sys-color-scrim: rgba(15, 23, 42, 0.45);
 
   /* Emerald Primary */
-  --md-sys-color-primary: #059669;
+  --md-sys-color-primary: #07664F;
   --md-sys-color-on-primary: #FFFFFF;
   --md-sys-color-primary-container: #D1FAE5;
   --md-sys-color-on-primary-container: #064E3B;

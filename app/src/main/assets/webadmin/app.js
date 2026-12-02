@@ -104,8 +104,8 @@
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       const active = btn.dataset.tab === tab;
       btn.classList.toggle("active", active);
-      if (active) btn.setAttribute("aria-current", "page");
-      else btn.removeAttribute("aria-current");
+      btn.setAttribute("aria-selected", String(active));
+      btn.tabIndex = active ? 0 : -1;
     });
     document.querySelectorAll(".tab-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `tab-${tab}`);
@@ -619,8 +619,7 @@
     container.querySelectorAll(".server-item").forEach((el) => {
       el.addEventListener("click", () => {
         selectServer(el.dataset.id);
-        $("sidebar")?.classList.remove("open");
-        $("sidebar-backdrop")?.classList.remove("open");
+        $("mobile-close-sidebar")?.click();
       });
     });
   }
@@ -2304,20 +2303,39 @@
     const openDrawer = () => {
       $("sidebar")?.classList.add("open");
       $("sidebar-backdrop")?.classList.add("open");
+      $("mobile-menu-btn")?.setAttribute("aria-expanded", "true");
+      $("mobile-close-sidebar")?.focus();
     };
     const closeDrawer = () => {
+      const wasOpen = $("sidebar")?.classList.contains("open");
       $("sidebar")?.classList.remove("open");
       $("sidebar-backdrop")?.classList.remove("open");
+      $("mobile-menu-btn")?.setAttribute("aria-expanded", "false");
+      if (wasOpen) $("mobile-menu-btn")?.focus();
     };
+    $("sidebar")?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeDrawer();
+    });
     $("mobile-menu-btn")?.addEventListener("click", openDrawer);
     $("mobile-close-sidebar")?.addEventListener("click", closeDrawer);
     $("sidebar-backdrop")?.addEventListener("click", closeDrawer);
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setActiveTab(btn.dataset.tab);
+    const workspaceTabs = [...document.querySelectorAll(".tab-btn")];
+    for (const tab of workspaceTabs) {
+      tab.addEventListener("click", () => setActiveTab(tab.dataset.tab));
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        const visible = workspaceTabs.filter((item) => !item.hidden && !item.classList.contains("hidden") && !item.disabled);
+        if (!visible.length) return;
+        const index = visible.indexOf(tab);
+        const next = event.key === "Home" ? 0 : event.key === "End" ? visible.length - 1 :
+          (index + (event.key === "ArrowRight" ? 1 : -1) + visible.length) % visible.length;
+        event.preventDefault();
+        const destination = visible[next];
+        setActiveTab(destination.dataset.tab);
+        destination.focus();
       });
-    });
+    }
 
     document.querySelectorAll(".m3-segmented-btn[data-subtab]").forEach((btn) => {
       btn.addEventListener("click", () => {
